@@ -177,7 +177,7 @@ struct TronTxRow: View {
             return tx.contractType == "TriggerSmartContract" ? "TRC-20" : "-"
         }
         let trx = Double(sun) / 1_000_000.0
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = 6
         let amt = f.string(from: NSDecimalNumber(decimal: Decimal(trx))) ?? String(trx)
@@ -187,7 +187,7 @@ struct TronTxRow: View {
         case .out: sign = "−"
         case .contract, .other: sign = ""
         }
-        return "\(sign)\(amt) TRX"
+        return BidiIsolation.ltr("\(sign)\(amt) TRX")
     }
 
     private var explorerURL: URL? {
@@ -253,15 +253,15 @@ struct PendingTronTxRow: View {
             let factor = pow(10.0, Double(decimals))
             let v = Double(pending.sunAmount) / factor
             let sign = pending.direction == .out ? "−" : "+"
-            return "\(sign)\(formatted(v, maxFraction: Int(decimals))) \(symbol)"
+            return BidiIsolation.ltr("\(sign)\(formatted(v, maxFraction: Int(decimals))) \(symbol)")
         }
         let trx = Double(pending.sunAmount) / 1_000_000.0
         let sign = pending.direction == .out ? "−" : "+"
-        return "\(sign)\(formatted(trx, maxFraction: 6)) TRX"
+        return BidiIsolation.ltr("\(sign)\(formatted(trx, maxFraction: 6)) TRX")
     }
 
     private func formatted(_ v: Double, maxFraction: Int) -> String {
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = maxFraction
         return f.string(from: NSDecimalNumber(decimal: Decimal(v))) ?? String(v)

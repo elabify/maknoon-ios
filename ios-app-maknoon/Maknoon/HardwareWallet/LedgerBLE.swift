@@ -1181,23 +1181,23 @@ private final class TronTransportAdapter: TronLedgerTransport, @unchecked Sendab
 private func diagnoseTronSW(_ sw: UInt16, command: String) -> String {
     switch sw {
     case 0x6511, 0x6D02:
-        return "\(command) failed: Ledger is on the dashboard. Unlock the device and open the TRON app, then retry."
+        return String(format: Loc.t("%@ failed: Ledger is on the dashboard. Unlock the device and open the TRON app, then retry."), "\(command)")
     case 0x6E00:
-        return "\(command) failed: the Tron app didn't recognise the request. Install / open the current Tron app from Ledger Live and retry. Status 0x6E00."
+        return String(format: Loc.t("%@ failed: the Tron app didn't recognise the request. Install / open the current Tron app from Ledger Live and retry. Status 0x6E00."), "\(command)")
     case 0x6D00:
-        return "\(command) failed: the open Tron app does not support this instruction. Update via Ledger Live. Status 0x6D00."
+        return String(format: Loc.t("%@ failed: the open Tron app does not support this instruction. Update via Ledger Live. Status 0x6D00."), "\(command)")
     case 0x6985:
-        return "\(command) failed: you declined the on-device confirmation. Approve on the Ledger and retry."
+        return String(format: Loc.t("%@ failed: you declined the on-device confirmation. Approve on the Ledger and retry."), "\(command)")
     case 0x6A8D:
         // The Tron app refuses to sign a TriggerSmartContract (TRC-20
         // transfer) to a contract it doesn't have a clearsign
         // template for, unless the user opts in. The toggle is in the
         // Tron app's on-device settings.
-        return "\(command) failed: the Tron app blocked this TRC-20 transfer (status 0x6A8D). On the Ledger, open the Tron app → Settings and enable \"Custom contracts\" (allow signing transactions to contracts the app doesn't recognise). If your firmware labels it differently, enabling \"Transactions data\" or \"Sign by hash\" achieves the same. Then retry."
+        return String(format: Loc.t("%@ failed: the Tron app blocked this TRC-20 transfer (status 0x6A8D). On the Ledger, open the Tron app → Settings and enable \"Custom contracts\" (allow signing transactions to contracts the app doesn't recognise). If your firmware labels it differently, enabling \"Transactions data\" or \"Sign by hash\" achieves the same. Then retry."), "\(command)")
     case 0x6700, 0x6A80, 0x6A86, 0x6A87:
-        return "\(command) failed: Ledger rejected the APDU as malformed (status 0x\(String(sw, radix: 16))). This is a Maknoon bug, paste this error so we can fix the encoding."
+        return String(format: Loc.t("%1$@ failed: Ledger rejected the APDU as malformed (status 0x%2$@). This is a Maknoon bug, paste this error so we can fix the encoding."), "\(command)", "\(String(sw, radix: 16))")
     default:
-        return "\(command) failed: Ledger returned status 0x\(String(sw, radix: 16)). Open the Tron app and retry."
+        return String(format: Loc.t("%1$@ failed: Ledger returned status 0x%2$@. Open the Tron app and retry."), "\(command)", "\(String(sw, radix: 16))")
     }
 }
 
@@ -1207,17 +1207,17 @@ private func diagnoseTronSW(_ sw: UInt16, command: String) -> String {
 private func diagnoseSolanaSW(_ sw: UInt16, command: String) -> String {
     switch sw {
     case 0x6511, 0x6D02:
-        return "\(command) failed: Ledger is on the dashboard. Unlock the device and open the SOLANA app, then retry."
+        return String(format: Loc.t("%@ failed: Ledger is on the dashboard. Unlock the device and open the SOLANA app, then retry."), "\(command)")
     case 0x6E00:
-        return "\(command) failed: the Solana app didn't recognise the request. Install / open the current Solana app from Ledger Live and retry. Status 0x6E00."
+        return String(format: Loc.t("%@ failed: the Solana app didn't recognise the request. Install / open the current Solana app from Ledger Live and retry. Status 0x6E00."), "\(command)")
     case 0x6D00:
-        return "\(command) failed: the open Solana app does not support this instruction. Update via Ledger Live. Status 0x6D00."
+        return String(format: Loc.t("%@ failed: the open Solana app does not support this instruction. Update via Ledger Live. Status 0x6D00."), "\(command)")
     case 0x6985:
-        return "\(command) failed: you declined the on-device confirmation. Approve on the Ledger and retry."
+        return String(format: Loc.t("%@ failed: you declined the on-device confirmation. Approve on the Ledger and retry."), "\(command)")
     case 0x6700, 0x6A80, 0x6A86, 0x6A87:
-        return "\(command) failed: Ledger rejected the APDU as malformed (status 0x\(String(sw, radix: 16))). This is a Maknoon bug, paste this error so we can fix the encoding."
+        return String(format: Loc.t("%1$@ failed: Ledger rejected the APDU as malformed (status 0x%2$@). This is a Maknoon bug, paste this error so we can fix the encoding."), "\(command)", "\(String(sw, radix: 16))")
     default:
-        return "\(command) failed: Ledger returned status 0x\(String(sw, radix: 16)). Open the Solana app and retry."
+        return String(format: Loc.t("%1$@ failed: Ledger returned status 0x%2$@. Open the Solana app and retry."), "\(command)", "\(String(sw, radix: 16))")
     }
 }
 
@@ -1244,28 +1244,28 @@ private func diagnoseBitcoinSW(_ sw: UInt16, command: String, coinType: UInt32 =
     let appName = coinType == 0 ? "Bitcoin" : "Bitcoin Test"
     switch sw {
     case 0x6511, 0x6D02:
-        return "\(command) failed: Ledger is on the dashboard. Unlock the device and open the \(appName.uppercased()) app, then retry."
+        return String(format: Loc.t("%1$@ failed: Ledger is on the dashboard. Unlock the device and open the %2$@ app, then retry."), "\(command)", "\(appName.uppercased())")
     case 0x6E00:
-        return "\(command) failed: the \(appName) app didn't recognise the request. Most likely cause: you have the legacy app installed instead of the modern v2 app. Install the current '\(appName)' app from Ledger Live and open that one. Status 0x6E00 (CLA not supported)."
+        return String(format: Loc.t("%1$@ failed: the %2$@ app didn't recognise the request. Most likely cause: you have the legacy app installed instead of the modern v2 app. Install the current '%3$@' app from Ledger Live and open that one. Status 0x6E00 (CLA not supported)."), "\(command)", "\(appName)", "\(appName)")
     case 0x6D00:
-        return "\(command) failed: the open \(appName) app does not support this instruction. You may be on an outdated firmware/app version. Update via Ledger Live. Status 0x6D00 (INS not supported)."
+        return String(format: Loc.t("%1$@ failed: the open %2$@ app does not support this instruction. You may be on an outdated firmware/app version. Update via Ledger Live. Status 0x6D00 (INS not supported)."), "\(command)", "\(appName)")
     case 0x6985:
-        return "\(command) failed: you declined the on-device confirmation. Approve on the Ledger and retry."
+        return String(format: Loc.t("%@ failed: you declined the on-device confirmation. Approve on the Ledger and retry."), "\(command)")
     case 0x6700, 0x6A80, 0x6A86, 0x6A87:
-        return "\(command) failed: Ledger rejected the APDU as malformed (status 0x\(String(sw, radix: 16))). This is a Maknoon bug, paste this whole error so we can fix the encoding."
+        return String(format: Loc.t("%1$@ failed: Ledger rejected the APDU as malformed (status 0x%2$@). This is a Maknoon bug, paste this whole error so we can fix the encoding."), "\(command)", "\(String(sw, radix: 16))")
     default:
-        return "\(command) failed: Ledger returned status 0x\(String(sw, radix: 16)). Open the \(appName) app and retry; if the same status repeats, paste it so we can diagnose."
+        return String(format: Loc.t("%1$@ failed: Ledger returned status 0x%2$@. Open the %3$@ app and retry; if the same status repeats, paste it so we can diagnose."), "\(command)", "\(String(sw, radix: 16))", "\(appName)")
     }
 }
 
 private func diagnose(swForEthereumAPDU sw: UInt16, command: String = "") -> String {
     switch sw {
     case 0x6511, 0x6D02:
-        return "Ledger is showing the dashboard. Unlock the Ledger and OPEN THE ETHEREUM APP, then retry pairing. Pairing today uses the Ethereum app for the secp256k1 attestation; Bitcoin app support for hardware-wallet Bitcoin sending is a separate, not-yet-shipped flow."
+        return Loc.t("Ledger is showing the dashboard. Unlock the Ledger and open the Ethereum app, then retry pairing. Pairing uses the Ethereum app for the secp256k1 attestation.")
     case 0x6E00:
-        return "Ledger has a different app open. SWITCH TO THE ETHEREUM APP on the device (Bitcoin app uses different APDU codes that we don't yet pair against), then retry."
+        return Loc.t("Ledger has a different app open. SWITCH TO THE ETHEREUM APP on the device (Bitcoin app uses different APDU codes that we don't yet pair against), then retry.")
     case 0x6985:
-        return "You declined the on-device confirmation. Tap the right button on the Ledger to approve, then retry."
+        return Loc.t("You declined the on-device confirmation. Confirm on the Ledger by pressing both buttons, then retry.")
     case 0x6A80:
         // The Ledger Ethereum app rejected SIGN_TRANSACTION because
         // the calldata (e.g. an ERC-20 `transfer`) has no clearsign
@@ -1276,11 +1276,11 @@ private func diagnose(swForEthereumAPDU sw: UInt16, command: String = "") -> Str
         // blob before SIGN; until that lands, the user can flip
         // Blind Signing on instead.
         if command.hasPrefix("SIGN_TRANSACTION") {
-            return "Ledger rejected the transaction (status 0x6A80). For ERC-20 transfers (USDC, USDT, …), enable Blind Signing on the device: Ethereum app → ⚙ Settings → Blind signing → Enabled, then retry. Native ETH sends don't need this."
+            return Loc.t("Ledger rejected the transaction (status 0x6A80). For ERC-20 transfers (USDC, USDT, …), enable Blind Signing on the device: Ethereum app → ⚙ Settings → Blind signing → Enabled, then retry. Native ETH sends don't need this.")
         }
-        return "Ledger returned status 0x6A80 (incorrect data). Confirm the Ethereum app is open + up to date, then retry."
+        return Loc.t("Ledger returned status 0x6A80 (incorrect data). Confirm the Ethereum app is open + up to date, then retry.")
     default:
-        return "Ledger returned status 0x\(String(sw, radix: 16)). Wake the device, unlock it, open the Ethereum app, then retry."
+        return String(format: Loc.t("Ledger returned status 0x%@. Wake the device, unlock it, open the Ethereum app, then retry."), "\(String(sw, radix: 16))")
     }
 }
 

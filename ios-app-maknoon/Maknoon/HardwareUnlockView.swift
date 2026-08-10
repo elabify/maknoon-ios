@@ -154,12 +154,12 @@ struct HardwareUnlockView: View {
 
     private var headlineCopy: String {
         if needsMigration {
-            return "Your security key enrollment is from an older version and can't be used to unlock on this build."
+            return Loc.t("Your security key enrollment is from an older version and can't be used to unlock on this build.")
         }
         if enrollments.count == 1 {
-            return "Your keys are protected by a security key. Connect it and confirm to unlock."
+            return Loc.t("Your keys are protected by a security key. Connect it and confirm to unlock.")
         }
-        return "Your keys are protected by \(enrollments.count) security keys. Connect any one and confirm to unlock."
+        return String(format: Loc.t("Your keys are protected by %@ security keys. Connect any one and confirm to unlock."), "\(enrollments.count)")
     }
 
     /// Clean-cut migration banner (ADR-0032). No legacy unlock path is
@@ -251,9 +251,9 @@ struct HardwareUnlockView: View {
     private func confirmationBody(for kind: DeviceKind) -> String {
         switch kind {
         case .ledger:
-            return "Ethereum app is asking you to sign a wrap message. Right button to scroll, both buttons together to approve. Times out after ~30s of no input."
+            return Loc.t("Ethereum app is asking you to sign a wrap message. Right button to scroll, both buttons together to approve. Times out after ~30s of no input.")
         case .trezor:
-            return "Approve the wrap signature on your Trezor's touchscreen. Times out after ~30s of no input."
+            return Loc.t("Approve the wrap signature on your Trezor's touchscreen. Times out after ~30s of no input.")
         case .yubikey:
             return "Tap the YubiKey when it flashes. iOS holds the NFC session open for ~60s."
         case .seedsigner:
@@ -357,7 +357,7 @@ struct HardwareUnlockView: View {
             Button(role: .destructive) {
                 showResetConfirm = true
             } label: {
-                Label("Reset wallet (every device permanently lost)", systemImage: "trash")
+                Label("Reset wallet (erases everything on this phone)", systemImage: "trash")
             }
             .font(.caption)
             Text("Only do this if every enrolled security key is gone. You'll need your encrypted backup or 24-word paper seed to restore.")
@@ -436,8 +436,6 @@ struct HardwareUnlockView: View {
     }
 
     private func formatRelative(_ date: Date) -> String {
-        let f = RelativeDateTimeFormatter()
-        f.unitsStyle = .short
-        return f.localizedString(for: date, relativeTo: Date())
+        return Loc.relativeDate(date, style: .short)
     }
 }

@@ -22,7 +22,7 @@ enum TronMessageSigningError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .identityRequired:
-            return "Unlock Maknoon first; signing needs your wallet's private key."
+            return Loc.t("Unlock Maknoon first; signing needs your wallet's private key.")
         case .trezorUnsupported:
             return "Trezor firmware doesn't support Tron message signing (it signs Tron transactions only). Use a software or Ledger Tron wallet to sign a message."
         case .noWallet:

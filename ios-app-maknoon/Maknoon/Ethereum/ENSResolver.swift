@@ -26,17 +26,17 @@ enum ENSError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .malformedName:
-            return "That doesn't look like a valid ENS name. Use the form name.eth (or any ENS-supported TLD)."
+            return Loc.t("That doesn't look like a valid ENS name. Use the form name.eth (or any ENS-supported TLD).")
         case .noResolver:
-            return "ENS Registry has no resolver set for that name. The owner needs to set a public resolver before it can be used."
+            return Loc.t("ENS Registry has no resolver set for that name. The owner needs to set a public resolver before it can be used.")
         case .noAddress:
-            return "That ENS name has no Ethereum address record. The owner needs to set the addr() record on the resolver."
+            return Loc.t("That ENS name has no Ethereum address record. The owner needs to set the addr() record on the resolver.")
         case .rpcDown(let s):
-            return "Couldn't reach the ENS gateway: \(s). Check Settings → Networks → Ethereum → ENS gateway."
+            return String(format: Loc.t("Couldn't reach the ENS gateway: %@. Check Settings → Networks → Ethereum → ENS gateway."), "\(s)")
         case .badResponse(let s):
-            return "Unexpected ENS response: \(s)"
+            return String(format: Loc.t("Unexpected ENS response: %@"), "\(s)")
         case .configMissing:
-            return "No ENS gateway configured. Set one in Settings → Networks → Ethereum → ENS gateway."
+            return Loc.t("No ENS gateway configured. Set one in Settings → Networks → Ethereum → ENS gateway.")
         }
     }
 }

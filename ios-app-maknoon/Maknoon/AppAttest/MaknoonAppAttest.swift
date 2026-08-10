@@ -36,13 +36,13 @@ enum MaknoonAppAttestError: LocalizedError {
         case .notSupported:
             return "App Attest isn't supported on this device. Run on a real iPhone with iOS 14 or newer."
         case .keyGenerationFailed(let s):
-            return "Couldn't generate the App Attest key: \(s)"
+            return String(format: Loc.t("Couldn't generate the App Attest key: %@"), "\(s)")
         case .attestationFailed(let s):
-            return "Couldn't fetch attestation from Apple: \(s)"
+            return String(format: Loc.t("Couldn't fetch attestation from Apple: %@"), "\(s)")
         case .assertionFailed(let s):
-            return "Couldn't sign the request: \(s)"
+            return String(format: Loc.t("Couldn't sign the request: %@"), "\(s)")
         case .missingKey:
-            return "No App Attest key exists yet. Run enrollment first."
+            return Loc.t("No App Attest key exists yet. Run enrollment first.")
         }
     }
 }
@@ -118,7 +118,7 @@ final class MaknoonAppAttest {
         }
     }
 
-    /// True when the framework can do anything on this device.
+    /// True when the framework can do anything on this phone.
     var isSupported: Bool {
         DCAppAttestService.shared.isSupported
     }

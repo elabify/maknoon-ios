@@ -92,10 +92,10 @@ enum DAppCompatibility {
 
     var label: String {
         switch self {
-        case .compatible(let host):                  return "Compatible (Maknoon \(host))"
-        case .recommendsNewer(let req, let host):    return "Requires Maknoon \(req) (you have \(host))"
-        case .superseded(let sup, let host):         return "Needs an update for Maknoon \(host) (superseded at \(sup))"
-        case .unknown:                               return "Unknown support"
+        case .compatible(let host):                  return String(format: Loc.t("Compatible (Maknoon %@)"), "\(host)")
+        case .recommendsNewer(let req, let host):    return String(format: Loc.t("Requires Maknoon %1$@ (you have %2$@)"), "\(req)", "\(host)")
+        case .superseded(let sup, let host):         return String(format: Loc.t("Needs an update for Maknoon %1$@ (superseded at %2$@)"), "\(host)", "\(sup)")
+        case .unknown:                               return Loc.t("Unknown support")
         }
     }
 

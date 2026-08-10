@@ -29,7 +29,7 @@ enum IDDocumentReaderError: LocalizedError {
         case .nfcUnavailable:
             return "This phone doesn't support NFC reading. The Tap ID document feature needs an iPhone."
         case .unsupportedDevice:
-            return "ID document reading isn't available on this device."
+            return Loc.t("ID document reading isn't available on this phone.")
         case .readFailed(let s):
             return s
         }
@@ -313,11 +313,11 @@ final class IDDocumentReader {
     private func humanMessage(for error: NFCPassportReaderError) -> String {
         switch error {
         case .NFCNotSupported:
-            return "This phone doesn't support NFC reading."
+            return Loc.t("This phone doesn't support NFC reading.")
         case .UserCanceled:
-            return "Scan canceled."
+            return Loc.t("Scan canceled.")
         case .InvalidMRZKey:
-            return "Couldn't unlock the document. Double-check the document number, birth date, and expiry date and try again."
+            return Loc.t("Couldn't unlock the document. Double-check the document number, birth date, and expiry date and try again.")
         case .ResponseError(let reason, let sw1, let sw2):
             // Forward the chip's actual status word so we can
             // diagnose. 0x6A88 = "referenced data not found": chip
@@ -328,11 +328,11 @@ final class IDDocumentReader {
             let sw = String(format: "0x%02X%02X", sw1, sw2)
             return swDescription(sw1: sw1, sw2: sw2, reason: reason, sw: sw)
         case .ConnectionError:
-            return "Lost connection to the document. Hold the phone steady against the photo page and try again."
+            return Loc.t("Lost connection to the document. Hold the phone steady against the photo page and try again.")
         case .UnexpectedError:
-            return "Something went wrong. Try again, holding the phone steady against the document."
+            return Loc.t("Something went wrong. Try again, holding the phone steady against the document.")
         default:
-            return "Couldn't read the document. \(error.localizedDescription)"
+            return String(format: Loc.t("Couldn't read the document. %@"), "\(error.localizedDescription)")
         }
     }
 
@@ -343,7 +343,7 @@ final class IDDocumentReader {
     private func swDescription(sw1: UInt8, sw2: UInt8, reason: String, sw: String) -> String {
         switch (sw1, sw2) {
         case (0x6A, 0x88), (0x6A, 0x82):
-            return "This card doesn't expose the standard ICAO data groups (chip rejected the read with \(sw)). Some national-ID cards use vendor-specific applets that require an issuer-registered service to read."
+            return String(format: Loc.t("This card doesn't expose the standard ICAO data groups (chip rejected the read with %@). Some national-ID cards use vendor-specific applets that require an issuer-registered service to read."), "\(sw)")
         case (0x63, _), (0x69, 0x82):
             // 0x63xx (incl. 0x6300 and the 0x63Cx "verification failed,
             // retries remaining" family) and 0x6982 all mean BAC/PACE
@@ -353,13 +353,13 @@ final class IDDocumentReader {
             // hold the phone steadier. Passports derive their key from
             // printed data and have no permanent lockout, so repeated
             // tries are safe but pointless until the details are fixed.
-            return "The chip rejected the document number / birth date / expiry combination (\(sw)). Re-check those three values against the data page (watch O vs 0 and 1 vs I), and make sure the expiry is the document's expiry date, not its issue date. The document won't lock from repeated tries."
+            return String(format: Loc.t("The chip rejected the document number / birth date / expiry combination (%@). Re-check those three values against the data page (watch O vs 0 and 1 vs I), and make sure the expiry is the document's expiry date, not its issue date. Passports have no permanent lockout, so retrying after you correct the details is safe."), "\(sw)")
         case (0x69, 0x84):
-            return "The card is locked (\(sw)). Wait a moment and try again."
+            return String(format: Loc.t("The card is locked (%@). Wait a moment and try again."), "\(sw)")
         case (0x67, _):
-            return "Wrong APDU length (\(sw)). This usually means the document's chip uses a non-standard format that the ICAO 9303 reader can't handle."
+            return String(format: Loc.t("Wrong APDU length (%@). This usually means the document's chip uses a non-standard format that the ICAO 9303 reader can't handle."), "\(sw)")
         default:
-            return "Chip returned \(sw): \(reason). Hold the phone steady against the card and try again."
+            return String(format: Loc.t("Chip returned %1$@: %2$@. Hold the phone steady against the card and try again."), "\(sw)", "\(reason)")
         }
     }
     #endif

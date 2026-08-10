@@ -21,9 +21,9 @@ enum MiniAppSettingsError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .valueTooLarge(let m):    return "Value exceeds the \(m)-byte per-value limit."
-        case .tooManyKeys(let m):      return "This app already has the maximum of \(m) settings."
-        case .appQuotaExceeded(let m): return "This app's settings exceed the \(m)-byte limit."
+        case .valueTooLarge(let m):    return String(format: Loc.t("Value exceeds the %@-byte per-value limit."), "\(m)")
+        case .tooManyKeys(let m):      return String(format: Loc.t("This app already has the maximum of %@ settings."), "\(m)")
+        case .appQuotaExceeded(let m): return String(format: Loc.t("This app's settings exceed the %@-byte limit."), "\(m)")
         }
     }
 }

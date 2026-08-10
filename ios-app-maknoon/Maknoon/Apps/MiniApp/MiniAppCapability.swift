@@ -25,10 +25,25 @@ enum CapabilityTier: String, Sendable {
 struct MiniAppCapabilitySpec: Sendable, Identifiable {
     let token: String
     let tier: CapabilityTier
+    /// English, and also the String Catalog KEY. Read `localizedLabel`.
     let label: String
-    let reason: String          // default reason; a catalog entry may override
+    /// English, and also the String Catalog KEY. A catalog entry may override
+    /// the per-app wording; read `localizedReason`.
+    let reason: String
     let icon: String            // SF Symbol
     var id: String { token }
+
+    // Localized at READ time, not at registry-construction time.
+    //
+    // `specs` is a `static let`, so a `Loc.t` call inside it would resolve once
+    // on first access and then keep whatever language was active at that moment
+    // for the life of the process, which is exactly the in-app language switch
+    // this app supports. Keeping the English as the key and translating on read
+    // also means these strings are the SAME corpus units as Android's
+    // `app_cap_*` resources, which were already translated into all 30 locales:
+    // this consent sheet becomes localized for no additional translation.
+    var localizedLabel: String { Loc.t(label) }
+    var localizedReason: String { Loc.t(reason) }
 }
 
 enum MiniAppCapabilityRegistry {

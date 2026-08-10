@@ -180,7 +180,7 @@ enum PresentationVerifier {
             if selfIssued {
                 return "Self-issued by the holder and verified offline (Merkle + self-signature). Not anchored by an authority."
             }
-            return "Local checks passed. Chain & issuer-pubkey checks need online verifier."
+            return "Offline checks passed. Confirming the issuer on-chain needs a network connection."
         }()
 
         return LocalVerdict(decision: decision, summary: summary, disclosed: disclosed, checks: checks)

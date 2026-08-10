@@ -192,7 +192,7 @@ struct LightningWalletView: View {
 
     private var displayBalance: String {
         guard let bal = balanceSat else { return "-" }
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.numberStyle = .decimal
         return f.string(from: NSNumber(value: bal)) ?? "\(bal)"
     }
@@ -332,7 +332,7 @@ struct LightningTxRow: View {
     private var amountString: String {
         let v = tx.value ?? 0
         let sign = tx.isOutgoing ? "−" : "+"
-        return "\(sign)\(abs(v)) sat"
+        return BidiIsolation.ltr("\(sign)\(abs(v)) sat")
     }
 
     private var dateString: String {

@@ -197,7 +197,7 @@ struct CredentialCard: View {
     private var expiryText: String? {
         guard let exp = data.expiresAt else { return nil }
         let f = DateFormatter(); f.dateStyle = .medium; f.timeStyle = .none
-        return "Expires \(f.string(from: exp))"
+        return String(format: Loc.t("Expires %@"), f.string(from: exp))
     }
 }
 
@@ -438,7 +438,7 @@ func shortIssuerName(_ issuerDid: String) -> String {
     if parts.count >= 3 {
         return parts[2].capitalized
     }
-    return "Issuer"
+    return Loc.t("Issuer")
 }
 
 extension Color {

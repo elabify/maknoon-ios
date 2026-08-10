@@ -195,10 +195,10 @@ struct IdentitySettingsView: View {
     private func statusSubtitle(_ status: IssuerHealth?) -> String? {
         guard let status else { return nil }
         switch status {
-        case .checking: return "Checking…"
-        case .healthy(let did): return "Verified · \(did)"
-        case .unreachable(let reason): return "Unreachable · \(reason)"
-        case .invalid(let reason): return "Not a valid issuer · \(reason)"
+        case .checking: return Loc.t("Checking…")
+        case .healthy(let did): return String(format: Loc.t("Verified · %@"), did)
+        case .unreachable(let reason): return String(format: Loc.t("Unreachable · %@"), "\(reason)")
+        case .invalid(let reason): return String(format: Loc.t("Not a valid issuer · %@"), "\(reason)")
         }
     }
 
@@ -225,7 +225,7 @@ struct IdentitySettingsView: View {
         Section {
             Toggle("Show testnet anchors", isOn: $showTestnetAnchors)
         } footer: {
-            Text("Show ledger-anchor badges for testnets (Sepolia, Base Sepolia) on credential cards. Off by default; the credential itself always shows.")
+            Text("Show on-chain anchor badges for Testnet chains (Sepolia, Base Sepolia) on credential cards. Off by default; the credential itself always shows.")
                 .font(.caption)
         }
     }
@@ -241,7 +241,7 @@ struct IdentitySettingsView: View {
                 }
             }
         } header: {
-            Text("On-device authorization")
+            Text("How you approve on this phone")
         }
     }
 
@@ -315,7 +315,7 @@ struct IdentitySettingsView: View {
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
                     .font(.system(.body, design: .monospaced))
-                Button("Reset to default") {
+                Button("Use default") {
                     settings.host = RelaySettings.defaultHost
                 }
             }
@@ -370,15 +370,15 @@ private extension URLError {
     /// Short, human-readable reason for the status subtitle.
     var shortReason: String {
         switch code {
-        case .timedOut: return "timed out"
-        case .cannotConnectToHost: return "cannot connect"
-        case .cannotFindHost, .dnsLookupFailed: return "host not found"
-        case .secureConnectionFailed: return "TLS handshake failed"
+        case .timedOut: return Loc.t("timed out")
+        case .cannotConnectToHost: return Loc.t("cannot connect")
+        case .cannotFindHost, .dnsLookupFailed: return Loc.t("host not found")
+        case .secureConnectionFailed: return Loc.t("TLS handshake failed")
         case .serverCertificateUntrusted, .serverCertificateHasBadDate,
              .serverCertificateHasUnknownRoot, .serverCertificateNotYetValid:
-            return "untrusted TLS certificate"
-        case .appTransportSecurityRequiresSecureConnection: return "insecure (HTTP) blocked"
-        case .notConnectedToInternet: return "no internet"
+            return Loc.t("untrusted TLS certificate")
+        case .appTransportSecurityRequiresSecureConnection: return Loc.t("insecure (HTTP) blocked")
+        case .notConnectedToInternet: return Loc.t("no internet")
         default: return localizedDescription
         }
     }

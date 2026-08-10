@@ -20,10 +20,10 @@ enum TronTRC20TransferError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidContract(let s):   return "Invalid TRC-20 contract address: \(s)"
-        case .invalidRecipient(let s):  return "Invalid recipient address: \(s)"
-        case .amountTooLarge:           return "Amount exceeds 256-bit unsigned range"
-        case .signingFailed(let m):     return "TRC-20 signing failed: \(m)"
+        case .invalidContract(let s):   return String(format: Loc.t("Invalid TRC-20 contract address: %@"), "\(s)")
+        case .invalidRecipient(let s):  return String(format: Loc.t("Invalid recipient address: %@"), "\(s)")
+        case .amountTooLarge:           return Loc.t("Amount is too large")
+        case .signingFailed(let m):     return String(format: Loc.t("TRC-20 signing failed: %@"), "\(m)")
         }
     }
 }

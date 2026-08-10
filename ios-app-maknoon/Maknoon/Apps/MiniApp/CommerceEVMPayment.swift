@@ -17,8 +17,8 @@ enum CommerceEVMPayment {
         case badRPCURL
         var errorDescription: String? {
             switch self {
-            case .badAmount: return "Payment amount is not a positive number."
-            case .badRPCURL: return "The network RPC URL is invalid."
+            case .badAmount: return Loc.t("Payment amount is not a positive number.")
+            case .badRPCURL: return Loc.t("The network RPC URL is invalid.")
             }
         }
     }

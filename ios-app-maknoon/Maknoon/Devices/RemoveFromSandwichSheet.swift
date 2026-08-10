@@ -59,7 +59,7 @@ struct RemoveFromSandwichSheet: View {
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }
-                Section("Authorize with") {
+                Section("Choose a device") {
                     if enrolledRows.isEmpty {
                         Text("No enrolled devices found. The wrap envelope appears empty.")
                             .font(.callout).foregroundStyle(.red)

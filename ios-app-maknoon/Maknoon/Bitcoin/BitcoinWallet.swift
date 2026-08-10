@@ -21,10 +21,10 @@ actor BitcoinWallet {
         case bleSigningNotYetImplemented
         var errorDescription: String? {
             switch self {
-            case .sandwichRequired:                  return "Maknoon is locked"
+            case .sandwichRequired:                  return Loc.t("Maknoon is locked")
             case .descriptorFailed(let m):           return "Descriptor: \(m)"
-            case .syncFailed(let m):                 return "Sync failed: \(m)"
-            case .sendFailed(let m):                 return "Send failed: \(m)"
+            case .syncFailed(let m):                 return String(format: Loc.t("Sync failed: %@"), m)
+            case .sendFailed(let m):                 return String(format: Loc.t("Send failed: %@"), m)
             case .bleSigningNotYetImplemented:
                 return """
                 Bluetooth signing on Ledger / Trezor is not wired up yet (Ledger SIGN_PSBT v2 / Trezor SignTx). Use the "Or sign offline (PSBT QR)" button below to export the unsigned PSBT and sign it on the device through Ledger Live / Trezor Suite / Sparrow / Specter, then paste the signed PSBT back in to broadcast.

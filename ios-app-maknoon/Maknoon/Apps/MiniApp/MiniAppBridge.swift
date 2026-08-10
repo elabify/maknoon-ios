@@ -150,11 +150,16 @@ private final class HostNamespaceHandler: MiniAppNamespaceHandler {
         case "ping":
             return "pong"
         case "appInfo":
+            // channel + version let a bundle that serves BOTH release channels
+            // render its own badge honestly. Without them a static "Beta" in the
+            // markup is wrong for whichever channel it is not.
             return [
                 "id": entry.id,
-                "title": entry.title,
+                "title": entry.localizedTitle,
                 "permissions": Array(entry.grantedPermissions),
-                "bridgeVersion": 1,
+                "channel": entry.channel ?? "stable",
+                "version": entry.version ?? "",
+                "bridgeVersion": 2,
             ]
         default:
             throw MiniAppBridgeError.unsupported("host.\(method)")

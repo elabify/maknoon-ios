@@ -173,7 +173,7 @@ struct BitcoinAddressesView: View {
             }
             HStack(spacing: 12) {
                 if row.utxoCount > 0 {
-                    Label("\(row.utxoCount) UTXO\(row.utxoCount == 1 ? "" : "s")", systemImage: "circle.grid.2x2.fill")
+                    Label("\(row.utxoCount) UTXOs", systemImage: "circle.grid.2x2.fill")
                         .font(.caption2)
                         .foregroundStyle(.green)
                 }

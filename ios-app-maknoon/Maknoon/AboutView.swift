@@ -32,16 +32,16 @@ struct AboutView: View {
             isPresented: $showLogsWarning,
             titleVisibility: .visible
         ) {
-            Button("I understand, share logs") {
+            Button("Understood, share logs") {
                 shareItems = [exportLogToTempFile()]
                 showShareSheet = true
             }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("""
-                 Logs DO NOT contain your recovery phrase, password, private keys, or wrap keys: those never leave Keychain.
+                 Logs never contain your recovery phrase, password, private keys, or wrap keys: those never leave Keychain.
 
-                 Logs DO contain public-but-identifying information: wallet addresses, transaction hashes, the chains and services you've used, BLE device identifiers, and timestamps. Anyone who reads the logs can correlate your activity on-chain. Only share with people you trust.
+                 They do contain public-but-identifying information: wallet addresses, transaction hashes, the chains and services you've used, BLE device identifiers, and timestamps. Anyone who reads the logs can correlate your activity on-chain. Only share with people you trust.
                  """)
         }
         .confirmationDialog(

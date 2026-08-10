@@ -416,8 +416,12 @@ indirect enum JSONValue: Codable, Equatable, Sendable {
         case .double(let v): return String(v)
         case .bool(let v):   return v ? "yes" : "no"
         case .null:          return "-"
-        case .array(let v):  return "[\(v.count) item\(v.count == 1 ? "" : "s")]"
-        case .object(let v): return "{\(v.count) field\(v.count == 1 ? "" : "s")}"
+        // Deliberately count-free. These are structural placeholders in a
+        // credential claim viewer, not prose, and "[3 items]" would have cost
+        // two plural keys x 69 forms across 31 locales for a string almost
+        // nobody reads. Brackets also survive RTL better than a bare count.
+        case .array:  return "[\u{2026}]"
+        case .object: return "{\u{2026}}"
         }
     }
 

@@ -119,8 +119,8 @@ struct BitcoinWalletsView: View {
 
     private func kindLabel(_ kind: BitcoinWalletKind) -> String {
         switch kind {
-        case .software(let acct):   return "Software (account \(acct))"
-        case .hardware:             return "Hardware"
+        case .software(let acct):   return String(format: Loc.t("Software · Account %@"), "\(acct)")
+        case .hardware:             return Loc.t("Hardware")
         }
     }
 }
@@ -367,7 +367,7 @@ struct AddBitcoinWalletSheet: View {
         case .software:
             return "Creates a wallet on this iPhone. One biometric or passcode confirmation at setup; everyday use is silent."
         case .hardware:
-            return "Pairs a wallet with a Ledger or Trezor you've registered. Sending requires the device to confirm each transaction."
+            return Loc.t("Pairs a wallet with a Ledger or Trezor you've registered. Sending requires the device to confirm each transaction.")
         }
     }
 
@@ -414,7 +414,7 @@ struct AddBitcoinWalletSheet: View {
 
     private var softwareWalletSection: some View {
         Section {
-            TextField("Wallet Label", text: $label)
+            TextField("Wallet label", text: $label)
             Stepper(value: $softwareAccount, in: 0...20) {
                 HStack {
                     Text("Account")

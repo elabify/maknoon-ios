@@ -80,7 +80,7 @@ struct BLEShareSheet: View {
                 }
                 .buttonStyle(.bordered)
                 .padding(.horizontal, 16)
-                Text("Use rotating QR if the verifier's device has Bluetooth turned off or doesn't support it.")
+                Text("Use rotating QR if the verifier's phone has Bluetooth turned off or doesn't support it.")
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
                     .padding(.horizontal, 16)

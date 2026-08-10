@@ -45,11 +45,11 @@ struct SanctionsScreenResult: Codable, Sendable, Hashable {
     /// Human label for the badge / detail row.
     var label: String {
         switch outcome {
-        case .clean:        return "Clean"
-        case .sanctioned:   return "Sanctioned"
-        case .pep:          return "PEP match"
-        case .inconclusive: return "Inconclusive"
-        case .error:        return "Screening error"
+        case .clean:        return Loc.t("No match")
+        case .sanctioned:   return Loc.t("Sanctioned")
+        case .pep:          return Loc.t("PEP match")
+        case .inconclusive: return Loc.t("Inconclusive")
+        case .error:        return Loc.t("Screening error")
         }
     }
 }
@@ -62,11 +62,11 @@ enum SanctionsScreeningError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .screeningDisabled:
-            return "This issuer has sanctions screening turned off."
+            return Loc.t("This issuer has sanctions screening turned off.")
         case .requestFailed(let m):
-            return "Screening request failed: \(m)"
+            return String(format: Loc.t("Screening request failed: %@"), "\(m)")
         case .malformedResponse(let m):
-            return "Unexpected response from the screening service: \(m)"
+            return String(format: Loc.t("Unexpected response from the screening service: %@"), "\(m)")
         }
     }
 }

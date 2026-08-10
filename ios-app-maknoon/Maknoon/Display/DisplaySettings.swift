@@ -83,48 +83,87 @@ enum AutoLockTimeout: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// Language override. `usePhoneSetting` (default) means "respect
-/// iOS Settings → General → Language & Region", which is how every
-/// other iOS app behaves by default.
+/// Language override. `usePhoneSetting` (the default) means "respect iOS
+/// Settings > General > Language & Region", which is how every other iOS app
+/// behaves.
 ///
-/// Self-names on non-English options (العربية, 简体中文) so users
-/// who don't read English can still recognise their language in the
-/// picker.
-enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
-    case usePhoneSetting = ""
-    case english = "en"
-    case arabic = "ar"
-    case chineseSimplified = "zh-Hans"
+/// A struct over `AppLanguageCatalog` rather than 31 enum cases. `code` is what
+/// lands in the `display.language` preference and in the encrypted backup
+/// (ADR-0065), so the existing "", "en", "ar" and "zh-Hans" values keep loading
+/// unchanged.
+struct AppLanguage: Identifiable, Hashable, Sendable {
 
-    var id: String { rawValue }
+    /// BCP-47 code, or "" for "follow the phone".
+    let code: String
 
-    var label: LocalizedStringKey {
-        switch self {
-        case .usePhoneSetting:    return "Use Phone Setting"
-        case .english:            return "English"
-        case .arabic:             return "العربية"
-        case .chineseSimplified:  return "简体中文"
-        }
+    var id: String { code }
+
+    static let usePhoneSetting = AppLanguage(code: "")
+
+    /// "Follow the phone" first, then every shipped locale by English name.
+    static let allCases: [AppLanguage] =
+        [usePhoneSetting] + AppLanguageCatalog.all.map { AppLanguage(code: $0.code) }
+
+    init(code: String) { self.code = code }
+
+    /// Unknown code falls back to "follow the phone" rather than trapping. A
+    /// backup restored from a newer build can legitimately name a locale this
+    /// build does not have.
+    init(storedValue: String?) {
+        let v = storedValue ?? ""
+        self = (v.isEmpty || AppLanguageCatalog.entry(for: v) != nil)
+            ? AppLanguage(code: v) : .usePhoneSetting
     }
 
-    /// Locale to feed into the SwiftUI environment so `Text("...")`
-    /// literals resolve against the right .xcstrings entry. `nil`
-    /// means "let SwiftUI pick up the system locale".
-    var locale: Locale? {
-        switch self {
-        case .usePhoneSetting: return nil
-        default:               return Locale(identifier: rawValue)
-        }
+    private var entry: AppLanguageCatalog.Entry? { AppLanguageCatalog.entry(for: code) }
+
+    /// How this option is labelled in the picker.
+    ///
+    /// The split is load-bearing. "Use Phone Setting" is UI copy and SHOULD be
+    /// translated. A self-name must NOT be: someone scanning the list for 简体中文
+    /// cannot find "Chinese (Simplified)" rendered in a language they do not yet
+    /// read. Translating a self-name defeats the only reason it is there.
+    ///
+    /// These were previously typed `LocalizedStringKey`, which made every
+    /// self-name a catalog LOOKUP KEY. It rendered correctly only because the
+    /// lookup missed and `LocalizedStringKey` echoes its key back.
+    enum Label {
+        /// Translate this one.
+        case localized(LocalizedStringKey)
+        /// Render exactly these characters, whatever the UI language.
+        case verbatim(String)
     }
 
-    /// Forced layout direction. Only Arabic flips to RTL; everything
-    /// else (including future right-to-left scripts) returns `nil`
-    /// and SwiftUI's locale-driven default direction applies.
+    var label: Label {
+        guard let entry else { return .localized("Use Phone Setting") }
+        return .verbatim(entry.selfName)
+    }
+
+    /// Secondary line in the picker: the English name, so a user who half-reads
+    /// English can confirm their choice. Empty for "follow the phone".
+    var englishName: String { entry?.englishName ?? "" }
+
+    /// Locale fed into the SwiftUI environment so `Text("...")` literals resolve
+    /// against the right catalog entry. `nil` means "use the system locale".
+    var locale: Locale? { code.isEmpty ? nil : Locale(identifier: code) }
+
+    /// Forced layout direction.
+    ///
+    /// Measured, not assumed: `.environment(\.locale, ...)` does NOT drive
+    /// `\.layoutDirection`. SwiftUI seeds direction from the app's effective
+    /// localization, which is bootstrapped from `AppleLanguages` at PROCESS
+    /// LAUNCH, and switching language here is a soft restart (`.id(prefs.language)`
+    /// re-roots the view tree without restarting the process). So in-session
+    /// direction comes only from this value.
+    ///
+    /// Two things follow. Every RTL locale needs the force, not just Arabic:
+    /// ur, he, fa and ckb would otherwise render left-to-right. And a non-RTL
+    /// choice must return `.leftToRight` EXPLICITLY rather than nil, or a user on
+    /// an Arabic phone who picks English keeps a mirrored layout with English
+    /// text.
     var layoutDirection: LayoutDirection? {
-        switch self {
-        case .arabic: return .rightToLeft
-        default:      return nil
-        }
+        guard let entry else { return nil }   // follow the phone: OS decides
+        return entry.isRTL ? .rightToLeft : .leftToRight
     }
 }
 
@@ -142,7 +181,7 @@ final class DisplayPreferences {
     }
     var language: AppLanguage {
         didSet {
-            UserDefaults.standard.set(language.rawValue, forKey: Self.languageKey)
+            UserDefaults.standard.set(language.code, forKey: Self.languageKey)
             Self.persistAppleLanguages(for: language)
         }
     }
@@ -160,11 +199,10 @@ final class DisplayPreferences {
     /// the OS-level Settings → General → Language list.
     private static func persistAppleLanguages(for lang: AppLanguage) {
         let d = UserDefaults.standard
-        switch lang {
-        case .usePhoneSetting:
+        if lang.code.isEmpty {
             d.removeObject(forKey: "AppleLanguages")
-        default:
-            d.set([lang.rawValue], forKey: "AppleLanguages")
+        } else {
+            d.set([lang.code], forKey: "AppleLanguages")
         }
     }
 
@@ -184,7 +222,7 @@ final class DisplayPreferences {
         let d = UserDefaults.standard
         self.theme    = AppTheme(rawValue: d.string(forKey: Self.themeKey)    ?? "") ?? .usePhoneSetting
         self.autoLock = AutoLockTimeout(rawValue: d.string(forKey: Self.autoLockKey) ?? "") ?? .min2
-        self.language = AppLanguage(rawValue: d.string(forKey: Self.languageKey) ?? "") ?? .usePhoneSetting
+        self.language = AppLanguage(storedValue: d.string(forKey: Self.languageKey))
         self.resolvedColorScheme = nil
         refreshResolvedColorScheme()
         startAutomaticRefreshTimer()
@@ -198,7 +236,7 @@ final class DisplayPreferences {
         let d = UserDefaults.standard
         theme    = AppTheme(rawValue: d.string(forKey: Self.themeKey)    ?? "") ?? .usePhoneSetting
         autoLock = AutoLockTimeout(rawValue: d.string(forKey: Self.autoLockKey) ?? "") ?? .min2
-        language = AppLanguage(rawValue: d.string(forKey: Self.languageKey) ?? "") ?? .usePhoneSetting
+        language = AppLanguage(storedValue: d.string(forKey: Self.languageKey))
         refreshResolvedColorScheme()
     }
 

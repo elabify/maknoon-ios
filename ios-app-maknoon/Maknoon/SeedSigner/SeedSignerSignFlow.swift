@@ -44,7 +44,7 @@ struct SeedSignerSignFlow: View {
                     if let lastError {
                         Text(lastError).foregroundStyle(.red).font(.caption)
                     }
-                    Text("Hold the SeedSigner camera 6-10 inches from the phone")
+                    Text("Hold the SeedSigner camera 15-25 cm from the phone")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.white)
                     Button {

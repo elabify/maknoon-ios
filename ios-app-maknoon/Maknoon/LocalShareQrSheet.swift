@@ -58,7 +58,7 @@ struct LocalShareQrSheet: View {
                                 .padding(.horizontal, 24)
                                 .padding(.top, 4)
 
-                            Text("Frame \(currentIndex + 1) of \(frames.count)")
+                            Text(String(format: Loc.t("Frame %1$@ of %2$@"), "\(currentIndex + 1)", "\(frames.count)"))
                                 .font(.caption.monospaced())
                                 .foregroundStyle(.secondary)
 

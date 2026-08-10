@@ -18,8 +18,8 @@ enum BIP32Path {
         case malformed(String)
         var errorDescription: String? {
             switch self {
-            case .empty: return "Enter a derivation path."
-            case .malformed(let s): return "Not a valid derivation path: \(s)"
+            case .empty: return Loc.t("Enter a derivation path.")
+            case .malformed(let s): return String(format: Loc.t("Not a valid derivation path: %@"), "\(s)")
             }
         }
     }
@@ -167,7 +167,7 @@ struct DerivationPathAdvancedField: View {
     private var isProblem: Bool { !trimmed.isEmpty && !BIP32Path.isValid(trimmed) }
     private var hint: String {
         if trimmed.isEmpty {
-            return "Leave blank to use the standard path \(standardPath)."
+            return String(format: Loc.t("Leave blank to use the standard path %@."), "\(standardPath)")
         }
         return BIP32Path.isValid(trimmed)
             ? "Will derive at \(trimmed)."

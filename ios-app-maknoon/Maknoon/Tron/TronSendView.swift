@@ -320,6 +320,12 @@ struct TronSendView: View {
             HStack {
                 TextField("0.00", text: $amount)
                     .keyboardType(.decimalPad)
+                    .onChange(of: amount) { _, newValue in
+                        // Keep the field to ASCII digits and one ".", so what is
+                        // on screen is exactly what gets parsed and signed.
+                        let clean = AmountInput.normalize(newValue)
+                        if clean != newValue { amount = clean }
+                    }
                 if hasFiatRef {
                     Picker("", selection: $amountDenomination) {
                         Text(nativeDenomTag).tag(nativeDenomTag)
@@ -368,7 +374,7 @@ struct TronSendView: View {
     private var availableBalanceCaption: String? {
         if let token = selectedToken {
             guard let raw = tokenRawBalance else { return nil }
-            return "Available: \(token.format(rawAmountDecimal: raw)) \(token.symbol)"
+            return String(format: Loc.t("Available: %1$@ %2$@"), token.format(rawAmountDecimal: raw), token.symbol)
         }
         guard let sun = nativeSun else { return nil }
         let trx = Double(sun) / 1_000_000.0
@@ -549,15 +555,15 @@ struct TronSendView: View {
     private var deviceName: String {
         guard case .hardware(let deviceId, _, _) = descriptor?.kind,
               let dev = store.devices.find(id: deviceId)
-        else { return "device" }
+        else { return Loc.t("device") }
         return dev.label
     }
 
     private var primaryButtonLabel: String {
-        guard let descriptor else { return "Send" }
+        guard let descriptor else { return Loc.t("Send") }
         switch descriptor.kind {
-        case .software: return "Send"
-        case .hardware: return "Sign using \(deviceName)"
+        case .software: return Loc.t("Send")
+        case .hardware: return String(format: Loc.t("Sign using %@"), deviceName)
         }
     }
 
@@ -589,7 +595,7 @@ struct TronSendView: View {
         guard hasFiatRef, let assetId = activeAssetId else { return nil }
         if isFiatDenomination {
             guard let native = parsedNativeUnits, native > 0 else { return nil }
-            let f = NumberFormatter()
+            let f = AmountFormatting.formatter()
             f.minimumFractionDigits = 0
             f.maximumFractionDigits = selectedToken.map { Int($0.decimals) } ?? 6
             let nativeStr = f.string(from: NSDecimalNumber(value: native)) ?? String(native)
@@ -606,7 +612,7 @@ struct TronSendView: View {
     private var formattedNativeAmount: String {
         guard let native = parsedNativeUnits, native > 0 else { return "0" }
         let maxDecimals = selectedToken.map { Int($0.decimals) } ?? 6
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = maxDecimals
         return f.string(from: NSDecimalNumber(value: native)) ?? String(native)
@@ -615,7 +621,7 @@ struct TronSendView: View {
     private var broadcastExpiryHint: String {
         if case .signed(_, let expiresAt) = state {
             let seconds = max(0, Int(expiresAt.timeIntervalSinceNow))
-            return "Tron transactions expire ~60s after signing. Broadcast within \(seconds)s."
+            return String(format: Loc.t("Tron transactions expire ~60s after signing. Broadcast within %@s."), "\(seconds)")
         }
         return ""
     }

@@ -112,8 +112,8 @@ struct RegisterDeviceSheet: View {
     private var transportName: String {
         switch kind {
         case .yubikey:    return transport == .nfc ? "NFC" : "USB-C"
-        case .ledger:     return "Bluetooth"
-        case .trezor:     return "Bluetooth"
+        case .ledger:     return Loc.t("Bluetooth")
+        case .trezor:     return Loc.t("Bluetooth")
         case .seedsigner: return "camera"
         }
     }
@@ -133,7 +133,7 @@ struct RegisterDeviceSheet: View {
                     transport = .nfc
                     Task { await registerAndEnrollYubiKey() }
                 } label: {
-                    Label("Tap with NFC to add", systemImage: "wave.3.right.circle.fill")
+                    Label("Add with NFC", systemImage: "wave.3.right.circle.fill")
                 }
             } else {
                 Button {
@@ -155,7 +155,7 @@ struct RegisterDeviceSheet: View {
             Text("If your key has a FIDO2 PIN, enter it above; leave it blank for a no-PIN (tap-only) key. Enrollment uses FIDO2, which iPhone only exposes over NFC.")
                 .font(.caption).foregroundStyle(.secondary)
         case .ledger:
-            Text("Unlock the Ledger Nano X so we can locally confirm the device serial.").font(.callout)
+            Text("Unlock the Ledger Nano X so Maknoon can locally confirm the device serial.").font(.callout)
         case .trezor:
             Text("Unlock your Trezor so Maknoon can read its serial over Bluetooth.").font(.callout)
         case .seedsigner:

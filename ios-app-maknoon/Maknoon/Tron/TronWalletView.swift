@@ -250,8 +250,8 @@ struct TronWalletView: View {
     private var walletSubtitle: String {
         guard let w = activeWallet else { return "-" }
         switch w.kind {
-        case .software(let a):           return "Software · Account \(a)"
-        case .hardware(_, let a, _):     return "Hardware · Account \(a)"
+        case .software(let a):           return String(format: Loc.t("Software · Account %@"), "\(a)")
+        case .hardware(_, let a, _):     return String(format: Loc.t("Hardware · Account %@"), "\(a)")
         }
     }
 
@@ -587,9 +587,9 @@ struct TronWalletView: View {
 
     private var lastSyncSummary: String {
         if let last = lastSyncAt ?? activeWallet?.lastSyncAt {
-            return "Last sync \(RelativeDateTimeFormatter().localizedString(for: last, relativeTo: Date()))"
+            return String(format: Loc.t("Last sync %@"), Loc.relativeDate(last))
         }
-        return "Never synced"
+        return Loc.t("Never synced")
     }
 
     // MARK: -- refresh

@@ -21,9 +21,9 @@ enum TronDescriptorError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidAddress(let s): return "Invalid Tron address: \(s)"
-        case .hdWalletFailed(let m): return "HD wallet derivation failed: \(m)"
-        case .signingFailed(let m):  return "Tron signing failed: \(m)"
+        case .invalidAddress(let s): return String(format: Loc.t("Invalid Tron address: %@"), "\(s)")
+        case .hdWalletFailed(let m): return String(format: Loc.t("HD wallet derivation failed: %@"), "\(m)")
+        case .signingFailed(let m):  return String(format: Loc.t("Tron signing failed: %@"), "\(m)")
         }
     }
 }

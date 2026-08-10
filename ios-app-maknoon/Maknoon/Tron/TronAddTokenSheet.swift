@@ -95,7 +95,7 @@ struct TronAddTokenSheet: View {
             Text("Contract")
         } footer: {
             if network != .mainnet {
-                Text("\(network.displayName) is a Tron testnet. The catalog covers mainnet contracts only, so testnet tokens always land in the custom path. Get the testnet-specific contract address from \(network.displayName)'s explorer (mainnet USDT / USDC contracts do not exist on \(network.displayName)).")
+                Text(String(format: Loc.t("%1$@ is a Tron testnet. The catalog covers mainnet contracts only, so testnet tokens always land in the custom path. Get the testnet-specific contract address from %2$@'s explorer (mainnet USDT / USDC contracts do not exist on %3$@)."), "\(network.displayName)", "\(network.displayName)", "\(network.displayName)"))
                     .font(.caption)
                     .foregroundStyle(.orange)
             }
@@ -142,7 +142,7 @@ struct TronAddTokenSheet: View {
         } header: {
             Text("Token details")
         } footer: {
-            Text("Symbol \"\(meta.symbol)\", name \"\(meta.name)\", \(meta.decimals) decimals read from the contract. You can edit before adding if any look wrong.")
+            Text(String(format: Loc.t("Symbol \"%1$@\", name \"%2$@\", %3$@ decimals read from the contract. You can edit before adding if any look wrong."), "\(meta.symbol)", "\(meta.name)", "\(meta.decimals)"))
                 .font(.caption)
         }
     }

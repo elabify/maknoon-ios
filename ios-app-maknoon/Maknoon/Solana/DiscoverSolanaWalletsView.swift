@@ -5,7 +5,7 @@
 //
 // One biometric prompt for the whole sweep (the seed is read once at
 // the start). The cluster is passed in by the parent so the user is
-// scanning whichever network "Open on" was set to in the Add sheet.
+// scanning whichever chain "Chain to scan" was set to in the Add sheet.
 
 import SwiftUI
 
@@ -26,7 +26,7 @@ struct DiscoverSolanaWalletsView: View {
 
     @Environment(HolderStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    /// Cluster to scan. Passed from AddSolanaWalletSheet's "Open on"
+    /// Cluster to scan. Passed from AddSolanaWalletSheet's "Chain to scan"
     /// picker so the user is scanning whichever network they intend
     /// to land the discovered wallets on.
     let network: SolanaNetwork
@@ -80,7 +80,7 @@ struct DiscoverSolanaWalletsView: View {
             } header: {
                 Text("Scanning")
             } footer: {
-                Text("Walks accounts 0, 1, 2, ... \(isHardwareSource ? "on this device" : "under your recovery phrase") on \(network.displayName) until \(SolanaWalletDiscovery.emptyAccountGapLimit) consecutive empty accounts are found, then queries the configured RPC for balance + signatures per account.")
+                Text(String(format: Loc.t("Walks accounts 0, 1, 2, ... %1$@ on %2$@ until %3$@ consecutive empty accounts are found, then queries the configured RPC for balance + signatures per account."), isHardwareSource ? Loc.t("on this device") : Loc.t("under your recovery phrase"), "\(network.displayName)", "\(SolanaWalletDiscovery.emptyAccountGapLimit)"))
                     .font(.caption)
             }
 

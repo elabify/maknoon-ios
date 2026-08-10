@@ -26,7 +26,7 @@ struct TronSettingsView: View {
             } header: {
                 Text("Network")
             } footer: {
-                Text("Each Tron network has its own TronGrid endpoint and TronScan explorer. Wallets are address-compatible across networks; this picker only changes which set of overrides you're editing.")
+                Text("Each Tron chain has its own TronGrid endpoint and TronScan explorer. Wallets are address-compatible across chains; this picker only changes which set of overrides you're editing.")
                     .font(.caption)
             }
 

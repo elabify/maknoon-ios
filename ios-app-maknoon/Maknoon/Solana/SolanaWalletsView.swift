@@ -136,9 +136,9 @@ struct SolanaWalletsView: View {
     private func subtitle(for w: SolanaWalletDescriptor) -> String {
         switch w.kind {
         case .software(let a):
-            return "Software - account \(a)"
+            return String(format: Loc.t("Software · Account %@"), "\(a)")
         case .hardware(_, let a, _):
-            return "Hardware - account \(a)"
+            return String(format: Loc.t("Hardware · Account %@"), "\(a)")
         }
     }
 }

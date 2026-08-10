@@ -25,8 +25,8 @@ enum PINProtocolError: LocalizedError {
     case sharedSecretDeriveFailed(String)
     var errorDescription: String? {
         switch self {
-        case .aesFailed(let s):    return "AES-CBC failed (CCCryptorStatus \(s))"
-        case .sharedSecretDeriveFailed(let m): return "PIN protocol shared-secret derivation failed: \(m)"
+        case .aesFailed(let s):    return String(format: Loc.t("AES-CBC failed (CCCryptorStatus %@)"), "\(s)")
+        case .sharedSecretDeriveFailed(let m): return String(format: Loc.t("PIN protocol shared-secret derivation failed: %@"), "\(m)")
         }
     }
 }

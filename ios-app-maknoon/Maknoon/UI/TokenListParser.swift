@@ -25,7 +25,7 @@ enum TokenListParseError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingTokensArray: return "Catalog JSON did not include a `tokens` array."
+        case .missingTokensArray: return Loc.t("Catalog JSON did not include a `tokens` array.")
         }
     }
 }

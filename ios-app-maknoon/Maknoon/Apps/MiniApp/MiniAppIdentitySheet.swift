@@ -161,15 +161,36 @@ struct MiniAppIdentitySheet: View {
                         } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(SchemaPalette.forSchema(cred.header.schema).humanLabel)
+                                    // LEAD WITH THE PERSON'S NAME. This row used
+                                    // to open with the schema label and identify
+                                    // the credential only by a holder 0x, which is
+                                    // not something anyone can recognise: asked to
+                                    // pick a passport, a user got a hex string.
+                                    // Android already led with the name (its
+                                    // handler sends nickname ?? schema); iOS did
+                                    // not, so only iOS was unusable here.
+                                    Text(credentialTitle(cred))
                                         .font(.callout.weight(.medium))
                                         .foregroundStyle(.primary)
-                                    // The holder identity (0x) this credential attests, so
-                                    // the user knows which passport is being disclosed.
-                                    Text(holderShort(cred.header.sub))
-                                        .font(.caption.monospaced())
+                                    Text(SchemaPalette.forSchema(cred.header.schema).humanLabel)
+                                        .font(.caption)
                                         .foregroundStyle(.secondary)
+                                    // The holder identity (0x) this credential attests.
+                                    Text(holderShort(cred.header.sub))
+                                        .font(.caption2.monospaced())
+                                        .foregroundStyle(.tertiary)
                                     Text(issuerShort(cred.header.iss))
+                                        .font(.caption2.monospaced())
+                                        .foregroundStyle(.tertiary)
+                                    // What actually TELLS TWO PASSPORTS APART.
+                                    // The three lines above are the schema label,
+                                    // the holder and the issuer, and for a user's
+                                    // own two passports from one issuer under one
+                                    // identity all three are identical, so the
+                                    // picker rendered as a stack of clones and
+                                    // read as "it just picks one". Issue date and
+                                    // credential id are the fields that differ.
+                                    Text(credentialSubtitle(cred))
                                         .font(.caption2.monospaced())
                                         .foregroundStyle(.tertiary)
                                 }
@@ -232,9 +253,34 @@ struct MiniAppIdentitySheet: View {
         }
     }
 
+/// The name on the credential, which is what a person actually recognises.
+    ///
+    /// Passport credentials carry `givenName` + `familyName`; HolderStore already
+    /// uses the same pair to default a credential's nickname. Falls back to the
+    /// schema label when a credential has no name claims, so a non-identity
+    /// credential still gets a sensible heading rather than an empty line.
+    private func credentialTitle(_ cred: Credential) -> String {
+        let given = cred.claims["givenName"]?.displayText.trimmingCharacters(in: .whitespaces) ?? ""
+        let family = cred.claims["familyName"]?.displayText.trimmingCharacters(in: .whitespaces) ?? ""
+        let full = [given, family].filter { !$0.isEmpty }.joined(separator: " ")
+        return full.isEmpty ? SchemaPalette.forSchema(cred.header.schema).humanLabel : full
+    }
+
     private func issuerShort(_ did: String) -> String {
         if did.count <= 30 { return did }
         return String(did.prefix(18)) + "…" + String(did.suffix(8))
+    }
+
+    /// Issue date plus the short credential id: the two fields that actually
+    /// differ between a user's own passports. Deliberately data only, formatted
+    /// by the user's own locale, so it adds no translatable prose to a sheet
+    /// that already ships in 31 languages.
+    private func credentialSubtitle(_ cred: Credential) -> String {
+        let issued = Date(timeIntervalSince1970: TimeInterval(cred.header.iat))
+        let date = issued.formatted(date: .abbreviated, time: .omitted)
+        let cid = cred.header.cid
+        let shortCid = cid.count > 10 ? String(cid.prefix(10)) : cid
+        return "\(date) · \(shortCid)"
     }
 
     /// The 0x the holder DID encodes (did:elabify:...:holder:0x…), so the user
@@ -262,10 +308,23 @@ struct MiniAppIdentitySheet: View {
         return "\(value)"
     }
 
+    /// Human duration, formatted by the platform rather than by us.
+    ///
+    /// This was a hand-rolled ladder emitting "year(s)" / "month(s)" / "day(s)".
+    /// The "(s)" hack cannot be translated: Arabic has six plural forms and the
+    /// machine translator rendered the same trick elsewhere as a literal Arabic
+    /// parenthetical. Foundation already ships correctly pluralized, correctly
+    /// translated durations for every locale, so deferring to it is both less
+    /// code and more correct than authoring three plural keys by hand.
     private func humanAge(_ seconds: Int64) -> String {
-        let days = seconds / 86_400
-        if days % 365 == 0 { return "\(days / 365) year(s)" }
-        if days >= 30 { return "\(days / 30) month(s)" }
-        return "\(days) day(s)"
+        let days = Int(seconds / 86_400)
+        let components: DateComponents =
+            days % 365 == 0 && days != 0 ? DateComponents(year: days / 365)
+            : days >= 30                 ? DateComponents(month: days / 30)
+            : DateComponents(day: days)
+        // .wide gives "3 years"; the locale decides the plural form.
+        return DateComponentsFormatter.localizedString(from: components,
+                                                       unitsStyle: .full)
+            ?? "\(days)"
     }
 }

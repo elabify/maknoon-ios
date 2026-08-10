@@ -56,17 +56,17 @@ enum CBORError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unsupportedType(let b):
-            return "CBOR: unsupported initial byte 0x\(String(format: "%02X", b))"
+            return String(format: Loc.t("CBOR: unsupported initial byte 0x%@"), "\(String(format: "%02X", b))")
         case .truncated:
-            return "CBOR: input truncated before a complete value was read"
+            return Loc.t("CBOR: input truncated before a complete value was read")
         case .integerOverflow:
-            return "CBOR: integer length exceeded UInt64"
+            return Loc.t("CBOR: integer length exceeded UInt64")
         case .invalidUTF8:
-            return "CBOR: text string was not valid UTF-8"
+            return Loc.t("CBOR: text string was not valid UTF-8")
         case .encodingTooLarge:
-            return "CBOR: encoded value exceeds 64-bit length"
+            return Loc.t("CBOR: encoded value exceeds 64-bit length")
         case .unexpectedMajorType(let expected, let got):
-            return "CBOR: expected major type \(expected), got \(got)"
+            return String(format: Loc.t("CBOR: expected major type %1$@, got %2$@"), "\(expected)", "\(got)")
         }
     }
 }

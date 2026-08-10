@@ -22,7 +22,7 @@ enum HardwareWalletKind: String, CaseIterable, Codable, Sendable {
         switch self {
         case .trezor: return "Trezor"
         case .ledger: return "Ledger Nano X"
-        case .mock:   return "Demo (no hardware)"
+        case .mock:   return Loc.t("Demo (no hardware)")
         }
     }
 
@@ -256,11 +256,11 @@ enum HardwareWalletError: Error, CustomStringConvertible, LocalizedError {
     var description: String {
         switch self {
         case .notImplemented(let k):
-            return "\(k.displayName) BLE client not yet shipped; pair with \(HardwareWalletKind.mock.displayName) for now."
+            return String(format: Loc.t("%1$@ BLE client not yet shipped; pair with %2$@ for now."), "\(k.displayName)", "\(HardwareWalletKind.mock.displayName)")
         case .userCancelled:
-            return "User cancelled on-device confirmation"
+            return Loc.t("User cancelled on-device confirmation")
         case .transport(let m):
-            return "Hardware transport error: \(m)"
+            return String(format: Loc.t("Hardware transport error: %@"), "\(m)")
         }
     }
 

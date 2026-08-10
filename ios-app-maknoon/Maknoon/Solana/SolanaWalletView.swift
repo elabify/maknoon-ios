@@ -270,8 +270,8 @@ struct SolanaWalletView: View {
     private var walletSubtitle: String {
         guard let w = activeWallet else { return "-" }
         switch w.kind {
-        case .software(let a):           return "Software · Account \(a)"
-        case .hardware(_, let a, _):     return "Hardware · Account \(a)"
+        case .software(let a):           return String(format: Loc.t("Software · Account %@"), "\(a)")
+        case .hardware(_, let a, _):     return String(format: Loc.t("Hardware · Account %@"), "\(a)")
         }
     }
 
@@ -497,9 +497,9 @@ struct SolanaWalletView: View {
         // refreshes that don't touch the descriptor); fall back to
         // the persisted descriptor timestamp on cold launch.
         if let last = lastSyncAt ?? activeWallet?.lastSyncAt {
-            return "Last sync \(RelativeDateTimeFormatter().localizedString(for: last, relativeTo: Date()))"
+            return String(format: Loc.t("Last sync %@"), Loc.relativeDate(last))
         }
-        return "Never synced"
+        return Loc.t("Never synced")
     }
 
     private func shorten(_ s: String) -> String {
@@ -850,15 +850,15 @@ struct PendingSolanaTxRow: View {
             let factor = pow(10.0, Double(decimals))
             let v = Double(pending.lamports) / factor
             let sign = pending.direction == .out ? "−" : "+"
-            return "\(sign)\(formatted(v, maxFraction: Int(decimals))) \(symbol)"
+            return BidiIsolation.ltr("\(sign)\(formatted(v, maxFraction: Int(decimals))) \(symbol)")
         }
         let sol = Double(pending.lamports) / 1_000_000_000.0
         let sign = pending.direction == .out ? "−" : "+"
-        return "\(sign)\(formatted(sol, maxFraction: 6)) SOL"
+        return BidiIsolation.ltr("\(sign)\(formatted(sol, maxFraction: 6)) SOL")
     }
 
     private func formatted(_ v: Double, maxFraction: Int) -> String {
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = maxFraction
         return f.string(from: NSDecimalNumber(decimal: Decimal(v))) ?? String(v)

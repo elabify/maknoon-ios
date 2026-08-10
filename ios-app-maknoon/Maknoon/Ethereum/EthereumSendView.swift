@@ -367,7 +367,7 @@ struct EthereumSendView: View {
             }
             if let pending = pendingChainSwitch {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("That code is for \(pending.displayName). This wallet is on \(activeNetwork.displayName).")
+                    Text(String(format: Loc.t("That code is for %1$@. This wallet is on %2$@."), "\(pending.displayName)", "\(activeNetwork.displayName)"))
                         .font(.caption)
                         .foregroundStyle(.orange)
                     Button("Switch to \(pending.displayName) and continue") {
@@ -556,6 +556,12 @@ struct EthereumSendView: View {
             HStack {
                 TextField("0.00", text: $amountStr)
                     .keyboardType(.decimalPad)
+                    .onChange(of: amountStr) { _, newValue in
+                        // Keep the field to ASCII digits and one ".", so what is
+                        // on screen is exactly what gets parsed and signed.
+                        let clean = AmountInput.normalize(newValue)
+                        if clean != newValue { amountStr = clean }
+                    }
                 if hasFiatRef {
                     Picker("", selection: $amountDenomination) {
                         Text(ticker).tag(ticker)
@@ -709,7 +715,7 @@ struct EthereumSendView: View {
                 Text("\(est.baseFeePerGas.displayGwei()) gwei").font(.caption.monospaced())
             }
             HStack {
-                Text("Priority tip").font(.caption).foregroundStyle(.secondary)
+                Text("Priority fee").font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 Text("\(est.maxPriorityFeePerGas.displayGwei()) gwei").font(.caption.monospaced())
             }
@@ -770,7 +776,7 @@ struct EthereumSendView: View {
                     let totalCost = amt + maxFee
                     VStack(alignment: .leading, spacing: 2) {
                         HStack {
-                            Text("Worst-case total").font(.caption.weight(.semibold))
+                            Text("Most you could pay").font(.caption.weight(.semibold))
                             Spacer()
                             Text(totalCost.display(ticker: ticker, maxDecimals: 8))
                                 .font(.caption.monospaced().weight(.semibold))
@@ -861,7 +867,7 @@ struct EthereumSendView: View {
                     .font(.caption)
             } else if let hash = broadcastedTxHash {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Broadcast: \(hash.prefix(10))…\(hash.suffix(6))")
+                    Text(String(format: Loc.t("Broadcast: %1$@…%2$@"), "\(hash.prefix(10))", "\(hash.suffix(6))"))
                         .font(.caption.monospaced())
                     if let url = explorerTxURL(hash: hash) {
                         Link("Open in explorer", destination: url).font(.caption)
@@ -953,7 +959,7 @@ struct EthereumSendView: View {
     }
 
     private func formatAsUnits(_ w: EthereumWeiValue, decimals: Int) -> String {
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = decimals
         return f.string(from: NSDecimalNumber(decimal: w.units(decimals: decimals))) ?? "0"

@@ -17,14 +17,14 @@ struct EthereumNetworkPickerSheet: View {
         NavigationStack {
             ScrollViewReader { proxy in
                 List {
-                    Section("Mainnets") {
+                    Section("Mainnet chains") {
                         ForEach(EthereumNetwork.displayOrdered.filter { !$0.isTestnet }, id: \.self) { net in
                             row(net.displayName, id: .builtin(net)) {
                                 store.ethereumWalletStore.setCurrentNetwork(net, for: walletId)
                             }
                         }
                     }
-                    Section("Testnets") {
+                    Section("Testnet chains") {
                         ForEach(EthereumNetwork.displayOrdered.filter { $0.isTestnet }, id: \.self) { net in
                             row(net.displayName, id: .builtin(net)) {
                                 store.ethereumWalletStore.setCurrentNetwork(net, for: walletId)

@@ -72,7 +72,7 @@ struct CurrencySettingsView: View {
                             .onChange(of: prefs.fxBaseURL) { _, _ in
                                 store.assetPrices.refreshAll(fiat: prefs.code)
                             }
-                        Button("Reset to defaults") {
+                        Button("Use defaults") {
                             prefs.coinGeckoBaseURL = FiatPreferences.defaultCoinGecko
                             prefs.fxBaseURL = FiatPreferences.defaultFX
                             store.assetPrices.refreshAll(fiat: prefs.code)

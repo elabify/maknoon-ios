@@ -354,9 +354,9 @@ struct ReceiveSheet: View {
 
     private func pendingDetail(attempt: Int, etaSeconds: Int?) -> String {
         if let etaSeconds, etaSeconds > 0 {
-            return "Batch flushes every \(etaSeconds)s. Attempt \(attempt), retrying automatically."
+            return String(format: Loc.t("Batch flushes every %1$@s. Attempt %2$@, retrying automatically."), "\(etaSeconds)", "\(attempt)")
         }
-        return "Attempt \(attempt). Retrying every 10s until the batch flushes."
+        return String(format: Loc.t("Attempt %@. Retrying every 10s until the batch flushes."), "\(attempt)")
     }
 
     private func runPolling(url: URL) async {

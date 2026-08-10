@@ -48,7 +48,7 @@ struct BitcoinLabelEditSheet: View {
                 } header: {
                     Text("Label")
                 } footer: {
-                    Text("Labels are stored on this device only and are not shared with anyone else.")
+                    Text("Labels are stored on this phone only and are not shared with anyone else.")
                         .font(.caption)
                 }
 

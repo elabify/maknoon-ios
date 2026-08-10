@@ -246,7 +246,7 @@ struct LightningSendView: View {
                     }
                 }
                 if (req.commentAllowed ?? 0) > 0 {
-                    TextField("Comment (optional, max \(req.commentAllowed!) chars)", text: $lnurlComment)
+                    TextField("Comment (optional, max \(req.commentAllowed!) characters)", text: $lnurlComment)
                 }
             } header: {
                 Text("Amount")

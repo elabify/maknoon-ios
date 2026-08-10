@@ -163,9 +163,26 @@ struct AppStoreEntry: Codable, Identifiable, Hashable, Sendable {
     /// in `MiniAppCapability.swift`.
     let capabilities: [DeclaredCapability]?
 
+    /// Per-locale overrides for the copy a user reads, keyed by the roster code
+    /// ("de", "zh-Hans"). Absent or partial is normal: a field is written only
+    /// when its translation differs from the base, so a protected term such as
+    /// "Point of Sale" contributes nothing. Everything falls back to the base
+    /// field, which never moves, so a catalog carrying this key still decodes
+    /// in a client that has never heard of it.
+    let i18n: [String: LocalizedCopy]?
+
     struct DeclaredCapability: Codable, Hashable, Sendable {
         let name: String
         let reason: String?
+    }
+
+    struct LocalizedCopy: Codable, Hashable, Sendable {
+        let title: String?
+        let summary: String?
+        let details: String?
+        let statusLabel: String?
+        /// capability token -> localized reason.
+        let capabilities: [String: String]?
     }
 
     init(
@@ -183,7 +200,8 @@ struct AppStoreEntry: Codable, Identifiable, Hashable, Sendable {
         manifestURL: URL? = nil,
         manifestSha256: String? = nil,
         permissions: [String]? = nil,
-        capabilities: [DeclaredCapability]? = nil
+        capabilities: [DeclaredCapability]? = nil,
+        i18n: [String: LocalizedCopy]? = nil
     ) {
         self.id = id
         self.title = title
@@ -200,6 +218,31 @@ struct AppStoreEntry: Codable, Identifiable, Hashable, Sendable {
         self.manifestSha256 = manifestSha256
         self.permissions = permissions
         self.capabilities = capabilities
+        self.i18n = i18n
+    }
+
+    /// The copy block for the user's chosen app language, if the catalog
+    /// carries one. `MiniAppLocale.normalize` is the same resolver the mini-app
+    /// bundles use, so the store listing and the app inside it never disagree
+    /// about which language the user is in.
+    private var localizedCopy: LocalizedCopy? {
+        guard let i18n, !i18n.isEmpty else { return nil }
+        let code = MiniAppLocale.normalize(Loc.activeLanguageTag)
+        return i18n[code]
+    }
+
+    /// Title/summary/details/status as the user should read them. Each falls
+    /// back to the base English field.
+    var localizedTitle: String { localizedCopy?.title ?? title }
+    var localizedSummary: String { localizedCopy?.summary ?? summary }
+    var localizedDetails: String { localizedCopy?.details ?? details }
+    var localizedStatusLabel: String { localizedCopy?.statusLabel ?? statusLabel }
+
+    /// The consent sentence for one capability, localized. This is the copy on
+    /// the sheet where a user decides what an app may do.
+    func localizedReason(for token: String) -> String? {
+        localizedCopy?.capabilities?[token]
+            ?? capabilities?.first(where: { $0.name == token })?.reason
     }
 
     /// True when this entry is a runnable mini app (vs a metadata-only row).
@@ -241,7 +284,7 @@ struct AppStoreEntry: Codable, Identifiable, Hashable, Sendable {
            let r = match.reason, !r.isEmpty {
             return r
         }
-        return MiniAppCapabilityRegistry.spec(token)?.reason ?? token
+        return MiniAppCapabilityRegistry.spec(token)?.localizedReason ?? token
     }
 }
 

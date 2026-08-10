@@ -129,7 +129,7 @@ struct BitcoinSendView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(message).foregroundStyle(.red).font(.callout)
                             if let debugCode {
-                                Text("Debug code: \(debugCode)")
+                                Text("Support code: \(debugCode)")
                                     .font(.caption.monospaced())
                                     .foregroundStyle(.secondary)
                                     .textSelection(.enabled)
@@ -390,6 +390,12 @@ struct BitcoinSendView: View {
             HStack {
                 TextField(amountPlaceholder, text: $amountInput)
                     .keyboardType(amountKeyboard)
+                    .onChange(of: amountInput) { _, newValue in
+                        // Keep the field to ASCII digits and one ".", so what is
+                        // on screen is exactly what gets parsed and signed.
+                        let clean = AmountInput.normalize(newValue)
+                        if clean != newValue { amountInput = clean }
+                    }
                 Picker("", selection: $amountDenomination) {
                     ForEach(denominationOptions, id: \.self) { Text($0).tag($0) }
                 }
@@ -428,11 +434,11 @@ struct BitcoinSendView: View {
         if coinControl, !selectedUtxos.isEmpty {
             let sats = selectedUtxosTotalSat
             let count = selectedUtxos.count
-            return "Available: \(formatBTC(sats)) BTC (\(sats.formatted()) sats) from \(count) selected UTXO\(count == 1 ? "" : "s")"
+            return String(format: Loc.t("Available: %1$@ BTC (%2$@ sats) from %3$@ selected UTXOs"), "\(formatBTC(sats))", "\(sats.formatted())", "\(count)")
         }
-        guard let b = balance else { return "Available: loading…" }
+        guard let b = balance else { return Loc.t("Available: loading…") }
         let total = b.total.toSat()
-        return "Available: \(formatBTC(total)) BTC (\(total.formatted()) sats)"
+        return String(format: Loc.t("Available: %1$@ BTC (%2$@ sats)"), "\(formatBTC(total))", "\(total.formatted())")
     }
 
     /// Max amount the user can spend right now, sourced from a BDK
@@ -689,7 +695,7 @@ struct BitcoinSendView: View {
                         if selectedUtxos.isEmpty {
                             Label("Select UTXOs…", systemImage: "checklist")
                         } else {
-                            Label("\(selectedUtxos.count) UTXO\(selectedUtxos.count == 1 ? "" : "s") selected", systemImage: "checklist.checked")
+                            Label("\(selectedUtxos.count) UTXOs selected", systemImage: "checklist.checked")
                         }
                     }
                 }
@@ -761,21 +767,21 @@ struct BitcoinSendView: View {
 
     private var idleButtonLabel: String {
         switch signingMechanism {
-        case .software:    return "Sign"
-        case .airgappedPSBT: return "Generate PSBT for offline signing"
+        case .software:    return Loc.t("Sign")
+        case .airgappedPSBT: return Loc.t("Generate PSBT for offline signing")
         case .hardwareBLE:
             let name = boundDevice?.label ?? "device"
-            return "Sign using Hardware Wallet, \(name)"
+            return String(format: Loc.t("Sign using Hardware Wallet, %@"), "\(name)")
         }
     }
 
     private var inProgressButtonLabel: String {
         switch signingMechanism {
-        case .software:    return "Signing locally…"
-        case .airgappedPSBT: return "Building PSBT…"
+        case .software:    return Loc.t("Signing on this phone…")
+        case .airgappedPSBT: return Loc.t("Building PSBT…")
         case .hardwareBLE:
             let name = boundDevice?.label ?? "device"
-            return "Signing on \(name)…"
+            return String(format: Loc.t("Signing on %@…"), name)
         }
     }
 

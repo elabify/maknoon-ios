@@ -28,7 +28,7 @@ enum COSEKeyError: LocalizedError {
         case .missingX:               return "COSE_Key was missing the x coordinate"
         case .missingY:               return "COSE_Key was missing the y coordinate"
         case .wrongLength:            return "COSE_Key x/y coordinates were not 32 bytes each"
-        case .keyImportFailed(let m): return "Could not import COSE_Key as P-256 public: \(m)"
+        case .keyImportFailed(let m): return String(format: Loc.t("Could not import COSE_Key as P-256 public: %@"), "\(m)")
         }
     }
 }

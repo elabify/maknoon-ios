@@ -24,10 +24,10 @@ enum TronRPCError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badURL(let s):    return "Invalid Tron RPC URL: \(s)"
-        case .transport(let m): return "Tron RPC transport error: \(m)"
-        case .decode(let m):    return "Tron RPC decode error: \(m)"
-        case .server(let m):    return "Tron RPC server error: \(m)"
+        case .badURL(let s):    return String(format: Loc.t("Invalid Tron RPC URL: %@"), "\(s)")
+        case .transport(let m): return String(format: Loc.t("Tron RPC transport error: %@"), "\(m)")
+        case .decode(let m):    return String(format: Loc.t("Tron RPC decode error: %@"), "\(m)")
+        case .server(let m):    return String(format: Loc.t("Tron RPC server error: %@"), "\(m)")
         }
     }
 }

@@ -144,7 +144,7 @@ struct AddHardwareDeviceFlow: View {
         switch kind {
         case .ledger:     return "Bluetooth hardware wallets"
         case .trezor:     return "Bluetooth hardware wallets"
-        case .seedsigner: return "Air-gapped Bitcoin signer paired by scanning QR codes."
+        case .seedsigner: return Loc.t("Air-gapped Bitcoin signer paired by scanning QR codes.")
         case .yubikey:    return "Security key for hardware second factor."
         }
     }

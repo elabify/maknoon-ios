@@ -21,9 +21,9 @@ enum CommerceSolanaPayment {
         case noSignature
         var errorDescription: String? {
             switch self {
-            case .badAmount: return "Payment amount is not a positive number."
-            case .badRPCURL: return "The network RPC URL is invalid."
-            case .noSignature: return "Could not read the transaction signature."
+            case .badAmount: return Loc.t("Payment amount is not a positive number.")
+            case .badRPCURL: return Loc.t("The network RPC URL is invalid.")
+            case .noSignature: return Loc.t("Could not read the transaction signature.")
             }
         }
     }

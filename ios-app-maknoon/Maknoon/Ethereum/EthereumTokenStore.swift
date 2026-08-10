@@ -40,7 +40,7 @@ final class EthereumTokenStore: @unchecked Sendable {
         return tokensByNetwork[network] ?? []
     }
 
-    /// Chain-wide overload accepting a resolved network. Custom networks
+    /// Chain-wide overload accepting a resolved network. Custom chains
     /// (user-defined chains) don't currently have tokens.
     func tokens(on resolved: ResolvedNetwork) -> [EthereumToken] {
         switch resolved.networkID {

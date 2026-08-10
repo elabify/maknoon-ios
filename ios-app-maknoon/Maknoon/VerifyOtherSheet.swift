@@ -215,12 +215,12 @@ struct VerifyOtherSheet: View {
             }
             Section {
                 DisclosureGroup { onChainContent } label: {
-                    groupLabel("Online verification (on-chain)", badgeOnchainStatus())
+                    groupLabel(Loc.t("Online verification (on-chain)"), badgeOnchainStatus())
                 }
             }
             Section {
                 DisclosureGroup { havidContent } label: {
-                    groupLabel("Organization identity (HAVID)", havidStatus())
+                    groupLabel(Loc.t("Organisation identity (HAVID)"), havidStatus())
                 }
             }
             Section {
@@ -257,7 +257,7 @@ struct VerifyOtherSheet: View {
                         ForEach(v.disclosed.keys.sorted(), id: \.self) { k in
                             kv(k, v.disclosed[k]?.prettyText ?? "-")
                         }
-                    } label: { groupLabel("Disclosed claims (\(v.disclosed.count))", .neutral) }
+                    } label: { groupLabel(String(format: Loc.t("Disclosed claims (%@)"), String(v.disclosed.count)), .neutral) }
                 }
             }
             Section {
@@ -278,17 +278,17 @@ struct VerifyOtherSheet: View {
                     row("expiryValid",       v.checks.expiryValid)
                     // verifierRequestValid is omitted: the open "Verify credential"
                     // flow sends no verifier request, so it is never applicable here.
-                } label: { groupLabel("Cryptographic checks", cryptoStatus(v)) }
+                } label: { groupLabel(Loc.t("Cryptographic checks"), cryptoStatus(v)) }
             }
             if v.decision != "SELF_ATTESTED" {
                 Section {
                     DisclosureGroup { onChainContent } label: {
-                        groupLabel("Online verification (on-chain)", onchainStatus())
+                        groupLabel(Loc.t("Online verification (on-chain)"), onchainStatus())
                     }
                 }
                 Section {
                     DisclosureGroup { havidContent } label: {
-                        groupLabel("Organization identity (HAVID)", havidStatus())
+                        groupLabel(Loc.t("Organisation identity (HAVID)"), havidStatus())
                     }
                 }
             }
@@ -314,12 +314,12 @@ struct VerifyOtherSheet: View {
             }
         } else if let oc = onChain {
             if oc.reachedChain {
-                onchainRow("Issuer registered", oc.issuerRegistered)
-                onchainRow("Not revoked", oc.notRevoked)
-                onchainRow("Root current", oc.rootCurrent)
-                onchainRow("Header signature (on-chain key)", oc.headerSigValid)
+                onchainRow(Loc.t("Issuer registered"), oc.issuerRegistered)
+                onchainRow(Loc.t("Not revoked"), oc.notRevoked)
+                onchainRow(Loc.t("Root current"), oc.rootCurrent)
+                onchainRow(Loc.t("Header signature (on-chain key)"), oc.headerSigValid)
                 if let csca = oc.cscaProvenance {
-                    onchainRow("Passport CSCA provenance", csca)
+                    onchainRow(Loc.t("Passport CSCA provenance"), csca)
                 }
             } else {
                 HStack(spacing: 10) {
@@ -394,7 +394,7 @@ struct VerifyOtherSheet: View {
             Spacer(minLength: 8)
             switch tier {
             case .pass:
-                Label("verified", systemImage: "checkmark.seal.fill")
+                Label("Verified", systemImage: "checkmark.seal.fill")
                     .labelStyle(.iconOnly).foregroundStyle(.green)
             case .fail(let reason):
                 Label(reason, systemImage: "xmark.octagon.fill")
@@ -451,7 +451,7 @@ struct VerifyOtherSheet: View {
                 Label("Issuer certificate matched", systemImage: "checkmark.shield.fill")
                     .font(.callout).foregroundStyle(.green)
                 if let subject = h.subject, !subject.isEmpty {
-                    kv("Certificate subject", subject)
+                    kv(Loc.t("Certificate subject"), subject)
                 }
             case .keyAlignmentFailure, .integrityFailure, .expiredRevoked:
                 HStack(alignment: .top, spacing: 8) {
@@ -564,7 +564,7 @@ struct VerifyOtherSheet: View {
                     "Cryptographic checks passed. Confirming issuer registration, revocation, and root on-chain.")
         }
         if !oc.reachedChain {
-            return ("wifi.slash", .orange, "Valid on this device (offline)",
+            return ("wifi.slash", .orange, "Valid on this phone (offline)",
                     "Cryptographically valid, but the chain could not be reached to confirm the issuer. Tap retry below.")
         }
         // A genuine on-chain FAILURE (revoked, unregistered, bad signature, stale

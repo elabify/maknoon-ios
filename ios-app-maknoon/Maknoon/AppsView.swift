@@ -127,7 +127,7 @@ struct AppsView: View {
                 .foregroundStyle(.tertiary)
             Text("No apps installed yet")
                 .font(.callout.weight(.semibold))
-            Text("Tap the + in the top right to browse the Maknoon Apps catalog (and any catalogs you have added in Settings > Apps).")
+            Text("Tap the + to browse the Maknoon Apps catalog (and any catalogs you have added in Settings > Apps).")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -223,9 +223,7 @@ struct AppsView: View {
 
     private func formatRelative(_ unix: Int64) -> String {
         let date = Date(timeIntervalSince1970: TimeInterval(unix))
-        let f = RelativeDateTimeFormatter()
-        f.unitsStyle = .short
-        return f.localizedString(for: date, relativeTo: Date())
+        return Loc.relativeDate(date, style: .short)
     }
 }
 

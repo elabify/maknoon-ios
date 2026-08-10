@@ -100,7 +100,7 @@ struct RecoveryView: View {
                         .font(.title3)
                         .foregroundStyle(.purple)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Type the 24 recovery words")
+                        Text("Type the 24 words of your recovery phrase")
                             .font(.callout.weight(.semibold))
                             .foregroundStyle(.primary)
                         Text("From your offline paper or metal backup. Add your passphrase too if you set one.")
@@ -125,7 +125,7 @@ struct RecoveryView: View {
                         Text("Restore from backup file")
                             .font(.callout.weight(.semibold))
                             .foregroundStyle(.primary)
-                        Text("Pick the encrypted backup file you saved earlier (anywhere in iCloud Drive, On My iPhone, or another Files-app location). You will need the passphrase.")
+                        Text("Pick the encrypted backup file you saved earlier (anywhere in iCloud Drive, On My iPhone, or another Files-app location). You will need the backup password.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -164,7 +164,7 @@ struct RecoveryView: View {
 
             if !words.isEmpty {
                 HStack(spacing: 6) {
-                    Text("\(words.count) of 24 words")
+                    Text(String(format: Loc.t("%@ of 24 words"), "\(words.count)"))
                         .font(.caption)
                         .foregroundStyle(words.count == 24 ? .primary : .secondary)
                     if let firstInvalid = firstInvalidWord() {
@@ -180,6 +180,15 @@ struct RecoveryView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 RevealableSecureField(text: $passphrase)
+                // WARNS, never blocks. Someone who set a non-ASCII password on
+                // an older build has to be able to reach their own funds;
+                // refusing them here would be the irreversible loss this policy
+                // exists to prevent. Creation is where we say no.
+                if let advice = PassphraseCharset.restoreWarning(for: passphrase) {
+                    Text(advice)
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                }
             }
 
             Button(action: { Task { await restoreFromWords() } }) {
@@ -218,6 +227,11 @@ struct RecoveryView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Password").font(.caption).foregroundStyle(.secondary)
                 RevealableSecureField(text: $passphrase)
+                if let advice = PassphraseCharset.restoreWarning(for: passphrase) {
+                    Text(advice)
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                }
             }
 
             Button(action: { showBackupImporter = true }) {
@@ -242,12 +256,12 @@ struct RecoveryView: View {
 
             DisclosureGroup("Advanced") {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Restoring from a seed phrase alone rebuilds your identity key, but it does NOT restore your verified credentials, settings, or local wallet data. Any verified credentials will be abandoned and must be manually reissued by their issuers.")
+                    Text("Restoring from a recovery phrase alone rebuilds your identity key, but it never restores your verified credentials, settings, or local wallet data. Any verified credentials will be abandoned and must be manually reissued by their issuers.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
 
                     Button(action: { mode = .wordsManual }) {
-                        Text("Restore from a 24-word seed phrase only")
+                        Text("Restore from a 24-word recovery phrase only")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)

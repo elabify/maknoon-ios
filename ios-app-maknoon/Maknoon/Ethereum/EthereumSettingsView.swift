@@ -26,7 +26,7 @@ struct EthereumSettingsView: View {
                             Text($0.displayName).tag($0)
                         }
                     }
-                    Section("Testnets") {
+                    Section("Testnet chains") {
                         ForEach(EthereumNetwork.displayOrdered.filter { $0.isTestnet }, id: \.self) {
                             Text($0.displayName).tag($0)
                         }
@@ -110,7 +110,7 @@ struct EthereumSettingsView: View {
                     store.ethereumSettings.resetToDefaults()
                     loadFromStore()
                 } label: {
-                    Text("Reset all Ethereum settings")
+                    Text("Use default Ethereum settings")
                 }
             }
         }
@@ -141,7 +141,7 @@ struct EthereumSettingsView: View {
                             .foregroundStyle(Color.indigo)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(net.name).font(.callout.weight(.semibold))
-                            Text("chain \(net.chainId) · \(net.ticker)\(net.isTestnet ? " · testnet" : "")")
+                            Text(String(format: Loc.t("chain %1$@ · %2$@%3$@"), "\(net.chainId)", "\(net.ticker)", net.isTestnet ? " · testnet" : ""))
                                 .font(.caption.monospaced())
                                 .foregroundStyle(.secondary)
                         }
@@ -249,7 +249,7 @@ struct EthereumSettingsView: View {
         } header: {
             Text("Token logos")
         } footer: {
-            Text("Per-token URL substitutes `{chain}` (the network's Trust Wallet slug, e.g. ethereum, polygon, arbitrum) and `{address}` (checksummed contract). Default points at Trust Wallet's assets repo. Tokens without a logo fall back to a circle showing the first four characters of the symbol.")
+            Text("Per-token URL substitutes `{chain}` (the chain's Trust Wallet slug, e.g. ethereum, polygon, arbitrum) and `{address}` (checksummed contract). Default points at Trust Wallet's assets repo. Tokens without a logo fall back to a circle showing the first four characters of the symbol.")
                 .font(.caption)
         }
     }

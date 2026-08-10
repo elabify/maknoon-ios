@@ -265,9 +265,9 @@ struct DeviceReadyConfirmationSheet: View {
     /// Type here, remapped for the agreed copy without touching semantics).
     private func selectorLabel(_ mode: HiddenWalletSelection) -> String {
         switch mode {
-        case .standard:  return "None"
-        case .onDevice:  return "On Device"
-        case .hostTyped: return "Type Here"
+        case .standard:  return Loc.t("None")
+        case .onDevice:  return Loc.t("On Device")
+        case .hostTyped: return Loc.t("Type Here")
         }
     }
 
@@ -277,18 +277,18 @@ struct DeviceReadyConfirmationSheet: View {
             switch purpose {
             case .bitcoinWallet(let network), .bitcoinDiscover(let network):
                 let appName = network == .mainnet ? "Bitcoin" : "Bitcoin Test"
-                return "Unlock your Ledger and open the \(appName) app. The device should show the BTC home screen. Tap Continue when ready."
+                return String(format: Loc.t("Unlock your Ledger and open the %@ app. Tap Continue when ready."), "\(appName)")
             case .ethereumWallet, .ethereumDiscover, .ethereumSign:
-                return "Unlock your Ledger and open the Ethereum app. Tap Continue when ready."
+                return Loc.t("Unlock your Ledger and open the Ethereum app. Tap Continue when ready.")
             case .solanaWallet, .solanaDiscover, .solanaSign:
-                return "Unlock your Ledger and open the Solana app. The device should show the SOL home screen. Tap Continue when ready."
+                return Loc.t("Unlock your Ledger and open the Solana app. The device should show the SOL home screen. Tap Continue when ready.")
             case .tronWallet, .tronDiscover, .tronSign:
-                return "Unlock your Ledger and open the Tron app. The device should show the TRX home screen. Tap Continue when ready."
+                return Loc.t("Unlock your Ledger and open the Tron app. The device should show the TRX home screen. Tap Continue when ready.")
             case .identitySandwichUnlock, .identitySandwichEnroll, .identitySandwichDemote:
                 return "Unlock your Ledger and open the Ethereum app. The wrap signature uses Ethereum personal_sign, so the Ethereum app is what Maknoon talks to. Tap Continue when ready."
             }
         case .trezor:
-            return "Unlock your Trezor. Tap Continue when ready."
+            return Loc.t("Unlock your Trezor. Tap Continue when ready.")
         case .yubikey:
             return "Tap the YubiKey to the top of the phone when iOS shows the NFC sheet."
         case .seedsigner:
@@ -299,7 +299,7 @@ struct DeviceReadyConfirmationSheet: View {
     private var timeoutHint: String {
         switch device.kind {
         case .ledger, .trezor:
-            return "The device has ~30 seconds to respond once Maknoon connects. If the BLE link drops or the app times out, you can retry."
+            return Loc.t("The device has ~30 seconds to respond once Maknoon connects. If the BLE link drops or the app times out, you can retry.")
         case .yubikey:
             return "iOS holds the NFC session open for ~60 seconds."
         case .seedsigner:

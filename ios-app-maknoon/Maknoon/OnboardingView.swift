@@ -82,16 +82,16 @@ struct OnboardingView: View {
 
     private var navigationTitle: String {
         switch phase {
-        case .welcome:                  return "Welcome"
-        case .restore:                  return "Restore"
-        case .restoreEncryptedBackup:   return "Restore backup"
-        case .reveal:                   return "Recovery phrase"
-        case .verify:                   return "Verify phrase"
-        case .passphraseEntry:          return "Set password"
-        case .encryptedBackup:          return "Encrypted backup"
-        case .provisioning:             return "Setting up"
-        case .passportScan:             return "Scan passport"
-        case .recommendWallet:          return "First wallet"
+        case .welcome:                  return Loc.t("Welcome")
+        case .restore:                  return Loc.t("Restore")
+        case .restoreEncryptedBackup:   return Loc.t("Restore backup")
+        case .reveal:                   return Loc.t("Recovery phrase")
+        case .verify:                   return Loc.t("Verify phrase")
+        case .passphraseEntry:          return Loc.t("Set password")
+        case .encryptedBackup:          return Loc.t("Encrypted backup")
+        case .provisioning:             return Loc.t("Setting up")
+        case .passportScan:             return Loc.t("Scan passport")
+        case .recommendWallet:          return Loc.t("First wallet")
         }
     }
 
@@ -183,10 +183,13 @@ struct OnboardingView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("Store this OFFLINE", systemImage: "exclamationmark.shield")
-                        .font(.callout.weight(.medium))
+                    // Emphasis is weight and colour, not capitals: Hebrew, Arabic,
+                    // Persian, Sorani, Urdu and every Indic script are caseless, so
+                    // an ALL-CAPS warning simply vanishes in a third of the release.
+                    Label("Store this offline", systemImage: "exclamationmark.shield")
+                        .font(.callout.weight(.semibold))
                         .foregroundStyle(.orange)
-                    Text("The only safe place for these 24 words without encryption is paper or stamped metal, stored OFFLINE, in a locked safe. Never type them into any computer or phone. Never take a photo or screenshot. Anyone with this recovery phrase AND your password can recreate your identity.")
+                    Text("The only safe place for these 24 words without encryption is paper or stamped metal, stored offline, in a locked safe. Never type them into any computer or phone. Never take a photo or screenshot. Anyone with this recovery phrase and your password can recreate your identity.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -212,7 +215,11 @@ struct OnboardingView: View {
                 Divider().padding(.vertical, 4)
 
                 Toggle(isOn: $confirmedOffline) {
-                    Text("I have written this on paper or metal and stored it OFFLINE. I understand losing it means losing access.")
+                    // Impersonal on purpose. A first-person consent sentence forces a
+                    // grammatical gender in Hebrew, Arabic, Urdu, Persian, Sorani,
+                    // Hindi and the Romance languages, and this is the seed-loss
+                    // checkbox: it shipped masculine in two locales before this.
+                    Text("This is written on paper or metal and stored offline. Losing it means losing access.")
                         .font(.callout)
                 }
                 .toggleStyle(.switch)
@@ -310,9 +317,25 @@ struct OnboardingView: View {
                         .foregroundStyle(.red)
                 }
 
+                // Hidden unless the password actually contains something we
+                // cannot carry through PBKDF2 identically to a spec-conformant
+                // wallet, so almost nobody ever sees it. See PassphraseCharset.
+                if let problem = PassphraseCharset.rejectionMessage(for: passphrase) {
+                    Label {
+                        Text(problem)
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .padding(10)
+                    .background(Color.red.opacity(0.10))
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                }
+
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("Save it to a password manager NOW", systemImage: "key.horizontal")
-                        .font(.callout.weight(.medium))
+                    Label("Save it to a password manager now", systemImage: "key.horizontal")
+                        .font(.callout.weight(.semibold))
                     Text("This is the last time the password will be shown. Add it to a vetted password manager before you continue.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -328,6 +351,10 @@ struct OnboardingView: View {
                 .disabled(
                     passphrase.isEmpty
                     || passphrase != passphraseConfirm
+                    // Refuse to CREATE a passphrase we cannot reproduce
+                    // byte-for-byte in a spec-conformant wallet. Restore paths
+                    // deliberately only warn: see PassphraseCharset.
+                    || !PassphraseCharset.isAcceptable(passphrase)
                 )
 
                 if let errorMessage {
@@ -503,7 +530,7 @@ struct OnboardingView: View {
     private var passportScanView: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Label("Tap your Passport", systemImage: "person.text.rectangle")
+                Label("Hold your passport to the phone", systemImage: "person.text.rectangle")
                     .font(.title3.weight(.semibold))
                 Text("Maknoon reads your passport's chip on this phone and creates a digital identity that you control.")
                     .font(.callout)
@@ -522,7 +549,7 @@ struct OnboardingView: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     bulletRow("Read here: your passport chip is read on this phone.")
-                    bulletRow("Stays here: the photo and chip data never leave this device.")
+                    bulletRow("Stays here: the photo and chip data never leave this phone.")
                     bulletRow("Sent only if you choose: nothing is shared unless you ask for a verified credential later.")
                     bulletRow("The credential is signed by your key and can be checked by another Maknoon user offline, with no server.")
                 }
@@ -543,7 +570,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Label("Create your first wallet", systemImage: "creditcard")
                     .font(.title3.weight(.semibold))
-                Text("Maknoon supports many digital asset networks. For holding value, we only recommend Bitcoin: it is the only cryptocurrency proven as a long-term store of value. The safest option is a hardware wallet, but a software Bitcoin wallet is convenient for small amounts.")
+                Text("Maknoon supports many digital asset networks. For holding value, we only recommend Bitcoin: it is the only cryptocurrency we trust as a long-term store of value. The safest option is a hardware wallet, but a software Bitcoin wallet is convenient for small amounts.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
 

@@ -385,17 +385,17 @@ struct MiniAppCollectSheet: View {
             let shared = disclosedKeys.isEmpty
                 ? "nothing"
                 : disclosedKeys.sorted().joined(separator: ", ")
-            return "Missing: \(missing.joined(separator: ", ")). The customer shared: \(shared). Ask them to include the missing attributes and present again."
+            return String(format: Loc.t("Missing: %1$@. The customer shared: %2$@. Ask them to include the missing attributes and present again."), "\(missing.joined(separator: ", "))", "\(shared)")
         case "wrong_schema":
-            return "Wrong credential type. Expected \(requestedSchema ?? "a different credential"), but the customer presented \(actualSchema)."
+            return String(format: Loc.t("Wrong credential type. Expected %1$@, but the customer presented %2$@."), "\(requestedSchema ?? "a different credential")", "\(actualSchema)")
         case "stale_screening":
-            return "The customer's sanctions screening is missing or older than allowed. Ask for a fresh screening."
+            return Loc.t("The customer's sanctions screening is missing or older than allowed. Ask for a fresh screening.")
         case "sanctioned":
-            return "The customer's sanctions screening is not clean (flagged). Payment blocked."
+            return Loc.t("The customer's sanctions screening is flagged for review. Payment blocked.")
         case "verification_failed":
-            return "Could not verify the credential. \(summary)"
+            return String(format: Loc.t("Could not verify the credential. %@"), "\(summary)")
         default:
-            return "Declined: \(first)"
+            return String(format: Loc.t("Declined: %@"), "\(first)")
         }
     }
 }

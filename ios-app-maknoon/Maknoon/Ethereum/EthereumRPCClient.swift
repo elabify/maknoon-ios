@@ -28,11 +28,11 @@ struct EthereumRPCClient: Sendable {
                 // rate-limited free RPC endpoints. Point the user
                 // at the workaround rather than the raw error.
                 if c == -32603 {
-                    return "RPC provider returned an internal error. This is usually a rate-limit or transient outage on the public endpoint. Try a different RPC URL under Settings → Networks → Ethereum."
+                    return Loc.t("RPC provider returned an internal error. This is usually a rate-limit or transient outage on the public endpoint. Try a different RPC URL under Settings → Networks → Ethereum.")
                 }
                 return "RPC error \(c): \(m)"
             case .malformedResponse(let m):
-                return "Malformed RPC response: \(m)"
+                return String(format: Loc.t("Malformed RPC response: %@"), "\(m)")
             }
         }
     }

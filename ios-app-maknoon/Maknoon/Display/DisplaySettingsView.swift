@@ -35,29 +35,38 @@ struct DisplaySettingsView: View {
                         Text(timeout.label).tag(timeout)
                     }
                 } label: {
-                    Label("Auto-Lock", systemImage: "lock.circle")
+                    Label("Auto-lock", systemImage: "lock.circle")
                 }
                 .pickerStyle(.menu)
             } header: {
-                Text("Auto-Lock")
+                Text("Auto-lock")
             } footer: {
                 Text("Locks Maknoon after a period of inactivity. Unlock with Face ID, Touch ID, or your iPhone passcode.")
                     .font(.caption)
             }
 
             Section {
-                Picker(selection: $bindable.language) {
-                    ForEach(AppLanguage.allCases) { lang in
-                        Text(lang.label).tag(lang)
-                    }
+                // A pushed searchable screen, not a menu: 32 options in a menu is
+                // unusable, and this is the one screen a user needs to operate
+                // while unable to read the current language.
+                NavigationLink {
+                    LanguagePickerView()
                 } label: {
-                    Label("Language", systemImage: "globe")
+                    HStack {
+                        Label("Language", systemImage: "globe")
+                        Spacer()
+                        switch prefs.language.label {
+                        case .localized(let key):
+                            Text(key).foregroundStyle(.secondary)
+                        case .verbatim(let name):
+                            Text(verbatim: name).foregroundStyle(.secondary)
+                        }
+                    }
                 }
-                .pickerStyle(.menu)
             } header: {
                 Text("Language")
             } footer: {
-                Text("More languages will be added in future updates.")
+                Text("Languages other than English are machine-translated and being reviewed.")
                     .font(.caption)
             }
         }

@@ -27,9 +27,9 @@ enum EthereumMessageSigningError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .identityRequired:
-            return "Unlock Maknoon first; signing needs your wallet's private key."
+            return Loc.t("Unlock Maknoon first; signing needs your wallet's private key.")
         case .hardwareUnsupported:
-            return "Message signing is available for software wallets only. This wallet is hardware-backed; its key never leaves the device."
+            return Loc.t("Message signing is available for software wallets only. This wallet is hardware-backed; its key never leaves the device.")
         case .noWallet:
             return "No active Ethereum wallet. Pick one in the Ethereum tab first."
         case .signingFailed(let m):

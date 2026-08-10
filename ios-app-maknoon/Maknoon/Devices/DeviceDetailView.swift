@@ -317,9 +317,9 @@ struct DeviceDetailView: View {
     private func confirmationHintBody(for kind: DeviceKind) -> String {
         switch kind {
         case .ledger:
-            return "The Ethereum app is asking you to sign a wrap message. Press the right button on the Ledger to scroll through, then press both buttons together on 'Approve'. The wallet times out after ~30s of no input."
+            return Loc.t("The Ethereum app is asking you to sign a wrap message. Press the right button on the Ledger to scroll through, then press both buttons together on 'Approve'. The wallet times out after ~30s of no input.")
         case .trezor:
-            return "Confirm the wrap signature on your Trezor's touchscreen. The device times out after ~30s of no input."
+            return Loc.t("Confirm the wrap signature on your Trezor's touchscreen. The device times out after ~30s of no input.")
         case .yubikey:
             return "Tap the YubiKey when it flashes. iOS holds the NFC session open for ~60s."
         case .seedsigner:
@@ -350,9 +350,9 @@ struct DeviceDetailView: View {
         case .yubikey:
             return "Add this YubiKey as a second factor. Tap the YubiKey to the top of the iPhone when iOS shows the NFC sheet. Maknoon enrolls a FIDO2 credential and derives a deterministic ECDSA-based wrap key so the YubiKey can re-protect your recovery phrase. NFC tap only takes a second."
         case .ledger:
-            return "Add this Ledger as a second factor. Unlock the Ledger and open the ETHEREUM app on the device, then tap Add. Maknoon will reconnect over BLE, confirm the same serial, and sign a one-time wrap challenge whose deterministic signature derives the AES key that seals your BIP39 entropy. Confirm the prompt on the device."
+            return Loc.t("Add this Ledger as a second factor. Unlock the Ledger and open the ETHEREUM app on the device, then tap Add. Maknoon will reconnect over BLE, confirm the same serial, and sign a one-time wrap challenge whose deterministic signature derives the AES key that seals your BIP39 entropy. Confirm the prompt on the device.")
         case .trezor:
-            return "Add this Trezor as a second factor. Unlock the device and confirm the wrap signature on-screen."
+            return Loc.t("Add this Trezor as a second factor. Unlock the device and confirm the wrap signature on-screen.")
         case .seedsigner:
             return "SeedSigner is Bitcoin-only and cannot be a second factor."
         }
@@ -516,9 +516,7 @@ struct DeviceDetailView: View {
     }
 
     private func formatRelative(_ date: Date) -> String {
-        let f = RelativeDateTimeFormatter()
-        f.unitsStyle = .short
-        return f.localizedString(for: date, relativeTo: Date())
+        return Loc.relativeDate(date, style: .short)
     }
 }
 

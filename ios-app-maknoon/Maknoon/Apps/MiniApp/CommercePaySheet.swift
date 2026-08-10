@@ -138,7 +138,7 @@ struct CommercePaySheet: View {
                 Section { paymentRows } header: { Text("Payment") }
 
                 Section { identityRows } header: { Text("You will share") } footer: {
-                    Text("One confirmation shares the attributes above and pays from the selected wallet. Your keys never leave this device.")
+                    Text("One confirmation shares the attributes above and pays from the selected wallet. Your keys never leave this phone.")
                         .font(.caption)
                 }
 

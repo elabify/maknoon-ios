@@ -119,7 +119,7 @@ struct PresentAttributesView: View {
                 }
             }
             if !r.filter.requiredClaims.isEmpty {
-                Text("Wants: " + r.filter.requiredClaims.joined(separator: ", "))
+                Text(String(format: Loc.t("Wants: %@"), r.filter.requiredClaims.joined(separator: ", ")))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -252,7 +252,7 @@ struct PresentAttributesView: View {
                 }
                 .disabled(working)
                 Button { Task { await buildAndCopy() } } label: {
-                    Label("Copy Presentation", systemImage: "doc.on.clipboard")
+                    Label("Copy presentation", systemImage: "doc.on.clipboard")
                 }
                 .disabled(working)
             }
@@ -340,7 +340,7 @@ struct PresentAttributesView: View {
         } header: {
             Text("Share")
         } footer: {
-            Text("The Presentation is signed and ready. You decide where it goes, Elabify never mediates the verifier relationship.")
+            Text("The Presentation is signed and ready. You decide where it goes; Elabify never mediates the verifier relationship.")
                 .font(.caption)
         }
     }

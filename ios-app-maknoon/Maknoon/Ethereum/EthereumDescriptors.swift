@@ -22,9 +22,9 @@ enum EthereumDescriptorError: LocalizedError {
     case wrongIdentity
     var errorDescription: String? {
         switch self {
-        case .sandwichLocked:         return "Maknoon is locked"
-        case .hdWalletFailed(let m):  return "HD wallet derive failed: \(m)"
-        case .signingFailed(let m):   return "Ethereum signing failed: \(m)"
+        case .sandwichLocked:         return Loc.t("Maknoon is locked")
+        case .hdWalletFailed(let m):  return String(format: Loc.t("HD wallet derive failed: %@"), "\(m)")
+        case .signingFailed(let m):   return String(format: Loc.t("Ethereum signing failed: %@"), "\(m)")
         // ADR-0063: the seed-derived signer does not match the wallet's cached
         // address (an orphaned wallet, e.g. a mismatched backup restore).
         case .wrongIdentity:

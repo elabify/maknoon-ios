@@ -27,7 +27,7 @@ struct SolanaSettingsView: View {
             } header: {
                 Text("Network")
             } footer: {
-                Text("Each network has its own RPC and explorer. Wallets are bound to the network they were created on; this picker only changes which set of overrides you're editing.")
+                Text("Each chain has its own RPC and explorer. Wallets are bound to the chain they were created on; this picker only changes which set of overrides you're editing.")
                     .font(.caption)
             }
 

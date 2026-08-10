@@ -27,6 +27,34 @@ options:
     - en
     - ar
     - zh-Hans
+    - zh-Hant
+    - es
+    - hi
+    - fil
+    - pt
+    - ja
+    - ru
+    - ur
+    - fr
+    - de
+    - ku
+    - ckb
+    - bn
+    - ml
+    - ta
+    - he
+    - fa
+    - ko
+    - it
+    - nl
+    - tr
+    - sw
+    - aa
+    - am
+    - om
+    - so
+    - ti
+    - vi
     - Base
   groupSortPosition: top
 settings:
@@ -43,7 +71,7 @@ settings:
     # isolated SWIFT_VERSION.
     SWIFT_VERSION: "5.10"
     IPHONEOS_DEPLOYMENT_TARGET: "26.0"
-    MARKETING_VERSION: "0.6.9"
+    MARKETING_VERSION: "0.7.0"
     # Local-build default only. CI overrides via xcodebuild
     # CURRENT_PROJECT_VERSION=${{ github.run_number }} (ADR-0048 0.6.3 hardening) so
     # every TestFlight upload gets a unique, monotonic build number.
@@ -227,6 +255,34 @@ targets:
           - en
           - ar
           - zh-Hans
+          - zh-Hant
+          - es
+          - hi
+          - fil
+          - pt
+          - ja
+          - ru
+          - ur
+          - fr
+          - de
+          - ku
+          - ckb
+          - bn
+          - ml
+          - ta
+          - he
+          - fa
+          - ko
+          - it
+          - nl
+          - tr
+          - sw
+          - aa
+          - am
+          - om
+          - so
+          - ti
+          - vi
         CFBundleDevelopmentRegion: en
         # Surfaced in Settings → About so the user can compare against the
         # verifier server's /healthz buildCommit. Stays "dev" for local

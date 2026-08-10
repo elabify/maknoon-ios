@@ -163,7 +163,7 @@ struct MiniAppWeb3Sheet: View {
             }
         case .switchChain(let fromName, let toName, _):
             Section("Switch network") {
-                Text("This app wants to switch the active network.")
+                Text("This app wants to switch the active chain.")
                     .font(.callout).foregroundStyle(.secondary)
                 LabeledContent("From", value: fromName)
                 LabeledContent("To", value: toName)
@@ -173,28 +173,28 @@ struct MiniAppWeb3Sheet: View {
 
     private var title: String {
         switch request.kind {
-        case .connect: return "Connect"
-        case .signMessage: return "Sign message"
-        case .signTypedData: return "Sign typed data"
-        case .sendTransaction: return "Confirm send"
-        case .switchChain: return "Switch network"
+        case .connect: return Loc.t("Connect")
+        case .signMessage: return Loc.t("Sign message")
+        case .signTypedData: return Loc.t("Sign typed data")
+        case .sendTransaction: return Loc.t("Confirm send")
+        case .switchChain: return Loc.t("Switch network")
         }
     }
     private var confirmLabel: String {
         switch request.kind {
-        case .connect: return "Connect"
-        case .signMessage, .signTypedData: return "Sign"
-        case .sendTransaction: return "Send"
+        case .connect: return Loc.t("Connect")
+        case .signMessage, .signTypedData: return Loc.t("Sign")
+        case .sendTransaction: return Loc.t("Send")
         case .switchChain: return "Switch"
         }
     }
     private var reason: String {
         switch request.kind {
-        case .connect: return "Connect your wallet to \(request.appTitle)"
-        case .signMessage: return "Sign a message for \(request.appTitle)"
-        case .signTypedData: return "Sign typed data for \(request.appTitle)"
-        case .sendTransaction: return "Authorize sending from your wallet"
-        case .switchChain: return "Switch network for \(request.appTitle)"
+        case .connect: return String(format: Loc.t("Connect your wallet to %@"), "\(request.appTitle)")
+        case .signMessage: return String(format: Loc.t("Sign a message for %@"), "\(request.appTitle)")
+        case .signTypedData: return String(format: Loc.t("Sign typed data for %@"), "\(request.appTitle)")
+        case .sendTransaction: return Loc.t("Authorize sending from your wallet")
+        case .switchChain: return String(format: Loc.t("Switch network for %@"), "\(request.appTitle)")
         }
     }
 

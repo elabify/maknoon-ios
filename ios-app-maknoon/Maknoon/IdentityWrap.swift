@@ -20,17 +20,17 @@ enum IdentityWrapError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .signatureTooShort(let n):
-            return "Hardware-wallet wrap signature was \(n) bytes; need at least 32."
+            return String(format: Loc.t("Hardware-wallet wrap signature was %@ bytes; need at least 32."), "\(n)")
         case .sealFailed(let m):
-            return "Could not seal the second factor: \(m)"
+            return String(format: Loc.t("Could not seal the second factor: %@"), "\(m)")
         case .openFailed(let m):
             // Stay device-agnostic: this error fires for any hardware
             // device whose wrap key didn't match. The "different
             // device" hypothesis is also separately surfaced by
             // `deviceSerialMismatch`, so we don't repeat it here.
-            return "Could not unseal the second factor: \(m)."
+            return String(format: Loc.t("Could not unseal the second factor: %@."), "\(m)")
         case .deviceSerialMismatch(let exp, let act):
-            return "Maknoon is locked by a different device (expected \(exp), connected \(act))."
+            return String(format: Loc.t("Maknoon is locked by a different device (expected %1$@, connected %2$@)."), "\(exp)", "\(act)")
         }
     }
 }
@@ -44,17 +44,17 @@ func humanReadableWrapError(_ error: Error) -> String {
     if let cryptoErr = error as? CryptoKit.CryptoKitError {
         switch cryptoErr {
         case .authenticationFailure:
-            return "wrap key did not match (wrong device, or device signature drifted since enrollment)"
+            return Loc.t("wrap key did not match (wrong device, or device signature drifted since enrollment)")
         case .incorrectKeySize:
-            return "wrap key was the wrong size"
+            return Loc.t("wrap key was the wrong size")
         case .incorrectParameterSize:
-            return "wrap parameter was the wrong size"
+            return Loc.t("wrap parameter was the wrong size")
         case .underlyingCoreCryptoError(let code):
-            return "internal Crypto error (\(code))"
+            return String(format: Loc.t("internal Crypto error (%@)"), "\(code)")
         case .wrapFailure:
-            return "wrap failure"
+            return Loc.t("wrap failure")
         case .unwrapFailure:
-            return "unwrap failure"
+            return Loc.t("unwrap failure")
         @unknown default:
             return "Crypto error: \(error)"
         }

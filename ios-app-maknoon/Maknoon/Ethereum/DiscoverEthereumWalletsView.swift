@@ -57,7 +57,7 @@ struct DiscoverEthereumWalletsView: View {
 
     private var sourceLabel: String {
         switch source {
-        case .software: return "your recovery phrase"
+        case .software: return Loc.t("your recovery phrase")
         case .hardware(let id):
             return store.devices.find(id: id)?.label ?? "the hardware device"
         }

@@ -93,8 +93,8 @@ struct TapIDDocumentSheet: View {
 
     private var navTitle: String {
         switch step {
-        case .kindPicker: return "Tap ID document"
-        case .minted:     return "Saved"
+        case .kindPicker: return Loc.t("Hold ID document to phone")
+        case .minted:     return Loc.t("Saved")
         case .form, .scanning, .review, .error:
             return parameters.kind.displayName
         }
@@ -213,7 +213,7 @@ struct TapIDDocumentSheet: View {
             } footer: {
                 if !IDDocumentReader.isAvailable {
                     Label(
-                        "NFC reading isn't available on this device. You can still fill in the details, but the scan step will not work here.",
+                        "NFC reading isn't available on this phone. You can still fill in the details, but the scan step will not work here.",
                         systemImage: "exclamationmark.triangle"
                     )
                     .font(.caption)
@@ -243,7 +243,7 @@ struct TapIDDocumentSheet: View {
         case .passport:
             return "Passports with this logo on the front can be added. In order to connect to your passport securely, you must type your details from inside of your passport accurately."
         case .other:
-            return "Type the details from the data page of your ID, then tap your phone to it when the system NFC sheet appears."
+            return Loc.t("Type the details from the data page of your ID, then hold your phone against it when the system NFC sheet appears.")
         }
     }
 
@@ -264,7 +264,7 @@ struct TapIDDocumentSheet: View {
                 .font(.system(size: 96, weight: .ultraLight))
                 .foregroundStyle(.tint)
                 .symbolEffect(.pulse, options: .repeating)
-            Text("Tap Passport")
+            Text("Hold passport to phone")
                 .font(.headline)
                 .multilineTextAlignment(.center)
             Text("Passports vary. Try to place the phone on the center of the inside back cover of the passport, or on the photo page, or the front cover.")
@@ -569,13 +569,13 @@ struct TapIDDocumentSheet: View {
     private var issuanceDisabledHint: String? {
         guard let doc = mintedDoc else { return nil }
         if doc.sodFilename == nil {
-            return "Chip-signed material isn't captured. Re-tap the document so Maknoon can store the SOD bytes; the issuer needs them to validate."
+            return Loc.t("Chip-signed material isn't captured. Hold the document to the phone again so Maknoon can store the SOD bytes; the issuer needs them to validate.")
         }
         if store.sandwich == nil {
-            return "Unlock your identity first, then try again."
+            return Loc.t("Unlock your identity first, then try again.")
         }
         if resolvedIssuerBaseURL == nil {
-            return "Pick an issuer or enter a custom URL."
+            return Loc.t("Pick an issuer or enter a custom URL.")
         }
         return nil
     }
@@ -583,7 +583,7 @@ struct TapIDDocumentSheet: View {
     /// Host[:port] shown in the "Submitting to …" line, mirroring the
     /// URL the request actually targets.
     private var submittingHost: String {
-        guard let base = resolvedIssuerBaseURL, let host = base.host else { return "issuer" }
+        guard let base = resolvedIssuerBaseURL, let host = base.host else { return Loc.t("issuer") }
         if let port = base.port { return "\(host):\(port)" }
         return host
     }

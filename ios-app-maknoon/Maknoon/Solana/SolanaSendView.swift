@@ -329,6 +329,12 @@ struct SolanaSendView: View {
             HStack {
                 TextField("0.00", text: $amount)
                     .keyboardType(.decimalPad)
+                    .onChange(of: amount) { _, newValue in
+                        // Keep the field to ASCII digits and one ".", so what is
+                        // on screen is exactly what gets parsed and signed.
+                        let clean = AmountInput.normalize(newValue)
+                        if clean != newValue { amount = clean }
+                    }
                 if hasFiatRef {
                     Picker("", selection: $amountDenomination) {
                         Text(nativeDenomTag).tag(nativeDenomTag)
@@ -566,15 +572,15 @@ struct SolanaSendView: View {
     private var deviceName: String {
         guard case .hardware(let deviceId, _, _) = descriptor?.kind,
               let dev = store.devices.find(id: deviceId)
-        else { return "device" }
+        else { return Loc.t("device") }
         return dev.label
     }
 
     private var primaryButtonLabel: String {
-        guard let descriptor else { return "Send" }
+        guard let descriptor else { return Loc.t("Send") }
         switch descriptor.kind {
-        case .software: return "Send"
-        case .hardware: return "Sign using \(deviceName)"
+        case .software: return Loc.t("Send")
+        case .hardware: return String(format: Loc.t("Sign using %@"), deviceName)
         }
     }
 
@@ -603,7 +609,7 @@ struct SolanaSendView: View {
         guard hasFiatRef, let assetId = activeAssetId else { return nil }
         if isFiatDenomination {
             guard let nativeUnits = parsedNativeUnits, nativeUnits > 0 else { return nil }
-            let f = NumberFormatter()
+            let f = AmountFormatting.formatter()
             f.minimumFractionDigits = 0
             f.maximumFractionDigits = selectedToken.map { Int($0.decimals) } ?? 9
             let nativeStr = f.string(from: NSDecimalNumber(value: nativeUnits)) ?? String(nativeUnits)
@@ -636,7 +642,7 @@ struct SolanaSendView: View {
     private var formattedNativeAmount: String {
         guard let native = parsedNativeUnits, native > 0 else { return "0" }
         let maxDecimals = selectedToken.map { Int($0.decimals) } ?? 9
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = maxDecimals
         return f.string(from: NSDecimalNumber(value: native)) ?? String(native)
@@ -644,14 +650,14 @@ struct SolanaSendView: View {
 
     private var priorityFeeReviewValue: String {
         let micro = UInt64(priorityMicroLamports) ?? 0
-        if micro == 0 { return "default (no priority)" }
+        if micro == 0 { return Loc.t("default (no priority)") }
         return "\(micro) µ-lamports / CU"
     }
 
     private var broadcastExpiryHint: String {
         if case .signed(_, let expiresAt) = state {
             let seconds = max(0, Int(expiresAt.timeIntervalSinceNow))
-            return "Solana blockhashes expire ~60s after signing. Broadcast within \(seconds)s."
+            return String(format: Loc.t("Solana blockhashes expire ~60s after signing. Broadcast within %@s."), "\(seconds)")
         }
         return ""
     }

@@ -23,12 +23,12 @@ enum LNURL {
 
         var errorDescription: String? {
             switch self {
-            case .invalidEncoding(let m): return "Invalid LNURL: \(m)"
+            case .invalidEncoding(let m): return String(format: Loc.t("Invalid LNURL: %@"), "\(m)")
             case .http(let s, let b):     return "LNURL HTTP \(s): \(b.prefix(200))"
-            case .wrongTag(let t):        return "LNURL tag was '\(t)', not what this flow expected."
-            case .decode(let m):          return "LNURL decode failed: \(m)"
+            case .wrongTag(let t):        return String(format: Loc.t("LNURL tag was '%@', not what this flow expected."), "\(t)")
+            case .decode(let m):          return String(format: Loc.t("LNURL decode failed: %@"), "\(m)")
             case .amountOutOfRange(let lo, let hi):
-                return "Amount is outside the issuer's allowed range (\(lo / 1000) - \(hi / 1000) sat)."
+                return String(format: Loc.t("Amount is outside the issuer's allowed range (%1$@ - %2$@ sat)."), "\(lo / 1000)", "\(hi / 1000)")
             }
         }
     }

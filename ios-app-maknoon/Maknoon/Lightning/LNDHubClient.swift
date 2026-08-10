@@ -120,10 +120,10 @@ enum LNDHubError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badServerURL:        return "Server URL is not a valid HTTPS URL."
+        case .badServerURL:        return Loc.t("Server URL is not a valid HTTPS URL.")
         case .http(let s, let b):  return "HTTP \(s): \(b.prefix(200))"
         case .server(let m):       return "Hub error: \(m)"
-        case .decode(let m):       return "Could not decode response: \(m)"
+        case .decode(let m):       return String(format: Loc.t("Could not decode response: %@"), "\(m)")
         }
     }
 }

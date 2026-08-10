@@ -20,10 +20,10 @@ enum SolanaDescriptorError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .hdWalletFailed(let m):  return "Solana HDWallet derivation failed: \(m)"
-        case .derivationFailed(let m): return "Solana key derivation failed: \(m)"
-        case .signingFailed(let m):    return "Solana signing failed: \(m)"
-        case .invalidAddress(let s):   return "Not a valid Solana address: \(s)"
+        case .hdWalletFailed(let m):  return String(format: Loc.t("Solana HDWallet derivation failed: %@"), "\(m)")
+        case .derivationFailed(let m): return String(format: Loc.t("Solana key derivation failed: %@"), "\(m)")
+        case .signingFailed(let m):    return String(format: Loc.t("Solana signing failed: %@"), "\(m)")
+        case .invalidAddress(let s):   return String(format: Loc.t("Not a valid Solana address: %@"), "\(s)")
         }
     }
 }

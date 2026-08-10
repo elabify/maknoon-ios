@@ -655,7 +655,7 @@ enum SandwichError: Error, CustomStringConvertible {
     var description: String {
         switch self {
         case .masterUnavailable:
-            return "Master seed is not in Keychain (biometric or passcode prompt was denied, or wallet not provisioned)."
+            return Loc.t("Master seed is not in Keychain (biometric or passcode prompt was denied, or wallet not provisioned).")
         case .userCancelled:
             return "Authentication was cancelled."
         }

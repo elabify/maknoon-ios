@@ -70,7 +70,7 @@ struct UTXOPickerView: View {
                 Text(formatSats(amountNeededSat)).monospacedDigit()
             }
             if selectedSat < amountNeededSat {
-                Text("Add \(formatSats(amountNeededSat - selectedSat)) more, fee not included.")
+                Text("Select \(formatSats(amountNeededSat - selectedSat)) more from your inputs, fee not included.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {
@@ -188,9 +188,9 @@ struct UTXOPickerView: View {
     private func confirmationsString(_ utxo: LocalOutput) -> String {
         switch utxo.chainPosition {
         case .confirmed(let bt, _):
-            return "Block \(bt.blockId.height)"
+            return String(format: Loc.t("Block %@"), "\(bt.blockId.height)")
         case .unconfirmed:
-            return "Mempool"
+            return Loc.t("Unconfirmed")
         }
     }
 }

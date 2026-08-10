@@ -48,7 +48,7 @@ enum BitcoinNetwork: String, Codable, CaseIterable, Sendable {
 
     var displayName: String {
         switch self {
-        case .mainnet:  return "Mainnet"
+        case .mainnet:  return Loc.t("Mainnet")
         case .testnet3: return "Testnet3"
         case .signet:   return "Signet"
         }

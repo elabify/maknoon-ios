@@ -119,11 +119,11 @@ actor IssuerIdentityResolver {
 /// CAIP-2 chain id -> friendly name (mirrors shared/networkLabels.ts).
 func caip2Label(_ chain: String) -> String {
     switch chain {
-    case "eip155:1": return "Ethereum mainnet"
+    case "eip155:1": return Loc.t("Ethereum mainnet")
     case "eip155:11155111": return "Sepolia"
     case "eip155:8453": return "Base"
     case "eip155:84532": return "Base Sepolia"
-    case "eip155:31337": return "Local anvil"
+    case "eip155:31337": return Loc.t("Local anvil")
     default: return chain
     }
 }

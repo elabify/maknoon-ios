@@ -32,17 +32,17 @@ enum IDDocumentIssuanceError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingChipMaterial:
-            return "This document is missing the chip-signed objects needed for issuance. Re-tap the document so Maknoon can capture them."
+            return Loc.t("This document is missing the chip-signed objects needed for issuance. Hold the document to the phone again so Maknoon can capture them.")
         case .identityNotLoaded:
-            return "Maknoon is locked. Unlock first."
+            return Loc.t("Maknoon is locked. Unlock first.")
         case .mldsaSignFailed(let m):
-            return "Couldn't sign the issuance request: \(m)"
+            return String(format: Loc.t("Couldn't sign the issuance request: %@"), "\(m)")
         case .submitFailed(let m):
-            return "Issuer rejected the request: \(m)"
+            return String(format: Loc.t("Issuer rejected the request: %@"), "\(m)")
         case .malformedResponse(let m):
-            return "Unexpected response from issuer: \(m)"
+            return String(format: Loc.t("Unexpected response from issuer: %@"), "\(m)")
         case .issuerDidLookupFailed(let m):
-            return "Couldn't reach the issuer to learn its DID: \(m)"
+            return String(format: Loc.t("Couldn't reach the issuer to learn its DID: %@"), "\(m)")
         }
     }
 }

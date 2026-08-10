@@ -373,7 +373,7 @@ struct BitcoinWalletView: View {
     }
 
     private var sendButtonLabel: String {
-        return "Send"
+        return Loc.t("Send")
     }
 
     private func actionButton(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
@@ -465,9 +465,9 @@ struct BitcoinWalletView: View {
     }
 
     private var lastSyncSummary: String {
-        guard let last = activeWallet?.lastSyncAt else { return "Never synced" }
-        let rel = RelativeDateTimeFormatter().localizedString(for: last, relativeTo: Date())
-        return "Last sync \(rel)"
+        guard let last = activeWallet?.lastSyncAt else { return Loc.t("Never synced") }
+        let rel = Loc.relativeDate(last)
+        return String(format: Loc.t("Last sync %@"), rel)
     }
 
     @MainActor
@@ -778,9 +778,9 @@ struct BitcoinTxRow: View {
     private var blockHeightString: String {
         switch tx.chainPosition {
         case .confirmed(let blockTime, _):
-            return "Block \(blockTime.blockId.height)"
+            return String(format: Loc.t("Block %@"), "\(blockTime.blockId.height)")
         case .unconfirmed:
-            return "Mempool"
+            return Loc.t("Unconfirmed")
         }
     }
 
@@ -814,8 +814,8 @@ struct BitcoinTxRow: View {
 
     private var statusString: String {
         switch tx.chainPosition {
-        case .confirmed:    return "Confirmed"
-        case .unconfirmed:  return "Unconfirmed"
+        case .confirmed:    return Loc.t("Confirmed")
+        case .unconfirmed:  return Loc.t("Unconfirmed")
         }
     }
 
@@ -836,12 +836,12 @@ struct BitcoinTxRow: View {
         else { return nil }
         let elapsed = Int(Date().timeIntervalSince1970) - Int(firstSeen)
         guard elapsed >= 0 else { return nil }
-        if elapsed < 60 { return "Just now" }
+        if elapsed < 60 { return Loc.t("Just now") }
         let minutes = elapsed / 60
-        if minutes < 60 { return "\(minutes)m pending" }
+        if minutes < 60 { return String(format: Loc.t("%@m pending"), "\(minutes)") }
         let hours = minutes / 60
         let restMinutes = minutes % 60
-        return "\(hours)h \(restMinutes)m pending"
+        return String(format: Loc.t("%1$@h %2$@m pending"), "\(hours)", "\(restMinutes)")
     }
 
     private var amountString: String {

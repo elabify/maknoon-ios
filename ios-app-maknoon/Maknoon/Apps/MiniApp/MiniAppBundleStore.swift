@@ -75,13 +75,13 @@ enum MiniAppBundleError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badManifestURL:        return "This app has no valid bundle URL."
-        case .manifestHashMismatch:  return "The app manifest failed its integrity check."
-        case .fileHashMismatch(let p): return "App file \(p) failed its integrity check."
-        case .pathTraversal(let p):  return "App file path \(p) is not allowed."
-        case .transport(let m):      return "Could not download the app: \(m)"
-        case .decode(let m):         return "The app manifest is malformed: \(m)"
-        case .empty:                 return "The app manifest lists no files."
+        case .badManifestURL:        return Loc.t("This app has no valid bundle URL.")
+        case .manifestHashMismatch:  return Loc.t("The app manifest failed its integrity check.")
+        case .fileHashMismatch(let p): return String(format: Loc.t("App file %@ failed its integrity check."), "\(p)")
+        case .pathTraversal(let p):  return String(format: Loc.t("App file path %@ is not allowed."), "\(p)")
+        case .transport(let m):      return String(format: Loc.t("Could not download the app: %@"), "\(m)")
+        case .decode(let m):         return String(format: Loc.t("The app manifest is malformed: %@"), "\(m)")
+        case .empty:                 return Loc.t("The app manifest lists no files.")
         }
     }
 }

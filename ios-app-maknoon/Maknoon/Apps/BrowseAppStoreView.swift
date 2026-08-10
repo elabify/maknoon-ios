@@ -53,7 +53,7 @@ struct BrowseAppStoreView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(catalog.name).font(.callout.weight(.semibold))
                 let n = visibleAppCount(catalog)
-                Text("\(n) app\(n == 1 ? "" : "s")")
+                Text("\(n) apps")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -179,8 +179,8 @@ private struct CatalogDetailView: View {
                 .foregroundStyle(.purple)
                 .frame(width: 30)
             VStack(alignment: .leading, spacing: 4) {
-                Text(entry.title).font(.callout.weight(.semibold))
-                Text(entry.summary).font(.caption).foregroundStyle(.secondary)
+                Text(entry.localizedTitle).font(.callout.weight(.semibold))
+                Text(entry.localizedSummary).font(.caption).foregroundStyle(.secondary)
                 if let v = entry.version {
                     Text("v\(v)").font(.caption2.monospaced()).foregroundStyle(.tertiary)
                 }
@@ -248,11 +248,11 @@ private struct InstallSheet: View {
                     HStack(alignment: .top, spacing: 10) {
                         Image(systemName: c.icon).foregroundStyle(.purple).frame(width: 22)
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(c.label).font(.callout.weight(.medium))
+                            Text(c.localizedLabel).font(.callout.weight(.medium))
                             // Show the registry's canonical description so every
                             // app requesting a capability reads the same, rather
                             // than the catalog's per-app reason override.
-                            Text(c.reason).font(.caption).foregroundStyle(.secondary)
+                            Text(c.localizedReason).font(.caption).foregroundStyle(.secondary)
                         }
                         if c.tier == .perUse {
                             Spacer(minLength: 0)
@@ -276,7 +276,7 @@ private struct InstallSheet: View {
                             .font(.system(size: 36))
                             .foregroundStyle(.purple)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(chosen.title).font(.title3.weight(.semibold))
+                            Text(chosen.localizedTitle).font(.title3.weight(.semibold))
                             Text("\(chosen.channelLabel)\(chosen.version.map { " · v\($0)" } ?? "")")
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(chosen.statusColor)
@@ -292,8 +292,8 @@ private struct InstallSheet: View {
                     DAppCompatibilityRow(requires: chosen.requiresMaknoonVersion,
                                          supersededAt: chosen.supersededAtMaknoonVersion)
                     Divider()
-                    Text(chosen.summary).font(.callout.weight(.medium))
-                    Text(chosen.details).font(.callout).foregroundStyle(.secondary)
+                    Text(chosen.localizedSummary).font(.callout.weight(.medium))
+                    Text(chosen.localizedDetails).font(.callout).foregroundStyle(.secondary)
                     capabilitiesSection
                     Spacer(minLength: 0)
                     if chosenInstalled {
@@ -355,7 +355,7 @@ private struct InstallSheet: View {
                 }
                 .padding(16)
             }
-            .navigationTitle(entry.title)
+            .navigationTitle(entry.localizedTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

@@ -138,11 +138,11 @@ enum HiddenWalletSelection: String, CaseIterable, Identifiable, Sendable {
     var footer: String {
         switch self {
         case .standard:
-            return "The standard wallet, no passphrase. This is what you normally use."
+            return Loc.t("The standard wallet, no passphrase. This is what you normally use.")
         case .onDevice:
-            return "Open a hidden wallet by typing its passphrase on the Trezor. The phone never sees it. A different passphrase is a different wallet."
+            return Loc.t("Open a hidden wallet by typing its passphrase on the Trezor. The phone never sees it. A different passphrase is a different wallet.")
         case .hostTyped:
-            return "Type the hidden-wallet passphrase here. It is never saved: you re-enter it on this phone for every signing. A different passphrase is a different wallet."
+            return Loc.t("Type the hidden-wallet passphrase here. It is never saved: you re-enter it on this phone for every signing. A different passphrase is a different wallet.")
         }
     }
 }

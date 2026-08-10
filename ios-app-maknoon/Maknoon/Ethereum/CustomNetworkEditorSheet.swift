@@ -1,5 +1,5 @@
 // Add / edit a user-defined EVM network. Reached from Settings →
-// Networks → Ethereum → Custom networks. Save validates that the
+// Networks → Ethereum → Custom chains. Save validates that the
 // chain ID is non-zero, the RPC URL is parseable, and the ticker
 // isn't empty.
 

@@ -29,13 +29,13 @@ enum SolanaSPLTransferError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidRecipient(let s):
-            return "Recipient address is not a valid Solana pubkey: \(s)"
+            return String(format: Loc.t("Recipient address is not a valid Solana pubkey: %@"), "\(s)")
         case .invalidMint(let s):
-            return "SPL mint is not a valid Solana pubkey: \(s)"
+            return String(format: Loc.t("SPL mint is not a valid Solana pubkey: %@"), "\(s)")
         case .ataDerivationFailed:
-            return "Could not derive the recipient's token account."
+            return Loc.t("Could not derive the recipient's token account.")
         case .signingFailed(let m):
-            return "SPL signing failed: \(m)"
+            return String(format: Loc.t("SPL signing failed: %@"), "\(m)")
         }
     }
 }

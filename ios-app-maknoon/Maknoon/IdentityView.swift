@@ -126,7 +126,7 @@ struct IdentityView: View {
                     Button {
                         showTapIDDocument = true
                     } label: {
-                        Label("Tap ID document", systemImage: "wave.3.right.circle")
+                        Label("Hold ID document to phone", systemImage: "wave.3.right.circle")
                     }
                     #endif
                 } label: {
@@ -201,7 +201,13 @@ struct IdentityView: View {
             Button("Cancel", role: .cancel) {}
         } message: { folder in
             let count = store.credentialFolderStore.count(in: folder.id)
-            Text("\(count) credential\(count == 1 ? "" : "s") will move back to All. The credentials themselves are not deleted.")
+            // The plural is chosen by the String Catalog, not here. Baking it in
+            // Swift with a ternary put the English "s" inside the Arabic
+            // translation, which rendered as "بيانات الاعتمادs"; Arabic needs six
+            // forms and no ternary can express that. The count must be
+            // interpolated as a NUMBER (never .formatted() or a String) or
+            // variation selection silently falls back to `other`.
+            Text("\(count) credentials will move back to All. The credentials themselves are not deleted.")
         }
         .confirmationDialog(
             "Delete credential?",
@@ -596,8 +602,8 @@ struct IdentityView: View {
     // MARK: -- folder name sheet plumbing
 
     private var confirmDeleteFolderTitle: String {
-        guard let pendingDeleteFolder else { return "Delete folder" }
-        return "Delete \"\(pendingDeleteFolder.name)\"?"
+        guard let pendingDeleteFolder else { return Loc.t("Delete folder") }
+        return String(format: Loc.t("Delete \"%@\"?"), pendingDeleteFolder.name)
     }
 
     private var confirmDeleteFolderBinding: Binding<Bool> {
@@ -640,7 +646,7 @@ struct IdentityView: View {
                 .font(.system(size: 56, weight: .light))
                 .foregroundStyle(.tertiary)
             Text("No credentials yet").font(.title3).bold()
-            Text("Use the + menu in the top right to receive your first credential from an issuer.")
+            Text("Use the + menu to receive your first credential from an issuer.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

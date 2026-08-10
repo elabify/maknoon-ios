@@ -16,7 +16,7 @@ enum CommerceBitcoinPaymentError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badAmount(let s): return "Payment amount is not valid: \(s)"
+        case .badAmount(let s): return String(format: Loc.t("Payment amount is not valid: %@"), "\(s)")
         }
     }
 }

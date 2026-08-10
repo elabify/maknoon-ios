@@ -65,7 +65,7 @@ struct SettingsImportReportSheet: View {
                 }
             }
         } header: {
-            Text("Imported (\(report.totalImported))")
+            Text(String(format: Loc.t("Imported (%@)"), "\(report.totalImported)"))
         }
     }
 
@@ -106,15 +106,15 @@ struct SettingsImportReportSheet: View {
     /// readable.
     private func humanLabel(for key: String) -> String {
         switch key {
-        case "addressBook":          return "Address book contacts"
-        case "bitcoin.electrum":     return "Bitcoin Electrum endpoints"
-        case "bitcoin.explorer":     return "Bitcoin explorer URLs"
-        case "bitcoin.mempool":      return "Bitcoin mempool URLs"
-        case "devices":              return "Registered devices"
-        case "ethereum.explorer":    return "Ethereum explorer URLs"
-        case "ethereum.explorerAPI": return "Ethereum explorer API URLs"
-        case "ethereum.rpc":         return "Ethereum RPC endpoints"
-        case "knownIssuers":         return "Known issuers"
+        case "addressBook":          return Loc.t("Address book contacts")
+        case "bitcoin.electrum":     return Loc.t("Bitcoin Electrum endpoints")
+        case "bitcoin.explorer":     return Loc.t("Bitcoin explorer URLs")
+        case "bitcoin.mempool":      return Loc.t("Bitcoin mempool URLs")
+        case "devices":              return Loc.t("Registered devices")
+        case "ethereum.explorer":    return Loc.t("Ethereum explorer URLs")
+        case "ethereum.explorerAPI": return Loc.t("Ethereum explorer API URLs")
+        case "ethereum.rpc":         return Loc.t("Ethereum RPC endpoints")
+        case "knownIssuers":         return Loc.t("Known issuers")
         default:                     return key
         }
     }

@@ -37,9 +37,9 @@ enum BackupError: LocalizedError, CustomStringConvertible {
 
     var description: String {
         switch self {
-        case .decryptFailed(let m): return "Decrypt failed: \(m)"
-        case .encryptFailed(let m): return "Encrypt failed: \(m)"
-        case .readFailed(let m):    return "Could not read backup file: \(m)"
+        case .decryptFailed(let m): return String(format: Loc.t("Decrypt failed: %@"), "\(m)")
+        case .encryptFailed(let m): return String(format: Loc.t("Encrypt failed: %@"), "\(m)")
+        case .readFailed(let m):    return String(format: Loc.t("Could not read backup file: %@"), "\(m)")
         }
     }
 

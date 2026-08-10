@@ -24,7 +24,7 @@ enum SolanaMessageSigningError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .identityRequired:
-            return "Unlock Maknoon first; signing needs your wallet's private key."
+            return Loc.t("Unlock Maknoon first; signing needs your wallet's private key.")
         case .noWallet:
             return "No active Solana wallet. Pick one in the Solana tab first."
         case .trezorFirmwareUnsupported:

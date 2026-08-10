@@ -38,7 +38,7 @@ struct MiniAppCommerceSheet: View {
                     Text(rail.displayNetwork).font(.caption).foregroundStyle(.secondary)
                 }
                 if terms.hasFiatValue {
-                    Text("≈ \(terms.fiatAmount) \(terms.fiatCode)").font(.subheadline).foregroundStyle(.secondary)
+                    Text(String(format: Loc.t("≈ %1$@ %2$@"), "\(terms.fiatAmount)", "\(terms.fiatCode)")).font(.subheadline).foregroundStyle(.secondary)
                 }
                 if !request.commerce.verifierRequest.filter.requiredClaims.isEmpty {
                     Text("Requesting: \(request.commerce.verifierRequest.filter.requiredClaims.joined(separator: ", "))")

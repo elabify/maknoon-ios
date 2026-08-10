@@ -430,7 +430,7 @@ enum WalletConnectSignError: LocalizedError {
         case .hardwareUnsupported: return "WalletConnect signing supports software wallets in this build; hardware support is coming."
         case .locked: return "Your wallet is locked. Unlock it and try again."
         case .badTransaction: return "The app sent a transaction this wallet could not read."
-        case .unsupportedChain(let chain): return "This wallet has no network configured for \(chain). Add it under the Ethereum network settings, then try again."
+        case .unsupportedChain(let chain): return String(format: Loc.t("This wallet has no network configured for %@. Add it under the Ethereum network settings, then try again."), "\(chain)")
         }
     }
 }
@@ -457,11 +457,15 @@ private struct LanguageLayoutDirectionModifier: ViewModifier {
     let language: AppLanguage
 
     func body(content: Content) -> some View {
+        // SwiftUI direction, plus the UIKit window attribute. The environment
+        // alone leaves navigation bars, tab bars and sheets mirrored from
+        // launch, which is why switching Arabic back to English used to need a
+        // force-quit. See WindowDirectionHost.
+        let hosted = content.background(WindowDirectionHost(direction: language.layoutDirection))
         if let direction = language.layoutDirection {
-            content.environment(\.layoutDirection, direction)
-        } else {
-            content
+            return AnyView(hosted.environment(\.layoutDirection, direction))
         }
+        return AnyView(hosted)
     }
 }
 

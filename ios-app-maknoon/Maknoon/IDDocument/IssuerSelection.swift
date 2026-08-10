@@ -70,7 +70,7 @@ struct IssuanceConsentDisclosure: View {
             Text("Shared with Musnad: your name, document number, dates, nationality, and sex. Not shared: your passport photo and chip data stay on this phone.")
             Text("Purpose: to verify your passport and issue your credential.")
             Text("Elabify issuers do not keep, track, or share your identity information beyond processing your verification.")
-            Link("Privacy Policy", destination: IssuerSelection.privacyPolicyURL)
+            Link("Privacy policy", destination: IssuerSelection.privacyPolicyURL)
         }
         .font(.caption)
         .foregroundStyle(.secondary)

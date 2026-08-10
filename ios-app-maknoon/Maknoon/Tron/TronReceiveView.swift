@@ -53,7 +53,7 @@ struct TronReceiveView: View {
                             Label("View on \(explorerHost ?? "explorer")", systemImage: "arrow.up.right.square")
                         }
                     }
-                    Text("Your private key owns this address across every Tron compatible network.")
+                    Text("Your private key owns this address across every Tron compatible chain.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

@@ -35,8 +35,8 @@ struct SeedSignerAccount: Hashable, Sendable {
         var errorDescription: String? {
             switch self {
             case .unrecognized:       return "Couldn't recognize that as a SeedSigner account. Paste either a descriptor like wpkh([abcd1234/84h/0h/0h]xpub…/0/*) or the cosigner block."
-            case .missingXpub:        return "No xpub found in the input."
-            case .missingFingerprint: return "No master fingerprint found in the input."
+            case .missingXpub:        return Loc.t("No xpub found in the input.")
+            case .missingFingerprint: return Loc.t("No master fingerprint found in the input.")
             }
         }
     }

@@ -24,11 +24,11 @@ enum LocalCredentialError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .noClaims:
-            return "This document has no fields to put in a credential."
+            return Loc.t("This document has no fields to put in a credential.")
         case .cidDerivationFailed:
-            return "Could not derive the credential id."
+            return Loc.t("Could not derive the credential id.")
         case .headerCanonicalizationFailed:
-            return "Could not canonicalize the credential header."
+            return Loc.t("Could not canonicalize the credential header.")
         }
     }
 }

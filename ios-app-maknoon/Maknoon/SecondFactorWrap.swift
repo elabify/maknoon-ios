@@ -33,9 +33,9 @@ enum SecondFactorWrapError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badHex(let m):    return "Malformed wrap data: \(m)."
-        case .sealFailed(let m): return "Could not seal the wrap: \(m)."
-        case .openFailed(let m): return "Could not open the wrap: \(m)."
+        case .badHex(let m):    return String(format: Loc.t("Malformed wrap data: %@."), "\(m)")
+        case .sealFailed(let m): return String(format: Loc.t("Could not seal the wrap: %@."), "\(m)")
+        case .openFailed(let m): return String(format: Loc.t("Could not open the wrap: %@."), "\(m)")
         }
     }
 }
@@ -129,9 +129,9 @@ enum SecondFactorWrap {
         if let e = error as? CryptoKit.CryptoKitError {
             switch e {
             case .authenticationFailure:
-                return "wrap key did not match (wrong device, or its secret changed since enrollment)"
-            case .incorrectKeySize:    return "wrap key was the wrong size"
-            case .incorrectParameterSize: return "wrap parameter was the wrong size"
+                return Loc.t("wrap key did not match (wrong device, or its secret changed since enrollment)")
+            case .incorrectKeySize:    return Loc.t("wrap key was the wrong size")
+            case .incorrectParameterSize: return Loc.t("wrap parameter was the wrong size")
             default:                   return "\(error)"
             }
         }

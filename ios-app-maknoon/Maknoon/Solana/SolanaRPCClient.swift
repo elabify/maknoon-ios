@@ -21,10 +21,10 @@ enum SolanaRPCError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badURL(let s):       return "Invalid Solana RPC URL: \(s)"
-        case .transport(let m):    return "Solana RPC transport error: \(m)"
-        case .decode(let m):       return "Solana RPC decode error: \(m)"
-        case .rpc(let c, let m):   return "Solana RPC error \(c): \(m)"
+        case .badURL(let s):       return String(format: Loc.t("Invalid Solana RPC URL: %@"), "\(s)")
+        case .transport(let m):    return String(format: Loc.t("Solana RPC transport error: %@"), "\(m)")
+        case .decode(let m):       return String(format: Loc.t("Solana RPC decode error: %@"), "\(m)")
+        case .rpc(let c, let m):   return String(format: Loc.t("Solana RPC error %1$@: %2$@"), "\(c)", "\(m)")
         }
     }
 }

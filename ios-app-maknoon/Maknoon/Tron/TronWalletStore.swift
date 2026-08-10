@@ -15,7 +15,7 @@ enum TronNetwork: String, Codable, CaseIterable, Sendable, Hashable {
 
     var displayName: String {
         switch self {
-        case .mainnet: return "Mainnet"
+        case .mainnet: return Loc.t("Mainnet")
         case .shasta:  return "Shasta"
         case .nile:    return "Nile"
         }

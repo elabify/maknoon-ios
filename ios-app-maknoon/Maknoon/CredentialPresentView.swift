@@ -322,7 +322,7 @@ private struct BadgeMode: View {
         }
 
         Section {
-            Label("PII stays on this device", systemImage: "lock.shield")
+            Label("PII stays on this phone", systemImage: "lock.shield")
                 .font(.callout.weight(.medium))
                 .foregroundStyle(.green)
             Text("None of the personal information on this credential, such as your name or date of birth, is encoded in the QR. To share specific attributes with a verifier, switch to \"Share attributes\".")

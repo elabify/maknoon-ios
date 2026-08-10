@@ -34,7 +34,7 @@ enum KeyStoreError: Error, CustomStringConvertible {
         switch self {
         case .osStatus(let s, let op):
             let msg = SecCopyErrorMessageString(s, nil) as String? ?? "code \(s)"
-            return "KeyStore \(op) failed: \(msg) (\(s))"
+            return String(format: Loc.t("KeyStore %1$@ failed: %2$@ (%3$@)"), "\(op)", "\(msg)", "\(s)")
         case .unexpected(let m):
             return "KeyStore: \(m)"
         }

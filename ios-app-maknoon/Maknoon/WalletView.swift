@@ -98,7 +98,7 @@ struct WalletView: View {
                 } label: {
                     Image(systemName: "plus.circle")
                 }
-                .accessibilityLabel("Add network")
+                .accessibilityLabel("Add chain")
             }
         }
         .sheet(isPresented: $showSettings) {
@@ -130,7 +130,7 @@ struct WalletView: View {
                     HStack(spacing: 6) {
                         Spacer()
                         Image(systemName: "plus.circle.fill")
-                        Text("Add Wallet")
+                        Text("Add wallet")
                         Spacer()
                     }
                     .frame(maxWidth: .infinity)

@@ -182,7 +182,7 @@ struct ScanVerifierSheet: View {
             VStack(spacing: 18) {
                 trustBadge(tier: decision.tier, verifierName: decision.request.verifierName ?? "Verifier")
                 Text("No matching credential").font(.title3.weight(.semibold))
-                Text("This verifier needs a credential you don't have. Try receiving one from an issuer first.")
+                Text("This verifier needs a credential you do not have. Try receiving one from an issuer first.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -244,7 +244,7 @@ struct ScanVerifierSheet: View {
                     }
                 }
             } header: { Text("You will share") } footer: {
-                Text("Approve signs these attributes and sends them to the verifier over the network. Your keys never leave this device.")
+                Text("Approve signs these attributes and sends them to the verifier over the network. Your keys never leave this phone.")
                     .font(.caption)
             }
 

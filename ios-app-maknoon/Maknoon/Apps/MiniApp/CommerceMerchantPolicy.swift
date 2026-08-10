@@ -145,14 +145,14 @@ enum CommerceMerchantPolicy {
         switch reason {
         case "missing_claims":
             let shared = disclosedKeys.isEmpty ? "nothing" : disclosedKeys.sorted().joined(separator: ", ")
-            return "Missing: \(missing.joined(separator: ", ")). The customer shared: \(shared)."
-        case "wrong_schema":      return "The customer presented the wrong credential type."
-        case "stale_screening":   return "The customer's sanctions screening is missing or too old."
-        case "sanctioned":        return "The customer's sanctions screening is not clean (flagged)."
-        case "rail_not_accepted": return "The customer chose a payment rail this merchant does not accept."
-        case "nonce_mismatch":    return "The response did not match this request (replay or stale QR)."
-        case "verification_failed": return "The credential failed cryptographic verification."
-        default:                  return "Declined: \(reason)"
+            return String(format: Loc.t("Missing: %1$@. The customer shared: %2$@."), "\(missing.joined(separator: ", "))", "\(shared)")
+        case "wrong_schema":      return Loc.t("The customer presented the wrong credential type.")
+        case "stale_screening":   return Loc.t("The customer's sanctions screening is missing or too old.")
+        case "sanctioned":        return Loc.t("The customer's sanctions screening is flagged for review.")
+        case "rail_not_accepted": return Loc.t("The customer chose a payment rail this merchant does not accept.")
+        case "nonce_mismatch":    return Loc.t("The response did not match this request (replay or stale QR).")
+        case "verification_failed": return Loc.t("The credential failed cryptographic verification.")
+        default:                  return String(format: Loc.t("Declined: %@"), "\(reason)")
         }
     }
 }

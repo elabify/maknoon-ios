@@ -14,7 +14,7 @@ struct BitcoinSettingsView: View {
 
     var body: some View {
         Form {
-            Section("Network for these settings") {
+            Section("Chain for these settings") {
                 Picker("Network", selection: $selectedNetwork) {
                     ForEach(BitcoinNetwork.allCases, id: \.self) {
                         Text($0.displayName).tag($0)
@@ -82,7 +82,7 @@ struct BitcoinSettingsView: View {
                     store.bitcoinSettings.resetToDefaults()
                     loadFromStore()
                 } label: {
-                    Text("Reset all Bitcoin settings")
+                    Text("Use default Bitcoin settings")
                 }
             }
         }

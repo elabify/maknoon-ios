@@ -161,7 +161,7 @@ extension BLEPeripheralHost: @preconcurrency CBPeripheralManagerDelegate {
             case .unauthorized:
                 self.phase = .unsupported("Bluetooth permission denied")
             case .unsupported:
-                self.phase = .unsupported("BLE unsupported on this device")
+                self.phase = .unsupported("BLE unsupported on this phone")
             case .resetting, .unknown:
                 break
             @unknown default:

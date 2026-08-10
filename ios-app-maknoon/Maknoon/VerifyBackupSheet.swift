@@ -27,7 +27,7 @@ struct VerifyBackupSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("Enter the password you used for this backup, then pick the file. Maknoon decrypts it on this phone to confirm it opens. Nothing on this device is changed.")
+                    Text("Enter the password you used for this backup, then pick the file. Maknoon decrypts it on this phone to confirm it opens. Nothing on this phone is changed.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
 
@@ -55,7 +55,7 @@ struct VerifyBackupSheet: View {
                             .font(.callout)
                             .foregroundStyle(.green)
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("This backup includes")
+                            Text("This backup includes:")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                             ForEach(items, id: \.self) { item in

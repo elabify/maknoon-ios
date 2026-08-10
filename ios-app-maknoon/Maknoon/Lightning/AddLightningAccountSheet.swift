@@ -83,7 +83,7 @@ struct AddLightningAccountSheet: View {
                         set: { allowInsecureTLS = !$0 }
                     ))
                 } header: {
-                    Text("Server credentials")
+                    Text("Server login")
                 } footer: {
                     Text("Disable TLS validation only if your hub uses a self-signed certificate you trust.")
                         .font(.caption)

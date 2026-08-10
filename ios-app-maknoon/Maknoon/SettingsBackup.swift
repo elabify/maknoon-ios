@@ -374,7 +374,7 @@ struct SettingsBackupReport {
             .map { "\($0.key): \($0.value)" }
             .joined(separator: ", ")
         if !totals.isEmpty {
-            lines.append("Imported \(totalImported) item\(totalImported == 1 ? "" : "s") (\(totals)).")
+            lines.append("Imported \(totalImported) items (\(totals)).")
         }
         if !skipped.isEmpty {
             lines.append("")

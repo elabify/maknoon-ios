@@ -96,7 +96,7 @@ struct DiscoverHardwareWalletsView: View {
             if !scanning && found.isEmpty && progress.isEmpty {
                 Section {
                     let appName = network == .mainnet ? "Bitcoin" : "Bitcoin Test"
-                    Text("Open the \(appName) app on the \(device.kind.displayName) and approve the prompt when asked.")
+                    Text(String(format: Loc.t("Open the %1$@ app on the %2$@ and approve the prompt when asked."), "\(appName)", "\(device.kind.displayName)"))
                         .font(.callout)
                     Button {
                         if HardwareOperationPurpose.shouldPresent(for: device.kind) {
@@ -152,7 +152,7 @@ struct DiscoverHardwareWalletsView: View {
                 } header: {
                     Text("Found activity")
                 } footer: {
-                    Text("Selected accounts are added to your wallet list. Accounts that already exist on this device + network are skipped.")
+                    Text("Selected accounts are added to your wallet list. Accounts that already exist on this phone + network are skipped.")
                         .font(.caption)
                 }
 

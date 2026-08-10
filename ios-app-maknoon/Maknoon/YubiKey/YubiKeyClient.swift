@@ -49,7 +49,7 @@ final class YubiKeyClient {
             case .timeout:
                 return "YubiKey tap timed out. Tap again and hold the key steady against the top of the phone."
             case .userCanceled:
-                return "Canceled."
+                return Loc.t("Canceled")
             case .session(let s):
                 return s
             case .fido2(let s):

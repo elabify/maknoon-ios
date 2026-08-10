@@ -84,9 +84,9 @@ enum EthereumExplorerError: LocalizedError {
         switch self {
         case .unavailable(let host, let status):
             if let status {
-                return "Transaction history is temporarily unavailable (\(host) returned HTTP \(status))."
+                return String(format: Loc.t("Transaction history is temporarily unavailable (%1$@ returned HTTP %2$@)."), "\(host)", "\(status)")
             }
-            return "Transaction history is temporarily unavailable from \(host)."
+            return String(format: Loc.t("Transaction history is temporarily unavailable from %@."), "\(host)")
         }
     }
 }

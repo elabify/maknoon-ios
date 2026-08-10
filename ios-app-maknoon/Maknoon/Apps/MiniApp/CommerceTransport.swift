@@ -12,9 +12,9 @@ enum CommerceTransportError: LocalizedError {
     case badURL
     var errorDescription: String? {
         switch self {
-        case .http(let s):     return "Server returned HTTP \(s)."
-        case .decode(let m):   return "Could not read the server response: \(m)"
-        case .badURL:          return "Invalid server URL."
+        case .http(let s):     return String(format: Loc.t("Server returned HTTP %@."), "\(s)")
+        case .decode(let m):   return String(format: Loc.t("Could not read the server response: %@"), "\(m)")
+        case .badURL:          return Loc.t("Invalid server URL.")
         }
     }
 }

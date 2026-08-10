@@ -192,26 +192,26 @@ struct AddressBookEntrySheet: View {
 
     private var addressPlaceholder: String {
         switch network {
-        case .bitcoin:   return "bc1q… / bc1p… / 3… / 1…"
-        case .ethereum:  return "0x… or vitalik.eth"
-        case .lightning: return "user@domain.com (LNURL address)"
-        case .solana:    return "Base58 32-byte address"
-        case .tron:      return "T… (base58check)"
+        case .bitcoin:   return Loc.t("bc1q… / bc1p… / 3… / 1…")
+        case .ethereum:  return Loc.t("0x… or vitalik.eth")
+        case .lightning: return Loc.t("user@domain.com (LNURL address)")
+        case .solana:    return Loc.t("Base58 32-byte address")
+        case .tron:      return Loc.t("T… (base58check)")
         }
     }
 
     private var addressFooter: String {
         switch network {
         case .bitcoin:
-            return "Any valid Bitcoin address. Works on mainnet, testnet3, and signet, the address itself encodes which."
+            return Loc.t("Any valid Bitcoin address. Works on mainnet, testnet3, and signet, the address itself encodes which.")
         case .ethereum:
-            return "Either a 0x hex address or an ENS name like vitalik.eth. ENS names are resolved on demand each time you send, using the ENS gateway configured in Ethereum settings. EVM addresses are chain-agnostic and work on Mainnet, Sepolia, every L2, and any custom chain you've added."
+            return Loc.t("Either a 0x hex address or an ENS name like vitalik.eth. ENS names are resolved on demand each time you send, using the ENS gateway configured in Ethereum settings. EVM addresses are chain-agnostic and work on Mainnet, Sepolia, every L2, and any custom chain you've added.")
         case .lightning:
-            return "Use LUD-16 lightning addresses (e.g. you@walletofsatoshi.com). BOLT11 invoices aren't stored here because they're single-use."
+            return Loc.t("Use LUD-16 lightning addresses (e.g. you@walletofsatoshi.com). BOLT11 invoices aren't stored here because they're single-use.")
         case .solana:
-            return "Solana addresses are base58 32-byte Ed25519 public keys. Cluster-agnostic: the same address works on Mainnet, Devnet, and Testnet."
+            return Loc.t("Solana addresses are base58 32-byte Ed25519 public keys. Cluster-agnostic: the same address works on Mainnet, Devnet, and Testnet.")
         case .tron:
-            return "Tron addresses are base58check, prefixed with T. Network-agnostic: works on Mainnet, Shasta, and Nile."
+            return Loc.t("Tron addresses are base58check, prefixed with T. Chain-agnostic: works on Mainnet, Shasta, and Nile.")
         }
     }
 

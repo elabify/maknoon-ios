@@ -132,8 +132,8 @@ struct TronWalletsView: View {
 
     private func subtitle(for w: TronWalletDescriptor) -> String {
         switch w.kind {
-        case .software(let a):           return "Software - account \(a)"
-        case .hardware(_, let a, _):     return "Hardware - account \(a)"
+        case .software(let a):           return String(format: Loc.t("Software · Account %@"), "\(a)")
+        case .hardware(_, let a, _):     return String(format: Loc.t("Hardware · Account %@"), "\(a)")
         }
     }
 }

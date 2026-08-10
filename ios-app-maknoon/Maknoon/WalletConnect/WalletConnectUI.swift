@@ -135,7 +135,7 @@ struct WalletConnectView: View {
                         Button(role: .destructive) {
                             Task { await wc.resetAllConnections(); refreshDiag() }
                         } label: {
-                            Label("Reset WalletConnect", systemImage: "arrow.counterclockwise")
+                            Label("Clear WalletConnect connections", systemImage: "arrow.counterclockwise")
                         }
                         Text("Disconnects everything and clears stored connection state. Use this if a connection is stuck or signing with the wrong wallet, then scan a fresh QR.")
                             .font(.caption).foregroundStyle(.secondary)

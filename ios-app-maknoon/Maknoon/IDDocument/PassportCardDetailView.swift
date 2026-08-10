@@ -508,7 +508,7 @@ struct PassportCardDetailView: View {
             let iso = ISO8601DateFormatter()   // defaults to UTC, "yyyy-MM-dd'T'HH:mm:ss'Z'"
             let stamp = iso.string(from: Date(timeIntervalSince1970: TimeInterval(expiresAt)))
             s.append(NSAttributedString(
-                string: "This QR is valid for the next \(mins) minute\(mins == 1 ? "" : "s").\n",
+                string: "This QR is valid for the next \(mins) minutes.\n",
                 attributes: [
                     .font: UIFont.systemFont(ofSize: 13, weight: .semibold),
                     .foregroundColor: UIColor(white: 0.25, alpha: 1),

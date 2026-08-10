@@ -404,8 +404,8 @@ struct EthereumWalletView: View {
     private var walletSubtitle: String {
         guard let w = activeWallet else { return "-" }
         switch w.kind {
-        case .software(let acct):  return "Software · Account \(acct)"
-        case .hardware:            return "Hardware wallet"
+        case .software(let acct):  return String(format: Loc.t("Software · Account %@"), "\(acct)")
+        case .hardware:            return Loc.t("Hardware wallet")
         }
     }
 
@@ -486,7 +486,7 @@ struct EthereumWalletView: View {
         VStack(alignment: .leading, spacing: 8) {
             Label("Wallet belongs to a different identity", systemImage: "exclamationmark.triangle.fill")
                 .font(.subheadline.weight(.semibold))
-            Text("This wallet was created under a different identity (for example, restored from a backup that did not include its recovery phrase), so it cannot sign transactions. To use it, restore the backup that created it \u{2014} note that restoring replaces everything on this device (recovery phrase, credentials, wallets, and settings). Otherwise you can remove it; its funds stay on-chain.")
+            Text("This wallet was created under a different identity (for example, restored from a backup that did not include its recovery phrase), so it cannot sign transactions. To use it, restore the backup that created it \u{2014} note that restoring replaces everything on this phone (recovery phrase, credentials, wallets, and settings). Otherwise you can remove it; its funds stay on-chain.")
                 .font(.caption)
             HStack {
                 Spacer()
@@ -669,8 +669,8 @@ struct EthereumWalletView: View {
     }
 
     private var lastSyncSummary: String {
-        guard let last = activeWallet?.lastSyncAt else { return "Never synced" }
-        return "Last sync \(RelativeDateTimeFormatter().localizedString(for: last, relativeTo: Date()))"
+        guard let last = activeWallet?.lastSyncAt else { return Loc.t("Never synced") }
+        return String(format: Loc.t("Last sync %@"), Loc.relativeDate(last))
     }
 
     private func shorten(_ addr: String) -> String {
@@ -711,7 +711,7 @@ struct EthereumWalletView: View {
     ) async {
         // Auto-discover only works against built-in catalog
         // entries because the reputable token list is keyed by
-        // EthereumNetwork. Custom networks just skip silently.
+        // EthereumNetwork. Custom chains just skip silently.
         guard case .builtin(let builtin) = network.networkID else { return }
         let contracts = Set(transfers.map { $0.contractAddress.lowercased() })
         for contract in contracts {
@@ -960,7 +960,7 @@ struct EthereumTxRow: View {
     }
 
     private var blockNumberString: String {
-        "Block \(tx.blockNumber)"
+        String(format: Loc.t("Block %@"), "\(tx.blockNumber)")
     }
 
     private var direction: TxDirection {
@@ -998,11 +998,11 @@ struct EthereumTxRow: View {
         guard let wei = Decimal(string: tx.value), wei != 0 else { return "0 \(ticker)" }
         let divisor = pow(Decimal(10), 18)
         let ether = wei / divisor
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = 6
         let sign = direction == .out ? "−" : (direction == .in ? "+" : "")
-        return "\(sign)\(f.string(from: NSDecimalNumber(decimal: ether)) ?? "0") \(ticker)"
+        return BidiIsolation.ltr("\(sign)\(f.string(from: NSDecimalNumber(decimal: ether)) ?? "0") \(ticker)")
     }
 
     private var shortHash: String {
@@ -1013,11 +1013,11 @@ struct EthereumTxRow: View {
 
     private var counterparty: String {
         // A null `to` means contract creation (no recipient address).
-        guard let to = tx.to, !to.isEmpty else { return "Contract creation" }
+        guard let to = tx.to, !to.isEmpty else { return Loc.t("Contract creation") }
         switch direction {
-        case .in:    return "From \(short(tx.from))"
-        case .out:   return "To \(short(to))"
-        case .self:  return "Self"
+        case .in:    return String(format: Loc.t("From %@"), short(tx.from))
+        case .out:   return String(format: Loc.t("To %@"), short(to))
+        case .self:  return Loc.t("Self")
         case .other: return "\(short(tx.from)) → \(short(to))"
         }
     }
@@ -1147,18 +1147,18 @@ struct EthereumTokenTxRow: View {
         guard let raw = Decimal(string: transfer.value), raw != 0 else { return "0" }
         let divisor = pow(Decimal(10), decimals)
         let scaled = raw / divisor
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = 6
         let sign = direction == .out ? "−" : (direction == .in ? "+" : "")
-        return "\(sign)\(f.string(from: NSDecimalNumber(decimal: scaled)) ?? "0")"
+        return BidiIsolation.ltr("\(sign)\(f.string(from: NSDecimalNumber(decimal: scaled)) ?? "0")")
     }
 
     private var counterparty: String {
         switch direction {
-        case .in:    return "From \(short(transfer.from))"
-        case .out:   return "To \(short(transfer.to))"
-        case .self:  return "Self"
+        case .in:    return String(format: Loc.t("From %@"), short(transfer.from))
+        case .out:   return String(format: Loc.t("To %@"), short(transfer.to))
+        case .self:  return Loc.t("Self")
         case .other: return "\(short(transfer.from)) → \(short(transfer.to))"
         }
     }
@@ -1169,7 +1169,7 @@ struct EthereumTokenTxRow: View {
     }
 
     private var blockNumberString: String {
-        "Block \(transfer.blockNumber)"
+        String(format: Loc.t("Block %@"), "\(transfer.blockNumber)")
     }
 
     private var dateString: String {
@@ -1241,17 +1241,17 @@ struct PendingEthereumTxRow: View {
             let factor = pow(Decimal(10), Int(decimals))
             let amt = raw / factor
             let sign = pending.direction == .out ? "−" : "+"
-            return "\(sign)\(format(amt, maxFraction: Int(decimals))) \(symbol)"
+            return BidiIsolation.ltr("\(sign)\(format(amt, maxFraction: Int(decimals))) \(symbol)")
         }
         guard let wei = Decimal(string: pending.weiValue), wei != 0 else { return "0 \(ticker)" }
         let divisor = pow(Decimal(10), 18)
         let ether = wei / divisor
         let sign = pending.direction == .out ? "−" : "+"
-        return "\(sign)\(format(ether, maxFraction: 6)) \(ticker)"
+        return BidiIsolation.ltr("\(sign)\(format(ether, maxFraction: 6)) \(ticker)")
     }
 
     private func format(_ d: Decimal, maxFraction: Int) -> String {
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = maxFraction
         return f.string(from: NSDecimalNumber(decimal: d)) ?? String(describing: d)

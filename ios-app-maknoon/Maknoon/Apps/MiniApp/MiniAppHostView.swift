@@ -377,11 +377,21 @@ private struct MiniAppWebView: UIViewRepresentable {
             // only; gated by EVM access via this registration.
             handlers.append(OpenWalletBridgeHandler(coordinator: openWalletCoordinator))
         }
-        if granted.contains("payment") {
-            handlers.append(PaymentBridgeHandler(store: store, appTitle: displayName, coordinator: paymentCoordinator))
-            // Unified verify-and-pay (ADR-0031); reuses the "payment" grant.
-            handlers.append(CommerceBridgeHandler(store: store, appTitle: displayName, installedAppId: installedAppId, coordinator: commerceCoordinator))
-        }
+        // Receive-only payment + verify-and-pay. Registered unconditionally and
+        // enforced per call, which is the pattern every other handler here uses
+        // and the one Android already follows.
+        //
+        // These were behind `granted.contains("payment")`. The 0.6.3 permission
+        // re-scope moved them to the "wallet" grant so the POS would stop asking
+        // for a misleading "Payments" permission it does not need to RECEIVE,
+        // and it updated each handler's requiredPermission to "wallet" but not
+        // this registration condition. The result: the POS asks for
+        // ["identity", "wallet"], never holds "payment", so the handlers were
+        // never registered and every window.maknoon.commerce.collectAndCharge
+        // came back "Unsupported: namespace commerce". Always, on iOS only.
+        handlers.append(PaymentBridgeHandler(store: store, appTitle: displayName, coordinator: paymentCoordinator))
+        // Unified verify-and-pay (ADR-0031); same "wallet" grant.
+        handlers.append(CommerceBridgeHandler(store: store, appTitle: displayName, installedAppId: installedAppId, coordinator: commerceCoordinator))
         if granted.contains("identity") {
             handlers.append(IdentityBridgeHandler(
                 store: store, appTitle: displayName, installedAppId: installedAppId,
@@ -462,13 +472,18 @@ private struct MiniAppWebView: UIViewRepresentable {
     /// A document-start script that sets <html lang> + dir from the host's
     /// selected app language. Mirrors the app's own normalization (any zh-* maps
     /// to Simplified, ar -> rtl) so the host injection and the bundle agree.
+    /// Inject `lang` and `dir` at document-start, before the bundle renders, so
+    /// there is no left-to-right flash and a mini-app gets correct direction even
+    /// if it ignores `device.info()` (ADR-0038: the dApp owns strings, the host
+    /// owns direction).
+    ///
+    /// This used to test `hasPrefix("ar")` for RTL and collapse every `zh-*` to
+    /// Simplified. Both were wrong once the roster grew: it would have rendered
+    /// Hebrew, Urdu, Persian and Sorani Kurdish left-to-right, and shown
+    /// Simplified Chinese to Traditional readers.
     private static func localeScript(localeId: String) -> String {
-        let id = localeId.lowercased()
-        let lang: String
-        let dir: String
-        if id.hasPrefix("ar") { lang = "ar"; dir = "rtl" }
-        else if id.hasPrefix("zh") { lang = "zh-Hans"; dir = "ltr" }
-        else { lang = "en"; dir = "ltr" }
+        let lang = MiniAppLocale.normalize(localeId)
+        let dir = AppLanguageCatalog.rtlCodes.contains(lang) ? "rtl" : "ltr"
         return """
         (function () {
           var e = document.documentElement;

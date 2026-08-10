@@ -20,21 +20,18 @@ actor EthereumWallet {
         case rpcURLInvalid
         case rpcFailure(String)
         case sandwichRequired
-        case hardwareSigningNotImplemented
         case insufficientBalance(have: EthereumWeiValue, need: EthereumWeiValue)
         case invalidRecipient(String)
         var errorDescription: String? {
             switch self {
-            case .missingAddress: return "Wallet has no derived address"
-            case .rpcURLInvalid:  return "Configured RPC URL is not a valid URL"
+            case .missingAddress: return "Wallet has no derived address."
+            case .rpcURLInvalid:  return Loc.t("Configured RPC URL is not a valid URL")
             case .rpcFailure(let m): return m
-            case .sandwichRequired: return "Maknoon is locked"
-            case .hardwareSigningNotImplemented:
-                return "Hardware-wallet Ethereum signing is not yet shipped. Use a software wallet for now."
+            case .sandwichRequired: return Loc.t("Maknoon is locked")
             case .insufficientBalance(let have, let need):
-                return "Insufficient balance. Have \(have.display(ticker: "ETH", maxDecimals: 6)), need \(need.display(ticker: "ETH", maxDecimals: 6))."
+                return String(format: Loc.t("Insufficient balance. Have %1$@, need %2$@."), "\(have.display(ticker: "ETH", maxDecimals: 6))", "\(need.display(ticker: "ETH", maxDecimals: 6))")
             case .invalidRecipient(let s):
-                return "Recipient address is not a valid 0x-prefixed 20-byte hex string: '\(s)'."
+                return String(format: Loc.t("Recipient address is not a valid 0x-prefixed 20-byte hex string: '%@'."), "\(s)")
             }
         }
     }

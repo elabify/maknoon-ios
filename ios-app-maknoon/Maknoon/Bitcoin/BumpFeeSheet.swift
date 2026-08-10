@@ -76,7 +76,7 @@ struct BumpFeeSheet: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(message).foregroundStyle(.red).font(.callout)
                             if let debugCode {
-                                Text("Debug code: \(debugCode)")
+                                Text("Support code: \(debugCode)")
                                     .font(.caption.monospaced())
                                     .foregroundStyle(.secondary)
                                     .textSelection(.enabled)
@@ -220,20 +220,20 @@ struct BumpFeeSheet: View {
 
     private var idleButtonLabel: String {
         switch signingMechanism {
-        case .software: return "Sign replacement"
+        case .software: return Loc.t("Sign replacement")
         case .hardwareBLE:
             let name = boundDevice?.label ?? "device"
-            return "Sign using Hardware Wallet, \(name)"
-        case .airgappedPSBT: return "Bump unsupported for this wallet"
+            return String(format: Loc.t("Sign using Hardware Wallet, %@"), "\(name)")
+        case .airgappedPSBT: return Loc.t("Bump unsupported for this wallet")
         }
     }
 
     private var inProgressLabel: String {
         switch signingMechanism {
-        case .software:    return "Signing locally…"
+        case .software:    return Loc.t("Signing on this phone…")
         case .hardwareBLE:
             let name = boundDevice?.label ?? "device"
-            return "Signing on \(name)…"
+            return String(format: Loc.t("Signing on %@…"), name)
         case .airgappedPSBT: return ""
         }
     }

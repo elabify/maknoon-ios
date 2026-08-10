@@ -38,17 +38,17 @@ enum CTAP2Error: LocalizedError {
         case .sessionUnavailable:
             return "CTAP2: YubiKit session was not available on the active NFC connection."
         case .nfcConnectionUnavailable:
-            return "CTAP2: NFC connection went away before the command completed."
+            return Loc.t("CTAP2: NFC connection went away before the command completed.")
         case .ctapStatus(let s, let m):
             let name = ctapStatusName(s)
             if let m, !m.isEmpty { return "CTAP2 error \(name) (0x\(String(format: "%02X", s))): \(m)" }
-            return "CTAP2 error \(name) (0x\(String(format: "%02X", s)))"
+            return String(format: Loc.t("CTAP2 error %1$@ (0x%2$@)"), "\(name)", "\(String(format: "%02X", s))")
         case .missingField(let f):
-            return "CTAP2 response was missing field \(f)"
+            return String(format: Loc.t("CTAP2 response was missing field %@"), "\(f)")
         case .invalidResponseShape(let m):
-            return "CTAP2 response had unexpected shape: \(m)"
+            return String(format: Loc.t("CTAP2 response had unexpected shape: %@"), "\(m)")
         case .responseTooShort:
-            return "CTAP2 response was empty"
+            return Loc.t("CTAP2 response was empty")
         }
     }
 }

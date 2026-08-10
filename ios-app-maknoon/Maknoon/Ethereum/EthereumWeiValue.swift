@@ -110,7 +110,7 @@ struct EthereumWeiValue: Codable, Hashable, Sendable {
         var rounded = Decimal()
         var src = u
         NSDecimalRound(&rounded, &src, maxDecimals, .plain)
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = maxDecimals
         f.decimalSeparator = "."
@@ -161,7 +161,7 @@ struct EthereumWeiValue: Codable, Hashable, Sendable {
         var rounded = Decimal()
         var src = e
         NSDecimalRound(&rounded, &src, maxDecimals, .plain)
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = maxDecimals
         f.decimalSeparator = "."
@@ -175,7 +175,7 @@ struct EthereumWeiValue: Codable, Hashable, Sendable {
         var rounded = Decimal()
         var src = gwei
         NSDecimalRound(&rounded, &src, maxDecimals, .plain)
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = maxDecimals
         return f.string(from: NSDecimalNumber(decimal: rounded)) ?? "0"

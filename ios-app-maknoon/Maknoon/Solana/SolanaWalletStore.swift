@@ -24,9 +24,9 @@ enum SolanaNetwork: String, Codable, CaseIterable, Sendable, Hashable {
         // Solana's network ID is "mainnet-beta" on the wire, but
         // users expect "Mainnet" in UI strings; keep the Beta tag
         // out of every dashboard, picker, and tx-row.
-        case .mainnet: return "Mainnet"
-        case .devnet:  return "Devnet"
-        case .testnet: return "Testnet"
+        case .mainnet: return Loc.t("Mainnet")
+        case .devnet:  return Loc.t("Devnet")
+        case .testnet: return Loc.t("Testnet")
         }
     }
 

@@ -196,7 +196,7 @@ struct IDDocumentDetailView: View {
                 .buttonStyle(.bordered)
             }
             if doc.sodFilename == nil {
-                Text("The chip's signed data wasn't captured. Re-tap your passport so Maknoon can store it; the issuer needs it to verify.")
+                Text("The chip's signed data wasn't captured. Hold your passport to the phone again so Maknoon can store it; the issuer needs it to verify.")
                     .font(.caption)
                     .foregroundStyle(.orange)
             }
@@ -323,11 +323,19 @@ struct IDDocumentDetailView: View {
             switch r.status {
             case .verified:     return ("Verified", .green, "checkmark.seal.fill")
             case .integrityOnly:
-                // The "signer expired / not in list" nuance lives in the
-                // description below, not the pill label.
+                // Expired: the chain DID anchor to a trusted CSCA, it is simply
+                // past its validity window, so "Authentic" is earned.
+                //
+                // Not-in-list: the signature verifies against a DSC carried by
+                // the chip itself, but no trusted CSCA anchors it, so nothing
+                // rules out a chip self-signed by a forger with their own DSC and
+                // CSCA. This previously read "Genuine" in confident blue with a
+                // checkmark seal, which asserted the strongest possible claim for
+                // the one state that cannot support it. "Genuine" is now reserved
+                // for an anchored result.
                 return r.reason == "dsc_or_chain_expired"
                     ? ("Authentic", .orange, "clock.badge.exclamationmark.fill")
-                    : ("Genuine", .blue, "checkmark.seal")
+                    : ("Signer not recognized", .secondary, "questionmark.seal")
             case .failed:       return ("Failed", .red, "xmark.seal.fill")
             case .unavailable:  return ("Unavailable", .secondary, "questionmark.circle")
             }
@@ -349,15 +357,15 @@ struct IDDocumentDetailView: View {
         case .verified:      return ""
         case .integrityOnly:
             if r.reason == "dsc_or_chain_expired" {
-                return "The chip's data is intact and validly signed, but the signer certificate is past its validity window (expected for an expired passport). This checks chip authenticity, not document validity, so it is not a forgery signal."
+                return Loc.t("The chip's data is intact and validly signed, but the signer certificate is past its validity window (expected for an expired passport). This checks chip authenticity, not document validity, so it is not a forgery signal.")
             }
             // no_matching_csca: genuine chip, but we don't carry its national signer.
-            return "The chip's data is genuine and validly signed, but this passport's national signing certificate (CSCA) isn't in the on-device trust list, which doesn't cover every country. The issuer verifies it on its side. Not a sign of tampering."
+            return Loc.t("The chip's data is genuine and validly signed, but this passport's national signing certificate (CSCA) isn't in the trust list on this phone, which doesn't cover every country. The issuer verifies it on its side. Not a sign of tampering.")
         case .failed:
             // Real failure - surface the signer DN for diagnosis.
             let signer = r.dscIssuer.map { "\n\nSigner (DSC) issuer: \($0)" } ?? ""
-            return "On-device check failed (\(r.reason)): the chip's data did not match its signed hashes, or the SOD signature did not verify. The issuer makes the authoritative decision." + signer
-        case .unavailable:   return "Could not run on-device (\(r.reason))."
+            return String(format: Loc.t("The check on this phone failed (%@): the chip's data did not match its signed hashes, or the SOD signature did not verify. The issuer makes the authoritative decision."), "\(r.reason)") + signer
+        case .unavailable:   return String(format: Loc.t("Could not run the check on this phone (%@)."), "\(r.reason)")
         }
     }
 
@@ -379,7 +387,7 @@ struct IDDocumentDetailView: View {
     private var submittingHost: String {
         guard let base = resolvedIssuerBaseURL,
               let host = base.host
-        else { return "issuer" }
+        else { return Loc.t("issuer") }
         if let port = base.port { return "\(host):\(port)" }
         return host
     }
@@ -394,11 +402,13 @@ struct IDDocumentDetailView: View {
     private func sanctionsPill(_ outcome: SanctionsOutcome) -> some View {
         let (label, color, icon): (String, Color, String) = {
             switch outcome {
-            case .clean:        return ("Clean", .green, "checkmark.shield.fill")
-            case .sanctioned:   return ("Sanctioned", .red, "xmark.shield.fill")
-            case .pep:          return ("PEP match", .orange, "exclamationmark.shield.fill")
-            case .inconclusive: return ("Inconclusive", .orange, "questionmark.diamond.fill")
-            case .error:        return ("Screening error", .secondary, "wifi.exclamationmark")
+            // Text(String) is the verbatim initializer, so these must go through
+            // Loc.t() or the pill renders English in every locale.
+            case .clean:        return (Loc.t("No match"), .green, "checkmark.shield.fill")
+            case .sanctioned:   return (Loc.t("Sanctioned"), .red, "xmark.shield.fill")
+            case .pep:          return (Loc.t("PEP match"), .orange, "exclamationmark.shield.fill")
+            case .inconclusive: return (Loc.t("Inconclusive"), .orange, "questionmark.diamond.fill")
+            case .error:        return (Loc.t("Screening error"), .secondary, "wifi.exclamationmark")
             }
         }()
         HStack(spacing: 4) {

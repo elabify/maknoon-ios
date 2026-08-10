@@ -96,8 +96,8 @@ struct EthereumWalletsView: View {
 
     private func subtitle(for w: EthereumWalletDescriptor) -> String {
         switch w.kind {
-        case .software(let acct): return "Software · account \(acct)"
-        case .hardware(_, let acct, _): return "Hardware · account \(acct)"
+        case .software(let acct): return String(format: Loc.t("Software · Account %@"), "\(acct)")
+        case .hardware(_, let acct, _): return String(format: Loc.t("Hardware · Account %@"), "\(acct)")
         }
     }
 
@@ -342,7 +342,7 @@ struct AddEthereumWalletSheet: View {
         case .software:
             return "Creates a wallet on this iPhone. One biometric or passcode confirmation at setup; everyday use is silent."
         case .hardware:
-            return "Pairs a wallet with a Ledger or Trezor you've registered. Sending requires the device to confirm each transaction."
+            return Loc.t("Pairs a wallet with a Ledger or Trezor you've registered. Sending requires the device to confirm each transaction.")
         }
     }
 
@@ -398,7 +398,7 @@ struct AddEthereumWalletSheet: View {
 
     private var softwareWalletSection: some View {
         Section {
-            TextField("Wallet Label", text: $label)
+            TextField("Wallet label", text: $label)
             Stepper(value: $softwareAccount, in: 0...20) {
                 HStack {
                     Text("Account")
@@ -455,7 +455,7 @@ struct AddEthereumWalletSheet: View {
         } header: {
             Text("New Ethereum wallet")
         } footer: {
-            Text("Leave the label blank to use \"\(autoLabel(for: dev))\". The same address works on every EVM network; switch networks from the wallet screen.")
+            Text("Leave the label blank to use \"\(autoLabel(for: dev))\". The same address works on every EVM chain; switch chains from the wallet screen.")
                 .font(.caption)
         }
     }

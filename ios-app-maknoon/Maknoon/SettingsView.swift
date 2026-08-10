@@ -90,7 +90,7 @@ struct SettingsView: View {
                                 Label(item, systemImage: "checkmark").font(.callout)
                             }
                         } header: {
-                            Text("This backup includes")
+                            Text("This backup includes:")
                         } footer: {
                             Text("Compare this against the confirmation shown when you restore.")
                         }
@@ -291,7 +291,7 @@ struct SettingsView: View {
                 Label("Verify encrypted backup", systemImage: "lock.doc")
             }
             if BackupState.lockdownEnabled {
-                Label("Lockdown enabled. Seed phrase is no longer viewable on this device.", systemImage: "lock.fill")
+                Label("Lockdown enabled. Recovery phrase is no longer viewable on this phone.", systemImage: "lock.fill")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -309,12 +309,12 @@ struct SettingsView: View {
                 Button {
                     Task { await revealPhrase() }
                 } label: {
-                    Label("Show seed phrase", systemImage: "doc.text.viewfinder")
+                    Label("Show recovery phrase", systemImage: "doc.text.viewfinder")
                 }
                 Button {
                     route = .verifyPhrase
                 } label: {
-                    Label("Verify seed phrase", systemImage: "checkmark.shield")
+                    Label("Verify recovery phrase", systemImage: "checkmark.shield")
                 }
                 Button(role: .destructive) {
                     lockdownStep = .explain
@@ -323,7 +323,7 @@ struct SettingsView: View {
                     Label("Lockdown wallet…", systemImage: "lock.shield")
                 }
                 // Inside the disclosure so it only shows when Advanced is expanded.
-                Text("Lockdown irreversibly removes the option to view your recovery phrase on this device. Useful after you have written it down and stored it safely; the only way to recover after Lockdown is from your offline paper or an encrypted backup.")
+                Text("Lockdown irreversibly removes the option to view your recovery phrase on this phone. Useful after you have written it down and stored it safely; the only way to recover after Lockdown is from your offline paper or an encrypted backup.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -334,7 +334,7 @@ struct SettingsView: View {
     private var encryptedBackupSection: some View {
         Section {
             if BackupState.hasPassphrase {
-                Text("Save an encrypted backup using your password so you can restore on this device or another.")
+                Text("Save an encrypted backup using your password so you can restore on this phone or another.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Button {
@@ -526,7 +526,7 @@ struct SettingsView: View {
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.orange)
 
-                Text("Enabling Lockdown removes the ability to view your recovery phrase on this device. After this, the only ways to recover your identity are:")
+                Text("Enabling Lockdown removes the ability to view your recovery phrase on this phone. After this, the only ways to recover your identity are:")
                     .font(.callout)
 
                 VStack(alignment: .leading, spacing: 8) {
@@ -620,7 +620,7 @@ struct SettingsView: View {
                 Label("Final confirmation", systemImage: "lock.shield")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.orange)
-                Text("Enabling Lockdown now will permanently remove the Show recovery phrase option from this device. You can still present credentials and use the wallet normally, you just cannot view the recovery phrase on this device anymore.")
+                Text("Enabling Lockdown now will permanently remove the Show recovery phrase option from this phone. You can still present credentials and use the wallet normally, you just cannot view the recovery phrase on this phone anymore.")
                     .font(.callout)
                 Button(role: .destructive) {
                     Task { await enableLockdownNow() }
@@ -716,7 +716,7 @@ struct SettingsView: View {
                     }
                 }
             )
-            .navigationTitle("Verify seed phrase")
+            .navigationTitle("Verify recovery phrase")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -755,7 +755,7 @@ private struct RevealSheet: View {
                 }
                 .padding(.horizontal, 16)
             }
-            .navigationTitle("Seed phrase")
+            .navigationTitle("Recovery phrase")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -767,10 +767,10 @@ private struct RevealSheet: View {
 
     private var offlineWarning: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label("OFFLINE only", systemImage: "exclamationmark.shield")
+            Label("Offline only", systemImage: "exclamationmark.shield")
                 .font(.callout.weight(.medium))
                 .foregroundStyle(.orange)
-            Text("Write these words on paper or stamped metal. Store OFFLINE. Never type them into a computer, never photograph or screenshot.")
+            Text("Write these words on paper or stamped metal. Store offline. Never type them into a computer, never photograph or screenshot.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

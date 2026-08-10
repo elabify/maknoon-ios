@@ -12,11 +12,11 @@ enum NetworkError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badURL: return "Invalid URL"
+        case .badURL: return Loc.t("Invalid URL")
         case .http(let code, let body): return "HTTP \(code): \(body.prefix(200))"
-        case .decoding(let e): return "Decode failed: \(e)"
+        case .decoding(let e): return String(format: Loc.t("Decode failed: %@"), "\(e)")
         case .relayDisabled:
-            return "The presentation relay is turned off in Settings, Identity. Turn it on to share or fetch a presentation over the network, or use the privacy QR."
+            return Loc.t("The presentation relay is turned off in Settings, Identity. Turn it on to share or fetch a presentation over the network, or use the privacy QR.")
         }
     }
 }

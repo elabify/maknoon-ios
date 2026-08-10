@@ -125,7 +125,7 @@ struct EthereumScannedTokenSheet: View {
                         Button {
                             addRequestedAndUse(meta: meta)
                         } label: {
-                            Text("Add \(meta.symbol) (\(meta.name)) and use it")
+                            Text(String(format: Loc.t("Add %1$@ (%2$@) and use it"), "\(meta.symbol)", "\(meta.name)"))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
@@ -244,7 +244,7 @@ struct EthereumScannedTokenSheet: View {
 
     private func balanceText(_ value: EthereumWeiValue?, decimals: Int, symbol: String) -> String {
         guard let value else { return "unknown" }
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.numberStyle = .decimal
         f.minimumFractionDigits = 0
         f.maximumFractionDigits = decimals

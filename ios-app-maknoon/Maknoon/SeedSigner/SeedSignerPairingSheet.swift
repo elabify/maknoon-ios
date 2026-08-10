@@ -86,7 +86,7 @@ struct SeedSignerPairingSheet: View {
 
     private var importSection: some View {
         Section {
-            Picker("How", selection: $mode) {
+            Picker("Method", selection: $mode) {
                 ForEach(Mode.allCases) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.segmented)
@@ -153,7 +153,7 @@ struct SeedSignerPairingSheet: View {
         } header: {
             Text("Confirm")
         } footer: {
-            Text("Maknoon stores only the xpub and the fingerprint. The private keys never leave your SeedSigner.")
+            Text("Maknoon stores only the xpub and the master-key fingerprint. The private keys never leave your SeedSigner.")
                 .font(.caption)
         }
     }

@@ -16,9 +16,9 @@ enum TransportSessionError: Error, CustomStringConvertible {
 
     var description: String {
         switch self {
-        case .keyDecodeFailed:   return "Could not decode HPKE public key"
-        case .sealFailed(let m): return "HPKE seal failed: \(m)"
-        case .openFailed(let m): return "HPKE open failed: \(m)"
+        case .keyDecodeFailed:   return Loc.t("Could not decode HPKE public key")
+        case .sealFailed(let m): return String(format: Loc.t("HPKE seal failed: %@"), "\(m)")
+        case .openFailed(let m): return String(format: Loc.t("HPKE open failed: %@"), "\(m)")
         }
     }
 }

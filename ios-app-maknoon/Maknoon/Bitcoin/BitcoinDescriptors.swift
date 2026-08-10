@@ -34,8 +34,8 @@ enum BitcoinDescriptorError: LocalizedError {
     case descriptorFailed(String)
     var errorDescription: String? {
         switch self {
-        case .sandwichLocked:           return "Maknoon is locked"
-        case .descriptorFailed(let m):  return "Could not build descriptor: \(m)"
+        case .sandwichLocked:           return Loc.t("Maknoon is locked")
+        case .descriptorFailed(let m):  return String(format: Loc.t("Could not build descriptor: %@"), "\(m)")
         }
     }
 }

@@ -15,8 +15,8 @@ enum CommerceTronPaymentError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badAmount(let s): return "Payment amount is not valid: \(s)"
-        case .noTxID: return "Could not read the Tron transaction id from the signed transaction."
+        case .badAmount(let s): return String(format: Loc.t("Payment amount is not valid: %@"), "\(s)")
+        case .noTxID: return Loc.t("Could not read the Tron transaction id from the signed transaction.")
         }
     }
 }

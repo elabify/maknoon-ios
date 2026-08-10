@@ -59,16 +59,18 @@ enum FiatCurrencyCatalog {
         return locale.currencySymbol ?? upper
     }
 
-    /// Format an amount in the requested fiat using the user's
-    /// current locale's number formatting (digit grouping, decimal
-    /// separator) but always with the target currency's symbol.
-    /// Decimals default to the currency's standard fractional unit
-    /// (2 for most, 0 for JPY/KRW, 3 for BHD/KWD/OMR).
+    /// Format an amount in the requested fiat, always with the target currency's
+    /// symbol and always in Latin digits.
+    ///
+    /// This deliberately no longer follows `Locale.current`. A fiat caption sits
+    /// directly beneath the crypto amount being signed, so under `ar`, `fa`, `ur`
+    /// or `bn` the old behaviour rendered the two in different numbering systems
+    /// (see AmountFormatting). Decimals still default to the currency's standard
+    /// fractional unit: 2 for most, 0 for JPY/KRW, 3 for BHD/KWD/OMR.
     static func format(_ amount: Decimal, code: String) -> String {
-        let f = NumberFormatter()
+        let f = AmountFormatting.formatter()
         f.numberStyle = .currency
         f.currencyCode = code.uppercased()
-        f.locale = Locale.current
         return f.string(from: NSDecimalNumber(decimal: amount))
             ?? "\(amount) \(code.uppercased())"
     }

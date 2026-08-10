@@ -82,7 +82,7 @@ struct AddNetworkSheet: View {
                     Text("Networks")
                 }
             }
-            .navigationTitle("Add network")
+            .navigationTitle("Add chain")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
