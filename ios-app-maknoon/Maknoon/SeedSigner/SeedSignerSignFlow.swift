@@ -10,6 +10,7 @@
 // Step 4: We hand the signed PSBT back to the caller for finalize
 //         + broadcast (handled by the existing BDK code path).
 
+import Foundation
 import SwiftUI
 import URKit
 
@@ -99,7 +100,7 @@ struct SeedSignerSignFlow: View {
             // can pick up consistently.
             encoder = try URPSBTCodec.makeEncoder(psbt: unsignedPSBT, maxFragmentLen: 70)
         } catch {
-            lastError = "Couldn't prepare the QR sequence. \(error.localizedDescription)"
+            lastError = String(format: Loc.t("Couldn't prepare the QR sequence. %@"), "\(error.localizedDescription)")
         }
     }
 }

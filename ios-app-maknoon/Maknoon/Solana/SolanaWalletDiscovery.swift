@@ -82,7 +82,7 @@ enum SolanaWalletDiscovery {
         var hdWallet: WalletCore.HDWallet?
         if case .software(let sandwich) = source {
             let material = try sandwich.recoveryMaterial(
-                localizedReason: "Discover Solana wallets on this seed"
+                localizedReason: Loc.t("Discover Solana wallets on this seed")
             )
             let words = material.words.joined(separator: " ")
             let pass = material.hasPassphrase ? material.passphrase : ""

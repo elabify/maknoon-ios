@@ -201,10 +201,17 @@ extension SettingsBackup {
     func apply(to store: HolderStore) -> SettingsBackupReport {
         var report = SettingsBackupReport()
         if v != SettingsBackup.currentVersion {
-            let direction = v > SettingsBackup.currentVersion ? "newer" : "older"
-            report.versionNote =
-                "Backup is schema v\(v); this build is v\(SettingsBackup.currentVersion) (\(direction)). " +
-                "Importing what this build understands; anything from the other version is listed below."
+            // Two whole sentences rather than interpolating the word
+            // "newer"/"older" into one. A bare adjective dropped into a slot
+            // cannot carry the agreement or case the surrounding grammar needs,
+            // which is the same problem three translation batches independently
+            // flagged for the network-error copy.
+            let template = v > SettingsBackup.currentVersion
+                ? Loc.t("Backup is schema v%1$@; this build is v%2$@ (newer). Importing what this build understands; anything from the other version is listed below.")
+                : Loc.t("Backup is schema v%1$@; this build is v%2$@ (older). Importing what this build understands; anything from the other version is listed below.")
+            report.versionNote = String(
+                format: template, "\(v)", "\(SettingsBackup.currentVersion)",
+            )
         }
 
         store.knownIssuers.replaceAll(knownIssuers)
@@ -230,7 +237,7 @@ extension SettingsBackup {
         var electrum = 0
         for (key, cfg) in section.electrumByNetwork {
             guard let net = BitcoinNetwork(rawValue: key) else {
-                report.skipped.append("Bitcoin Electrum override for unknown network '\(key)'")
+                report.skipped.append(String(format: Loc.t("Bitcoin Electrum override for unknown network '%@'"), "\(key)"))
                 continue
             }
             store.bitcoinSettings.setElectrum(
@@ -243,7 +250,7 @@ extension SettingsBackup {
         var mempool = 0
         for (key, url) in section.mempoolURLByNetwork {
             guard let net = BitcoinNetwork(rawValue: key) else {
-                report.skipped.append("Bitcoin mempool override for unknown network '\(key)'")
+                report.skipped.append(String(format: Loc.t("Bitcoin mempool override for unknown network '%@'"), "\(key)"))
                 continue
             }
             store.bitcoinSettings.setMempool(url, for: net)
@@ -253,7 +260,7 @@ extension SettingsBackup {
         var explorers = 0
         for (key, url) in section.explorerURLByNetwork {
             guard let net = BitcoinNetwork(rawValue: key) else {
-                report.skipped.append("Bitcoin explorer override for unknown network '\(key)'")
+                report.skipped.append(String(format: Loc.t("Bitcoin explorer override for unknown network '%@'"), "\(key)"))
                 continue
             }
             store.bitcoinSettings.setExplorerURL(url, for: net)
@@ -271,7 +278,7 @@ extension SettingsBackup {
         var rpc = 0
         for (key, url) in section.rpcURLByNetwork {
             guard let net = EthereumNetwork(rawValue: key) else {
-                report.skipped.append("Ethereum RPC URL for unknown network '\(key)'")
+                report.skipped.append(String(format: Loc.t("Ethereum RPC URL for unknown network '%@'"), "\(key)"))
                 continue
             }
             store.ethereumSettings.setRPC(url, for: net)
@@ -281,7 +288,7 @@ extension SettingsBackup {
         var explorer = 0
         for (key, url) in section.explorerURLByNetwork {
             guard let net = EthereumNetwork(rawValue: key) else {
-                report.skipped.append("Ethereum explorer URL for unknown network '\(key)'")
+                report.skipped.append(String(format: Loc.t("Ethereum explorer URL for unknown network '%@'"), "\(key)"))
                 continue
             }
             store.ethereumSettings.setExplorer(url, for: net)
@@ -291,7 +298,7 @@ extension SettingsBackup {
         var api = 0
         for (key, url) in section.explorerAPIURLByNetwork {
             guard let net = EthereumNetwork(rawValue: key) else {
-                report.skipped.append("Ethereum explorer API URL for unknown network '\(key)'")
+                report.skipped.append(String(format: Loc.t("Ethereum explorer API URL for unknown network '%@'"), "\(key)"))
                 continue
             }
             let apiKey = section.explorerAPIKeyByNetwork[key] ?? ""
@@ -316,7 +323,7 @@ extension SettingsBackup {
         rebuilt.reserveCapacity(devs.count)
         for d in devs {
             guard let kind = DeviceKind(rawValue: d.kind) else {
-                report.skipped.append("Device '\(d.label)' (\(d.serial)) has unknown kind '\(d.kind)'")
+                report.skipped.append(String(format: Loc.t("Device '%1$@' (%2$@) has unknown kind '%3$@'"), "\(d.label)", "\(d.serial)", "\(d.kind)"))
                 continue
             }
             let promos: RegisteredDevice.Promotions
@@ -374,11 +381,11 @@ struct SettingsBackupReport {
             .map { "\($0.key): \($0.value)" }
             .joined(separator: ", ")
         if !totals.isEmpty {
-            lines.append("Imported \(totalImported) items (\(totals)).")
+            lines.append(String(format: Loc.t("Imported %1$@ items (%2$@)."), "\(totalImported)", "\(totals)"))
         }
         if !skipped.isEmpty {
             lines.append("")
-            lines.append("Not imported:")
+            lines.append(Loc.t("Not imported:"))
             for s in skipped { lines.append("  • \(s)") }
         }
         return lines.joined(separator: "\n")

@@ -100,7 +100,7 @@ struct VerifyPhraseView: View {
             let typed = inputs[i].lowercased().trimmingCharacters(in: .whitespaces)
             let expected = words[pos - 1].lowercased()
             if typed != expected {
-                errorMessage = "Word #\(pos) does not match. Tap Back to re-read your recovery phrase."
+                errorMessage = String(format: Loc.t("Word #%@ does not match. Tap Back to re-read your recovery phrase."), "\(pos)")
                 return
             }
         }

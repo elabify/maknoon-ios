@@ -24,9 +24,9 @@ enum TronMessageSigningError: LocalizedError {
         case .identityRequired:
             return Loc.t("Unlock Maknoon first; signing needs your wallet's private key.")
         case .trezorUnsupported:
-            return "Trezor firmware doesn't support Tron message signing (it signs Tron transactions only). Use a software or Ledger Tron wallet to sign a message."
+            return Loc.t("Trezor firmware doesn't support Tron message signing (it signs Tron transactions only). Use a software or Ledger Tron wallet to sign a message.")
         case .noWallet:
-            return "No active Tron wallet. Pick one in the Tron tab first."
+            return Loc.t("No active Tron wallet. Pick one in the Tron tab first.")
         case .signingFailed(let m):
             return m
         }
@@ -172,8 +172,8 @@ struct TronSignMessageSheet: View {
                         }
                         if let signature, let signedAddress {
                             VStack(alignment: .leading, spacing: 8) {
-                                labeledCopyable("Address", signedAddress)
-                                labeledCopyable("Signature", signature)
+                                labeledCopyable(Loc.t("Address"), signedAddress)
+                                labeledCopyable(Loc.t("Signature"), signature)
                             }
                         }
                     }
@@ -256,13 +256,13 @@ struct TronSignMessageSheet: View {
                 // Authorization invariant); refreshes the cache so the sign call
                 // below does not prompt again.
                 _ = try await sandwich.recoveryMaterialFresh(
-                    localizedReason: "Sign a message with your Tron wallet"
+                    localizedReason: Loc.t("Sign a message with your Tron wallet")
                 )
                 let result = try TronMessageSigning.sign(
                     message: message,
                     account: account,
                     sandwich: sandwich,
-                    biometricReason: "Sign a message with your Tron wallet"
+                    biometricReason: Loc.t("Sign a message with your Tron wallet")
                 )
                 signedAddress = result.address
                 signature = result.signature

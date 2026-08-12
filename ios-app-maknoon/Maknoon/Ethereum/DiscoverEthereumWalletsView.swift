@@ -218,8 +218,8 @@ struct DiscoverEthereumWalletsView: View {
 
     private func detailLine(_ acct: EthereumWalletDiscovery.DiscoveredAccount) -> String {
         var parts: [String] = []
-        if acct.hasBalance { parts.append("has balance") }
-        if acct.txCount > 0 { parts.append("has tx history") }
+        if acct.hasBalance { parts.append(Loc.t("has balance")) }
+        if acct.txCount > 0 { parts.append(Loc.t("has tx history")) }
         if let path = acct.derivationPath { parts.append(path) }
         return parts.joined(separator: " · ")
     }
@@ -294,7 +294,7 @@ struct DiscoverEthereumWalletsView: View {
                     let line: String
                     switch p.phase {
                     case .scanning:
-                        line = "Scanning account \(p.account)…"
+                        line = String(format: Loc.t("Scanning account %@…"), "\(p.account)")
                     case .completed(let active):
                         line = active
                             ? "Account \(p.account): active"
@@ -347,7 +347,7 @@ struct DiscoverEthereumWalletsView: View {
                     if case let .software(account) = $0.kind { return account == acct.account }
                     return false
                 }) {
-                    report.append("Account \(acct.account), already labelled \"\(existing.label)\", skipped.")
+                    report.append(String(format: Loc.t("Account %1$@, already labelled \"%2$@\", skipped."), "\(acct.account)", "\(existing.label)"))
                     continue
                 }
                 let label = "Wallet #\(acct.account)"
@@ -357,7 +357,7 @@ struct DiscoverEthereumWalletsView: View {
                     cachedAddress: acct.address
                 )
                 store.ethereumWalletStore.add(descriptor, initialNetwork: network, makeActive: false)
-                report.append("Account \(acct.account) added as \"\(label)\".")
+                report.append(String(format: Loc.t("Account %1$@ added as \"%2$@\"."), "\(acct.account)", "\(label)"))
             case .hardware(let deviceId):
                 // Dedup by address: a hidden wallet shares the account
                 // index with the standard one but has a distinct address.
@@ -367,7 +367,7 @@ struct DiscoverEthereumWalletsView: View {
                     }
                     return false
                 }) {
-                    report.append("\(shorten(acct.address)), already labelled \"\(existing.label)\", skipped.")
+                    report.append(String(format: Loc.t("%1$@, already labelled \"%2$@\", skipped."), "\(shorten(acct.address))", "\(existing.label)"))
                     continue
                 }
                 // Relink-by-key (ADR-0033): re-point an ORPHANED wallet with the
@@ -382,7 +382,7 @@ struct DiscoverEthereumWalletsView: View {
                 }) {
                     store.ethereumWalletStore.relink(walletId: orphan.id, toDeviceId: deviceId)
                     store.devices.addEthereumWallet(deviceId: deviceId, walletId: orphan.id)
-                    report.append("\(shorten(acct.address)) re-linked to existing \"\(orphan.label)\".")
+                    report.append(String(format: Loc.t("%1$@ re-linked to existing \"%2$@\"."), "\(shorten(acct.address))", "\(orphan.label)"))
                     continue
                 }
                 let dev = store.devices.find(id: deviceId)
@@ -399,7 +399,7 @@ struct DiscoverEthereumWalletsView: View {
                 )
                 store.ethereumWalletStore.add(descriptor, initialNetwork: network, makeActive: false)
                 store.devices.addEthereumWallet(deviceId: deviceId, walletId: descriptor.id)
-                report.append("Account \(acct.account) added as \"\(label)\".")
+                report.append(String(format: Loc.t("Account %1$@ added as \"%2$@\"."), "\(acct.account)", "\(label)"))
             }
         }
         addReport = report

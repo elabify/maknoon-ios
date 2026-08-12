@@ -107,7 +107,7 @@ enum LocalCredentialFactory {
             schema: passportSchemaURI,
             iat: Int64(Date().timeIntervalSince1970),
             exp: nil,
-            signHeader: { try sandwich.signWithMaster($0, localizedReason: "Create a local identity credential") }
+            signHeader: { try sandwich.signWithMaster($0, localizedReason: Loc.t("Create a local identity credential")) }
         )
     }
 

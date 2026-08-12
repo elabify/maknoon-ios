@@ -103,8 +103,8 @@ struct HardwareUnlockView: View {
         }
         .sheet(isPresented: $showYubiKeyPINPrompt) {
             PINEntrySheet(
-                title: "YubiKey PIN",
-                message: "Enter your YubiKey's FIDO2 PIN to unlock.",
+                title: Loc.t("YubiKey PIN"),
+                message: Loc.t("Enter your YubiKey's FIDO2 PIN to unlock."),
                 pin: $yubiKeyPin,
                 onSubmit: {
                     guard let pendingId = pendingYubiKeyRow,
@@ -255,9 +255,9 @@ struct HardwareUnlockView: View {
         case .trezor:
             return Loc.t("Approve the wrap signature on your Trezor's touchscreen. Times out after ~30s of no input.")
         case .yubikey:
-            return "Tap the YubiKey when it flashes. iOS holds the NFC session open for ~60s."
+            return Loc.t("Tap the YubiKey when it flashes. iOS holds the NFC session open for ~60s.")
         case .seedsigner:
-            return "SeedSigner is Bitcoin-only and can't unlock your wallet."
+            return Loc.t("SeedSigner is Bitcoin-only and can't unlock your wallet.")
         }
     }
 
@@ -376,7 +376,7 @@ struct HardwareUnlockView: View {
         let dev = row.device
         guard let promo = dev.promotions.identity, promo.hasSecondFactorWrap,
               let saltHex = promo.deviceSaltHex else {
-            lastError = "This device's second-factor enrollment is incomplete. Restore from your encrypted backup, then re-add it."
+            lastError = Loc.t("This device's second-factor enrollment is incomplete. Restore from your encrypted backup, then re-add it.")
             return
         }
         let deviceSalt = bytesFromHexLocal(saltHex)

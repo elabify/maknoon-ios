@@ -147,7 +147,7 @@ final class WalletConnectManager: ObservableObject {
     func configureIfNeeded(projectId: String, relayHost: String = "") {
         guard !isConfigured, !projectId.isEmpty else { return }
         guard let redirect = try? AppMetadata.Redirect(native: "wc://", universal: nil) else {
-            lastError = "WalletConnect metadata configuration failed."
+            lastError = Loc.t("WalletConnect metadata configuration failed.")
             return
         }
         let host = relayHost.trimmingCharacters(in: .whitespaces)
@@ -227,7 +227,7 @@ final class WalletConnectManager: ObservableObject {
         LogStore.shared.info("walletconnect", "pair: scanned len=\(trimmed.count) prefix=\(trimmed.prefix(10))")
         guard let uri = WalletConnectURI(string: trimmed) else {
             LogStore.shared.warn("walletconnect", "pair: not a valid wc: URI")
-            lastError = "That is not a valid WalletConnect link."
+            lastError = Loc.t("That is not a valid WalletConnect link.")
             return
         }
         do {
@@ -235,7 +235,7 @@ final class WalletConnectManager: ObservableObject {
             LogStore.shared.info("walletconnect", "pair: paired, awaiting proposal (topic=\(uri.topic.prefix(8)))")
         } catch {
             LogStore.shared.warn("walletconnect", "pair: failed \(error.localizedDescription)")
-            lastError = "Could not connect: \(error.localizedDescription)"
+            lastError = String(format: Loc.t("Could not connect: %@"), "\(error.localizedDescription)")
         }
     }
 
@@ -246,7 +246,7 @@ final class WalletConnectManager: ObservableObject {
         defer { pendingProposal = nil }
         let addresses = evmAddressesProvider?() ?? []
         guard !addresses.isEmpty else {
-            lastError = "Add an Ethereum wallet before connecting."
+            lastError = Loc.t("Add an Ethereum wallet before connecting.")
             try? await WalletKit.instance.rejectSession(proposalId: proposal.id, reason: .userRejected)
             return
         }
@@ -273,7 +273,7 @@ final class WalletConnectManager: ObservableObject {
             LogStore.shared.info("walletconnect", "approved session topic=\(session.topic) boundWalletId=\(boundWalletId ?? "nil")")
             refreshSessions()
         } catch {
-            lastError = "Could not approve the connection: \(error.localizedDescription)"
+            lastError = String(format: Loc.t("Could not approve the connection: %@"), "\(error.localizedDescription)")
             try? await WalletKit.instance.rejectSession(proposalId: proposal.id, reason: .userRejected)
         }
     }
@@ -301,7 +301,7 @@ final class WalletConnectManager: ObservableObject {
             pendingRequest = PendingRequest(
                 id: request.id.string,
                 request: request,
-                methodLabel: "Sign message",
+                methodLabel: Loc.t("Sign message"),
                 preview: decodePreview(msg),
                 address: address,
                 action: .sign,
@@ -320,7 +320,7 @@ final class WalletConnectManager: ObservableObject {
             pendingRequest = PendingRequest(
                 id: request.id.string,
                 request: request,
-                methodLabel: "Sign typed data",
+                methodLabel: Loc.t("Sign typed data"),
                 preview: Self.typedDataPreview(json),
                 address: address,
                 action: .signTypedData,
@@ -341,7 +341,7 @@ final class WalletConnectManager: ObservableObject {
             pendingRequest = PendingRequest(
                 id: request.id.string,
                 request: request,
-                methodLabel: isSend ? "Approve transaction" : "Sign transaction",
+                methodLabel: isSend ? Loc.t("Approve transaction") : Loc.t("Sign transaction"),
                 preview: Self.txPreview(tx, chain: request.chainId),
                 address: from,
                 action: isSend ? .sendTransaction : .signTransaction,
@@ -464,7 +464,7 @@ final class WalletConnectManager: ObservableObject {
             unbindSession(topic: topic)
             refreshSessions()
         } catch {
-            lastError = "Could not disconnect: \(error.localizedDescription)"
+            lastError = String(format: Loc.t("Could not disconnect: %@"), "\(error.localizedDescription)")
         }
     }
 
@@ -502,13 +502,13 @@ final class WalletConnectManager: ObservableObject {
     /// approval sheet. The hardware device screen remains the authoritative
     /// confirmation; this is just so the user knows what they are approving.
     static func txPreview(_ tx: WCEthTx, chain: Blockchain) -> String {
-        var lines: [String] = ["Network: \(chain.absoluteString)"]
+        var lines: [String] = [String(format: Loc.t("Network: %@"), "\(chain.absoluteString)")]
         if let to = tx.to, !to.isEmpty {
-            lines.append("To: \(to)")
+            lines.append(String(format: Loc.t("To: %@"), "\(to)"))
         } else {
-            lines.append("To: (contract creation)")
+            lines.append(Loc.t("To: (contract creation)"))
         }
-        lines.append("Value: \(ethDisplay(fromHexWei: tx.value))")
+        lines.append(String(format: Loc.t("Value: %@"), "\(ethDisplay(fromHexWei: tx.value))"))
         let dataBytes = tx.data.map { hexByteCount($0) } ?? 0
         lines.append(dataBytes > 0 ? "Data: \(dataBytes) bytes (contract call)" : "Data: none")
         return lines.joined(separator: "\n")
@@ -559,11 +559,11 @@ final class WalletConnectManager: ObservableObject {
         }
         var lines: [String] = []
         if let domain = obj["domain"] as? [String: Any] {
-            if let name = domain["name"] as? String { lines.append("Domain: \(name)") }
-            if let chain = domain["chainId"] { lines.append("Chain: \(chain)") }
-            if let vc = domain["verifyingContract"] as? String { lines.append("Contract: \(vc)") }
+            if let name = domain["name"] as? String { lines.append(String(format: Loc.t("Domain: %@"), "\(name)")) }
+            if let chain = domain["chainId"] { lines.append(String(format: Loc.t("Chain: %@"), "\(chain)")) }
+            if let vc = domain["verifyingContract"] as? String { lines.append(String(format: Loc.t("Contract: %@"), "\(vc)")) }
         }
-        if let primary = obj["primaryType"] as? String { lines.append("Type: \(primary)") }
+        if let primary = obj["primaryType"] as? String { lines.append(String(format: Loc.t("Type: %@"), "\(primary)")) }
         if let message = obj["message"] as? [String: Any] {
             lines.append("")
             for key in message.keys.sorted() {
@@ -572,6 +572,9 @@ final class WalletConnectManager: ObservableObject {
                 if let s = v as? String { value = s }
                 else if let n = v as? NSNumber { value = n.stringValue }
                 else { value = "…" }
+                // key is an arbitrary EIP-712 field name from the dApp's own typed-data
+                // schema (not app copy), so only the punctuation-only wrapper is left
+                // untranslated on purpose; nothing here is app-owned English prose.
                 lines.append("\(key): \(value)")
             }
         }

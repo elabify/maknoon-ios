@@ -211,13 +211,13 @@ struct DiscoverSolanaWalletsView: View {
         switch source {
         case .software:
             guard let sandwich = store.sandwich else {
-                error = "Maknoon is locked. Unlock with your hardware device first."
+                error = Loc.t("Maknoon is locked. Unlock with your hardware device first.")
                 return
             }
             discoverySource = .software(sandwich: sandwich)
         case .hardware(let deviceId):
             guard let dev = store.devices.find(id: deviceId) else {
-                error = "Hardware device record missing. Re-register the device in Settings → Devices."
+                error = Loc.t("Hardware device record missing. Re-register the device in Settings → Devices.")
                 return
             }
             let kind: HardwareWalletKind = dev.kind == .ledger ? .ledger : .trezor
@@ -256,14 +256,14 @@ struct DiscoverSolanaWalletsView: View {
                     let line: String
                     switch p.phase {
                     case .scanning:
-                        line = "Account \(p.account): scanning…"
+                        line = String(format: Loc.t("Account %@: scanning…"), "\(p.account)")
                     case .completed(let active, let lamports):
                         let sol = Double(lamports) / 1_000_000_000.0
                         line = active
-                            ? String(format: "Account %d: %.6f SOL, active", p.account, sol)
-                            : "Account \(p.account): empty"
+                            ? String(format: Loc.t("Account %1$@: %2$@ SOL, active"), "\(p.account)", String(format: "%.6f", sol))
+                            : String(format: Loc.t("Account %@: empty"), "\(p.account)")
                     case .failed(let m):
-                        line = "Account \(p.account): \(m)"
+                        line = String(format: Loc.t("Account %1$@: %2$@"), "\(p.account)", "\(m)")
                     }
                     progress.append(line)
                 }
@@ -276,7 +276,7 @@ struct DiscoverSolanaWalletsView: View {
             for hit in hits where !alreadyAdded(hit) {
                 selection.insert(hit.id)
             }
-            progress.append("Stopped after \(SolanaWalletDiscovery.emptyAccountGapLimit) consecutive empty accounts.")
+            progress.append(String(format: Loc.t("Stopped after %@ consecutive empty accounts."), "\(SolanaWalletDiscovery.emptyAccountGapLimit)"))
         } catch {
             self.error = (error as? LocalizedError)?.errorDescription ?? "\(error)"
         }
@@ -341,7 +341,7 @@ struct DiscoverSolanaWalletsView: View {
                 })
             }
             if let existing = dedupHit {
-                report.append("Account \(acct.account), already labelled \"\(existing.label)\", skipped.")
+                report.append(String(format: Loc.t("Account %1$@, already labelled \"%2$@\", skipped."), "\(acct.account)", "\(existing.label)"))
                 continue
             }
             // Relink-by-key (ADR-0033): re-point an ORPHANED wallet with the same
@@ -356,7 +356,7 @@ struct DiscoverSolanaWalletsView: View {
                }) {
                 store.solanaWalletStore.relink(walletId: orphan.id, toDeviceId: deviceId)
                 store.devices.addSolanaWallet(deviceId: deviceId, walletId: orphan.id)
-                report.append("Account \(acct.account) re-linked to existing \"\(orphan.label)\".")
+                report.append(String(format: Loc.t("Account %1$@ re-linked to existing \"%2$@\"."), "\(acct.account)", "\(orphan.label)"))
                 continue
             }
             let pathSuffix = acct.derivationPath != nil ? " (Custom path)" : ""
@@ -368,7 +368,7 @@ struct DiscoverSolanaWalletsView: View {
             if case .hardware(let deviceId) = source {
                 store.devices.addSolanaWallet(deviceId: deviceId, walletId: descriptor.id)
             }
-            report.append("Account \(acct.account) added as \"\(label)\".")
+            report.append(String(format: Loc.t("Account %1$@ added as \"%2$@\"."), "\(acct.account)", "\(label)"))
         }
         addReport = report
     }

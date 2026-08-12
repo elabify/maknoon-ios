@@ -178,13 +178,13 @@ struct IdentityView: View {
         }
         #endif
         .sheet(isPresented: $showNewFolderSheet) {
-            FolderNameSheet(title: "New folder", initial: "") { name in
+            FolderNameSheet(title: Loc.t("New folder"), initial: "") { name in
                 let folder = store.credentialFolderStore.add(name: name)
                 activeFolderId = folder.id
             }
         }
         .sheet(item: $renameFolderTarget) { folder in
-            FolderNameSheet(title: "Rename folder", initial: folder.name) { newName in
+            FolderNameSheet(title: Loc.t("Rename folder"), initial: folder.name) { newName in
                 store.credentialFolderStore.rename(id: folder.id, to: newName)
             }
         }

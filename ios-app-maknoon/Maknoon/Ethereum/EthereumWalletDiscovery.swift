@@ -85,7 +85,7 @@ enum EthereumWalletDiscovery {
         switch source {
         case .software(let sandwich):
             let material = try sandwich.recoveryMaterial(
-                localizedReason: "Discover Ethereum wallets on this seed"
+                localizedReason: Loc.t("Discover Ethereum wallets on this seed")
             )
             let words = material.words.joined(separator: " ")
             let pass = material.hasPassphrase ? material.passphrase : ""

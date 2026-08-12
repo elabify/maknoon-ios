@@ -15,7 +15,7 @@ struct AppStoreSettingsView: View {
             Section {
                 row(
                     title: store.appStores.defaultStore.name,
-                    subtitle: "Built in",
+                    subtitle: Loc.t("Built in"),
                     canRemove: false,
                     removeAction: nil
                 )
@@ -136,13 +136,13 @@ private struct AddStoreSheet: View {
                         let trimmedName = name.trimmingCharacters(in: .whitespaces)
                         let trimmedURL = urlString.trimmingCharacters(in: .whitespaces)
                         guard !trimmedName.isEmpty else {
-                            error = "Name is required."
+                            error = Loc.t("Name is required.")
                             return
                         }
                         guard let url = URL(string: trimmedURL),
                               let scheme = url.scheme?.lowercased(),
                               scheme == "https" || scheme == "http" else {
-                            error = "URL must start with http:// or https://."
+                            error = Loc.t("URL must start with http:// or https://.")
                             return
                         }
                         store.appStores.addStore(name: trimmedName, url: url)

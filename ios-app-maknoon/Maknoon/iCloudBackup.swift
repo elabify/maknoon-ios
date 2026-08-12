@@ -447,22 +447,28 @@ enum EncryptedBackup {
                   let arr = (try? JSONSerialization.jsonObject(with: data)) as? [Any] else { return 0 }
             return arr.count
         }
-        var manifest: [String] = ["Identity & recovery phrase"]
+        var manifest: [String] = [Loc.t("Identity & recovery phrase")]
         for (label, key) in [
             ("Bitcoin", "networks.bitcoin.wallets.v1"),
             ("Ethereum", "networks.ethereum.wallets.v2"),
             ("Solana", "networks.solana.wallets.v2"),
             ("Tron", "networks.tron.wallets.v2"),
         ] {
-            let n = walletCount(key); if n > 0 { manifest.append("\(label) wallets (\(n))") }
+            // The chain name stays English (proper noun); only the sentence around it
+            // is translated, and the count goes through %@ so the digits follow
+            // the app locale.
+            let n = walletCount(key)
+            if n > 0 {
+                manifest.append(String(format: Loc.t("%1$@ wallets (%2$@)"), "\(label)", "\(n)"))
+            }
         }
-        if walletState != nil { manifest.append("Networks, RPC/explorer overrides, tokens, currency & display") }
-        if let issuers = settings?.knownIssuers, !issuers.isEmpty { manifest.append("Trusted issuers (\(issuers.count))") }
-        if let devs = settings?.devices, !devs.isEmpty { manifest.append("Hardware devices (\(devs.count))") }
-        if let ab = settings?.addressBook, !ab.isEmpty { manifest.append("Address book (\(ab.count))") }
-        if lightningCount > 0 { manifest.append("Lightning accounts (\(lightningCount))") }
-        if credentialsCount > 0 { manifest.append("Credentials (\(credentialsCount))") }
-        if idDocumentsCount > 0 { manifest.append("ID documents / passports (\(idDocumentsCount))") }
+        if walletState != nil { manifest.append(Loc.t("Networks, RPC/explorer overrides, tokens, currency & display")) }
+        if let issuers = settings?.knownIssuers, !issuers.isEmpty { manifest.append(String(format: Loc.t("Trusted issuers (%@)"), "\(issuers.count)")) }
+        if let devs = settings?.devices, !devs.isEmpty { manifest.append(String(format: Loc.t("Hardware devices (%@)"), "\(devs.count)")) }
+        if let ab = settings?.addressBook, !ab.isEmpty { manifest.append(String(format: Loc.t("Address book (%@)"), "\(ab.count)")) }
+        if lightningCount > 0 { manifest.append(String(format: Loc.t("Lightning accounts (%@)"), "\(lightningCount)")) }
+        if credentialsCount > 0 { manifest.append(String(format: Loc.t("Credentials (%@)"), "\(credentialsCount)")) }
+        if idDocumentsCount > 0 { manifest.append(String(format: Loc.t("ID documents / passports (%@)"), "\(idDocumentsCount)")) }
         return manifest
     }
 

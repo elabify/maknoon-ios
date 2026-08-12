@@ -200,7 +200,7 @@ struct DiscoverTronWalletsView: View {
     private func runScan() async {
         let rpcURL = store.tronSettings.rpcURL(for: network)
         guard let rpc = TronRPCClient(baseString: rpcURL) else {
-            self.error = "Tron RPC URL is malformed: \(rpcURL)"
+            self.error = String(format: Loc.t("Tron RPC URL is malformed: %@"), "\(rpcURL)")
             return
         }
         // Resolve the derivation source up front.
@@ -209,12 +209,12 @@ struct DiscoverTronWalletsView: View {
         switch source {
         case .software:
             guard let sandwich = store.sandwich else {
-                error = "Software wallets derive from your master seed and need your identity unlocked. Unlock from the Identity tab, or switch the Source to Hardware."
+                error = Loc.t("Software wallets derive from your master seed and need your identity unlocked. Unlock from the Identity tab, or switch the Source to Hardware.")
                 return
             }
             let material: MasterRecoveryMaterial
             do {
-                material = try sandwich.recoveryMaterial(localizedReason: "Discover Tron wallets on this seed")
+                material = try sandwich.recoveryMaterial(localizedReason: Loc.t("Discover Tron wallets on this seed"))
             } catch {
                 self.error = (error as? LocalizedError)?.errorDescription ?? "\(error)"
                 return
@@ -222,14 +222,14 @@ struct DiscoverTronWalletsView: View {
             let words = material.words.joined(separator: " ")
             let pass = material.hasPassphrase ? material.passphrase : ""
             guard let hd = WalletCore.HDWallet(mnemonic: words, passphrase: pass) else {
-                self.error = "HDWallet derivation failed."
+                self.error = Loc.t("HDWallet derivation failed.")
                 return
             }
             hdWallet = hd
             hardwareClient = nil
         case .hardware(let deviceId):
             guard let dev = store.devices.find(id: deviceId) else {
-                error = "Hardware device record missing. Re-register the device in Settings → Devices."
+                error = Loc.t("Hardware device record missing. Re-register the device in Settings → Devices.")
                 return
             }
             let kind: HardwareWalletKind = dev.kind == .ledger ? .ledger : .trezor
@@ -278,7 +278,7 @@ struct DiscoverTronWalletsView: View {
         var account: UInt32 = 0
         var consecutiveEmpty = 0
         while consecutiveEmpty < Self.emptyAccountGapLimit {
-            progress.append("Account \(account): scanning…")
+            progress.append(String(format: Loc.t("Account %@: scanning…"), "\(account)"))
             var accountHadActivity = false
             for tmpl in templateList {
                 let pathOverride = tmpl.map { BIP32Path.fill($0, account: account) }
@@ -298,7 +298,7 @@ struct DiscoverTronWalletsView: View {
                     // A device may forbid a foreign path (Trezor rejects
                     // non-standard Tron paths). Skip it; not a failure.
                     let what = pathOverride ?? "standard path"
-                    progress.append("Account \(account): \(what) not supported, skipped")
+                    progress.append(String(format: Loc.t("Account %1$@: %2$@ not supported, skipped"), "\(account)", "\(what)"))
                     continue
                 }
                 do {
@@ -312,13 +312,14 @@ struct DiscoverTronWalletsView: View {
                             hits.append(hit)
                         }
                         let trx = Double(sun) / 1_000_000.0
-                        progress.append(String(format: "Account %d: %.6f TRX, active", account, trx))
+                        let trxStr = String(format: "%.6f", trx)
+                        progress.append(String(format: Loc.t("Account %1$@: %2$@ TRX, active"), "\(account)", trxStr))
                     } else {
-                        progress.append("Account \(account): empty")
+                        progress.append(String(format: Loc.t("Account %@: empty"), "\(account)"))
                     }
                 } catch {
                     let msg = (error as? LocalizedError)?.errorDescription ?? "\(error)"
-                    progress.append("Account \(account): \(msg)")
+                    progress.append(String(format: Loc.t("Account %1$@: %2$@"), "\(account)", "\(msg)"))
                 }
             }
             if accountHadActivity { consecutiveEmpty = 0 } else { consecutiveEmpty += 1 }
@@ -332,7 +333,7 @@ struct DiscoverTronWalletsView: View {
         for hit in hits where !alreadyAdded(hit) {
             selection.insert(hit.id)
         }
-        progress.append("Stopped after \(Self.emptyAccountGapLimit) consecutive empty accounts.")
+        progress.append(String(format: Loc.t("Stopped after %@ consecutive empty accounts."), "\(Self.emptyAccountGapLimit)"))
     }
 
     /// Whether a discovered account is already registered (by account
@@ -371,7 +372,7 @@ struct DiscoverTronWalletsView: View {
             switch source {
             case .software:
                 kind = .software(account: hit.account)
-                labelPrefix = "Tron Wallet"
+                labelPrefix = Loc.t("Tron Wallet")
                 dedupHit = store.tronWalletStore.wallets.first(where: {
                     if case let .software(a) = $0.kind { return a == hit.account }
                     return false
@@ -382,7 +383,7 @@ struct DiscoverTronWalletsView: View {
                     account: hit.account,
                     addressBase58Check: hit.address
                 )
-                let devLabel = store.devices.find(id: deviceId)?.label ?? "Hardware"
+                let devLabel = store.devices.find(id: deviceId)?.label ?? Loc.t("Hardware")
                 labelPrefix = "\(devLabel)"
                 // Dedup by address: a hidden wallet shares the account
                 // index but derives a distinct address.
@@ -392,7 +393,7 @@ struct DiscoverTronWalletsView: View {
                 })
             }
             if let existing = dedupHit {
-                report.append("Account \(hit.account), already labelled \"\(existing.label)\", skipped.")
+                report.append(String(format: Loc.t("Account %1$@, already labelled \"%2$@\", skipped."), "\(hit.account)", "\(existing.label)"))
                 continue
             }
             // Relink-by-key (ADR-0033): re-point an ORPHANED wallet with the same
@@ -407,7 +408,7 @@ struct DiscoverTronWalletsView: View {
                }) {
                 store.tronWalletStore.relink(walletId: orphan.id, toDeviceId: deviceId)
                 store.devices.addTronWallet(deviceId: deviceId, walletId: orphan.id)
-                report.append("Account \(hit.account) re-linked to existing \"\(orphan.label)\".")
+                report.append(String(format: Loc.t("Account %1$@ re-linked to existing \"%2$@\"."), "\(hit.account)", "\(orphan.label)"))
                 continue
             }
             let pathSuffix = hit.derivationPath != nil ? " (Custom path)" : ""
@@ -419,7 +420,7 @@ struct DiscoverTronWalletsView: View {
             if case .hardware(let deviceId) = source {
                 store.devices.addTronWallet(deviceId: deviceId, walletId: descriptor.id)
             }
-            report.append("Account \(hit.account) added as \"\(label)\".")
+            report.append(String(format: Loc.t("Account %1$@ added as \"%2$@\"."), "\(hit.account)", "\(label)"))
         }
         addReport = report
     }

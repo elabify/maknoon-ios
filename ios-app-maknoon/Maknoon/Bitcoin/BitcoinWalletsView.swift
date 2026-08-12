@@ -2,6 +2,7 @@
 // BitcoinWalletStore, "Add software wallet" button, "Pair hardware
 // wallet" button (routes to DevicesView), per-row rename / remove.
 
+import Foundation
 import SwiftUI
 
 struct BitcoinWalletsView: View {
@@ -162,6 +163,11 @@ struct AddBitcoinWalletSheet: View {
         case software = "Software"
         case hardware = "Hardware"
         var id: String { rawValue }
+
+        /// Localized label for display. `rawValue` stays English and
+        /// stable (it's the Identifiable id); this is the only thing
+        /// views should render.
+        var displayName: String { Loc.t(rawValue) }
     }
 
     @State private var source: Source = .software
@@ -217,7 +223,7 @@ struct AddBitcoinWalletSheet: View {
                 bitcoinChainSection
                 Section("Source") {
                     Picker("Source", selection: $source) {
-                        ForEach(Source.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(Source.allCases) { Text($0.displayName).tag($0) }
                     }
                     .pickerStyle(.segmented)
                     .onChange(of: source) { _, _ in errorText = nil }
@@ -365,7 +371,7 @@ struct AddBitcoinWalletSheet: View {
     private var sourceFooter: String {
         switch source {
         case .software:
-            return "Creates a wallet on this iPhone. One biometric or passcode confirmation at setup; everyday use is silent."
+            return Loc.t("Creates a wallet on this iPhone. One biometric or passcode confirmation at setup; everyday use is silent.")
         case .hardware:
             return Loc.t("Pairs a wallet with a Ledger or Trezor you've registered. Sending requires the device to confirm each transaction.")
         }
@@ -561,7 +567,7 @@ struct AddBitcoinWalletSheet: View {
             creating = false
         case .hardware:
             guard let dev = selectedDevice else {
-                errorText = "Pick a device first."
+                errorText = Loc.t("Pick a device first.")
                 return
             }
             if HardwareOperationPurpose.shouldPresent(for: dev.kind) {
@@ -587,12 +593,12 @@ struct AddBitcoinWalletSheet: View {
         // Never create a second software wallet at the same (network,
         // account): it would derive the identical address.
         if store.bitcoinWalletStore.hasSoftwareWallet(account: account, on: network) {
-            errorText = "A software wallet at account #\(account) on \(network.displayName) already exists. Pick a different account number."
+            errorText = String(format: Loc.t("A software wallet at account #%1$@ on %2$@ already exists. Pick a different account number."), "\(account)", "\(network.displayName)")
             return
         }
 
         guard let sandwich = store.sandwich else {
-            errorText = "Software wallets derive from your master seed and need your identity unlocked. Unlock from the Identity tab, or switch the Source to Hardware."
+            errorText = Loc.t("Software wallets derive from your master seed and need your identity unlocked. Unlock from the Identity tab, or switch the Source to Hardware.")
             return
         }
         do {
@@ -600,7 +606,7 @@ struct AddBitcoinWalletSheet: View {
                 sandwich: sandwich,
                 account: account,
                 network: network,
-                biometricReason: "Set up your Bitcoin wallet"
+                biometricReason: Loc.t("Set up your Bitcoin wallet")
             )
             let descriptor = BitcoinWalletDescriptor(
                 label: suffixedLabel,
@@ -620,12 +626,12 @@ struct AddBitcoinWalletSheet: View {
     @MainActor
     private func createHardware() async {
         guard let dev = selectedDevice else {
-            errorText = "Pick a device first."
+            errorText = Loc.t("Pick a device first.")
             return
         }
         let account = effectiveAccount
         if dev.kind == .trezor, !hwPassphrase.isReady(hostPassphrase: hwHostPassphrase) {
-            errorText = "Enter the hidden-wallet passphrase first."
+            errorText = Loc.t("Enter the hidden-wallet passphrase first.")
             return
         }
         // Persist the hidden-wallet binding (records only the entry
@@ -638,7 +644,7 @@ struct AddBitcoinWalletSheet: View {
         // The purpose (44/49/84) selects the script type.
         let pathOverride = DerivationPathAdvancedField.resolve(useCustom: useCustomPath, customPath: customPath)
         if let p = pathOverride, !BIP32Path.isValid(p) {
-            errorText = "Not a valid derivation path: \(p)"
+            errorText = String(format: Loc.t("Not a valid derivation path: %@"), "\(p)")
             return
         }
         var suffix = hidden == nil ? "" : " (Hidden)"
@@ -683,7 +689,7 @@ struct AddBitcoinWalletSheet: View {
                       d == dev.id else { return false }
                 return walletXpub == xpub
             }) {
-                errorText = "A wallet for \(dev.label) on \(network.displayName) at account #\(account) already exists, labelled \"\(existing.label)\". Use Discover existing wallets if you're trying to recover a different account."
+                errorText = String(format: Loc.t("A wallet for %1$@ on %2$@ at account #%3$@ already exists, labelled \"%4$@\". Use Discover existing wallets if you're trying to recover a different account."), "\(dev.label)", "\(network.displayName)", "\(account)", "\(existing.label)")
                 return
             }
             let descriptor = BitcoinWalletDescriptor(
@@ -824,7 +830,7 @@ private struct DiscoverWalletsSheet: View {
     @MainActor
     private func runScan() async {
         guard let sandwich = store.sandwich else {
-            error = "Maknoon is locked. Unlock Maknoon first."
+            error = Loc.t("Maknoon is locked. Unlock Maknoon first.")
             return
         }
         scanning = true
@@ -851,9 +857,9 @@ private struct DiscoverWalletsSheet: View {
                 let line: String
                 switch p.phase {
                 case .scanning:
-                    line = "Scanning \(p.network.displayName) account \(p.account)…"
+                    line = String(format: Loc.t("Scanning %1$@ account %2$@…"), "\(p.network.displayName)", "\(p.account)")
                 case .completed(let n):
-                    line = "\(p.network.displayName) account \(p.account): \(n) tx"
+                    line = String(format: Loc.t("%1$@ account %2$@: %3$@ tx"), "\(p.network.displayName)", "\(p.account)", "\(n)")
                 }
                 progress.append(line)
             }
@@ -864,7 +870,7 @@ private struct DiscoverWalletsSheet: View {
             // runs here) so the actor-isolated scan only sees plain
             // Sendable strings.
             let material = try sandwich.recoveryMaterial(
-                localizedReason: "Discover existing Bitcoin wallets"
+                localizedReason: Loc.t("Discover existing Bitcoin wallets")
             )
             let words = material.words.joined(separator: " ")
             let pw: String? = material.hasPassphrase ? material.passphrase : nil
@@ -887,7 +893,7 @@ private struct DiscoverWalletsSheet: View {
                 selection.insert(a.key)
             }
         } catch {
-            self.error = "Scan failed: \((error as? LocalizedError)?.errorDescription ?? "\(error)")"
+            self.error = String(format: Loc.t("Scan failed: %@"), "\((error as? LocalizedError)?.errorDescription ?? "\(error)")")
         }
         scanning = false
     }
@@ -904,10 +910,10 @@ private struct DiscoverWalletsSheet: View {
                 return w.network == acct.network && a == acct.account
             }
             if let existing {
-                report.append("Account \(acct.account) (\(acct.network.displayName)), already labelled \"\(existing.label)\", skipped.")
+                report.append(String(format: Loc.t("Account %1$@ (%2$@), already labelled \"%3$@\", skipped."), "\(acct.account)", "\(acct.network.displayName)", "\(existing.label)"))
                 continue
             }
-            let label = "BTC Wallet \(nextN)"
+            let label = String(format: Loc.t("BTC Wallet %@"), "\(nextN)")
             nextN += 1
             let descriptor = BitcoinWalletDescriptor(
                 label: label,
@@ -915,7 +921,7 @@ private struct DiscoverWalletsSheet: View {
                 network: acct.network
             )
             store.bitcoinWalletStore.add(descriptor, makeActive: false)
-            report.append("Account \(acct.account) (\(acct.network.displayName)) added as \"\(label)\".")
+            report.append(String(format: Loc.t("Account %1$@ (%2$@) added as \"%3$@\"."), "\(acct.account)", "\(acct.network.displayName)", "\(label)"))
         }
         addReport = report
     }

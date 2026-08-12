@@ -25,6 +25,11 @@ struct SettingsView: View {
     @State private var errorMessage: String?
     @State private var backupWorking = false
     @State private var backupStatus: String?
+    // Tracked separately rather than sniffed out of `backupStatus`. That
+    // text is now localized, and the colour used to be chosen with
+    // `backupStatus.hasPrefix("Saved")`, which is true only in English: every
+    // other locale would have shown a successful backup in red.
+    @State private var backupSucceeded = false
     @State private var exportManifest: ExportManifest?
 
     struct ExportManifest: Identifiable {
@@ -349,7 +354,7 @@ struct SettingsView: View {
                 if let backupStatus {
                     Text(backupStatus)
                         .font(.caption)
-                        .foregroundStyle(backupStatus.hasPrefix("Saved") ? .green : .red)
+                        .foregroundStyle(backupSucceeded ? .green : .red)
                 }
             } else {
                 Text("You did not set a password at onboarding, so we cannot encrypt a backup. The 24 offline words remain your only recovery path.")
@@ -379,11 +384,11 @@ struct SettingsView: View {
         guard let sandwich = store.sandwich else { return }
         do {
             let material = try sandwich.recoveryMaterial(
-                localizedReason: "Show recovery phrase"
+                localizedReason: Loc.t("Show recovery phrase")
             )
             route = .showPhrase(material)
         } catch {
-            errorMessage = "Could not read recovery material: \(error)"
+            errorMessage = String(format: Loc.t("Could not read recovery material: %@"), "\(error)")
         }
     }
 
@@ -423,14 +428,15 @@ struct SettingsView: View {
             // The retry hook lives on the encryptedBackupSection's
             // onChange(of: store.sandwich) observer.
             pendingBackupRetry = true
-            backupStatus = "Maknoon is locked. Tap your enrolled device to unlock; the backup will run as soon as you do."
+            backupSucceeded = false
+            backupStatus = Loc.t("Maknoon is locked. Tap your enrolled device to unlock; the backup will run as soon as you do.")
             store.showHardwareUnlock = true
             return
         }
         backupWorking = true
         backupStatus = nil
         do {
-            let material = try sandwich.recoveryMaterial(localizedReason: "Encrypt backup")
+            let material = try sandwich.recoveryMaterial(localizedReason: Loc.t("Encrypt backup"))
             let entropy = try BIP39.seedFromMnemonic(material.words)
             let snapshot = SettingsBackup.capture(from: store)
             let lightning = store.lightningAccountStore.exportForEncryptedBackup()
@@ -465,16 +471,19 @@ struct SettingsView: View {
             EncryptedBackup.presentBackupPicker(blob: blob) { url, error in
                 backupWorking = false
                 if let error {
-                    backupStatus = "Save failed: \(error.localizedDescription)"
+                    backupSucceeded = false
+                    backupStatus = String(format: Loc.t("Save failed: %@"), "\(error.localizedDescription)")
                 } else if let url {
-                    backupStatus = "Saved \(url.lastPathComponent)"
+                    backupSucceeded = true
+                    backupStatus = String(format: Loc.t("Saved %@"), "\(url.lastPathComponent)")
                     exportManifest = ExportManifest(items: manifest)
                 }
                 // user-cancelled path: leave previous status visible.
             }
         } catch {
             backupWorking = false
-            backupStatus = "Encrypt failed: \(userFacingYubiKeyMessage(for: error))"
+            backupSucceeded = false
+            backupStatus = String(format: Loc.t("Encrypt failed: %@"), "\(userFacingYubiKeyMessage(for: error))")
         }
     }
 
@@ -646,14 +655,14 @@ struct SettingsView: View {
     private func checkWords() async {
         guard let sandwich = store.sandwich else { return }
         do {
-            let material = try sandwich.recoveryMaterial(localizedReason: "Lockdown: verify phrase")
+            let material = try sandwich.recoveryMaterial(localizedReason: Loc.t("Lockdown: verify phrase"))
             let actualWords = material.words.map { $0.lowercased() }
             let typed = lockdownTypedWords
                 .lowercased()
                 .split(whereSeparator: { $0.isWhitespace })
                 .map(String.init)
             guard typed == actualWords else {
-                errorMessage = "The typed phrase does not match. Try again."
+                errorMessage = Loc.t("The typed phrase does not match. Try again.")
                 return
             }
             errorMessage = nil
@@ -663,7 +672,7 @@ struct SettingsView: View {
                 lockdownStep = .confirm
             }
         } catch {
-            errorMessage = "Could not verify phrase: \(error)"
+            errorMessage = String(format: Loc.t("Could not verify phrase: %@"), "\(error)")
         }
     }
 
@@ -671,15 +680,15 @@ struct SettingsView: View {
     private func checkPassphrase() async {
         guard let sandwich = store.sandwich else { return }
         do {
-            let material = try sandwich.recoveryMaterial(localizedReason: "Lockdown, verify password")
+            let material = try sandwich.recoveryMaterial(localizedReason: Loc.t("Lockdown, verify password"))
             if lockdownTypedPassphrase != material.passphrase {
-                errorMessage = "Password does not match. Try again."
+                errorMessage = Loc.t("Password does not match. Try again.")
                 return
             }
             errorMessage = nil
             lockdownStep = .confirm
         } catch {
-            errorMessage = "Could not verify password: \(error)"
+            errorMessage = String(format: Loc.t("Could not verify password: %@"), "\(error)")
         }
     }
 
@@ -692,7 +701,7 @@ struct SettingsView: View {
             lockdownTypedPassphrase = ""
             route = nil
         } catch {
-            errorMessage = "Could not enable Lockdown: \(error)"
+            errorMessage = String(format: Loc.t("Could not enable Lockdown: %@"), "\(error)")
         }
     }
 
@@ -851,15 +860,15 @@ private struct VerifyContent: View {
     @MainActor
     private func load() async {
         guard let sandwich = store.sandwich else {
-            onError("Wallet not loaded")
+            onError(Loc.t("Wallet not loaded"))
             onDone()
             return
         }
         do {
-            let material = try sandwich.recoveryMaterial(localizedReason: "Verify recovery phrase")
+            let material = try sandwich.recoveryMaterial(localizedReason: Loc.t("Verify recovery phrase"))
             words = material.words
         } catch {
-            onError("Could not load recovery phrase: \(error)")
+            onError(String(format: Loc.t("Could not load recovery phrase: %@"), "\(error)"))
             onDone()
         }
     }

@@ -211,9 +211,9 @@ struct LightningWalletView: View {
 
     private var actionButtons: some View {
         HStack(spacing: 12) {
-            actionButton("Send", systemImage: "arrow.up.right.circle.fill") { showSend = true }
-            actionButton("Receive", systemImage: "arrow.down.left.circle.fill") { showReceive = true }
-            actionButton("Withdraw", systemImage: "tray.and.arrow.down.fill") { showWithdraw = true }
+            actionButton(Loc.t("Send"), systemImage: "arrow.up.right.circle.fill") { showSend = true }
+            actionButton(Loc.t("Receive"), systemImage: "arrow.down.left.circle.fill") { showReceive = true }
+            actionButton(Loc.t("Withdraw"), systemImage: "tray.and.arrow.down.fill") { showWithdraw = true }
         }
         .padding(.horizontal, 16)
     }
@@ -272,7 +272,7 @@ struct LightningWalletView: View {
     private func refresh() async {
         guard let account = activeAccount else { return }
         guard let pw = (try? store.lightningAccountStore.password(for: account.id)) ?? nil else {
-            lastError = "Password missing for this account. Re-import it."
+            lastError = Loc.t("Password missing for this account. Re-import it.")
             return
         }
         let client = LNDHubClient(account: account, password: pw)
@@ -293,7 +293,7 @@ struct LightningWalletView: View {
             if isSupersededFetch(error) { syncing = false; return }
             // Don't clear the previous history on transient failure.
             let msg = (error as? LocalizedError)?.errorDescription ?? "\(error)"
-            lastError = (lastError.map { "\($0)\n" } ?? "") + "History: \(msg)"
+            lastError = (lastError.map { "\($0)\n" } ?? "") + String(format: Loc.t("History: %@"), msg)
         }
         syncing = false
     }

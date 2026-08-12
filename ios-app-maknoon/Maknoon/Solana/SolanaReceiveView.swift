@@ -128,7 +128,7 @@ struct SolanaReceiveView: View {
         guard let descriptor = store.solanaWalletStore.wallets.first(where: { $0.id == walletId }),
               let sandwich = store.sandwich
         else {
-            error = "Wallet not found or identity locked."
+            error = Loc.t("Wallet not found or identity locked.")
             return
         }
         let net = store.solanaWalletStore.activeNetwork(for: walletId)
@@ -141,7 +141,7 @@ struct SolanaReceiveView: View {
         )
         do {
             self.address = try await wallet.resolvedAddress(
-                biometricReason: "Show receive address for \(descriptor.label)"
+                biometricReason: String(format: Loc.t("Show receive address for %@"), "\(descriptor.label)")
             )
         } catch {
             self.error = (error as? LocalizedError)?.errorDescription ?? "\(error)"

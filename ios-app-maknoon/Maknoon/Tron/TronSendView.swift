@@ -205,10 +205,10 @@ struct TronSendView: View {
         )
         do {
             let sender = try await wallet.address(
-                biometricReason: "Read \(descriptor.label) balance"
+                biometricReason: String(format: Loc.t("Read %@ balance"), "\(descriptor.label)")
             )
             nativeSun = try await wallet.refreshBalance(
-                biometricReason: "Read \(descriptor.label) balance"
+                biometricReason: String(format: Loc.t("Read %@ balance"), "\(descriptor.label)")
             )
             if let token = selectedToken {
                 tokenRawBalance = try? await TronTRC20TransferBuilder.balance(
@@ -248,7 +248,7 @@ struct TronSendView: View {
     }
 
     private var walletLabel: String {
-        descriptor?.label ?? "Tron wallet"
+        descriptor?.label ?? Loc.t("Tron wallet")
     }
 
     private var walletSublabel: String? {
@@ -378,7 +378,7 @@ struct TronSendView: View {
         }
         guard let sun = nativeSun else { return nil }
         let trx = Double(sun) / 1_000_000.0
-        return String(format: "Available: %.6f TRX", trx)
+        return String(format: Loc.t("Available: %@ TRX"), String(format: "%.6f", trx))
     }
 
     /// Token balance scaled to human units as a Double. nil when no
@@ -448,18 +448,18 @@ struct TronSendView: View {
     private var reviewSection: some View {
         Section("Review") {
             ReviewRow(
-                label: "Network",
+                label: Loc.t("Network"),
                 value: activeNetwork.displayName,
                 highlightTint: .red
             )
-            ReviewRow(label: "Pay to", value: shortAddress(recipient.isEmpty ? "-" : recipient))
+            ReviewRow(label: Loc.t("Pay to"), value: shortAddress(recipient.isEmpty ? "-" : recipient))
             ReviewRow(
-                label: "Amount",
+                label: Loc.t("Amount"),
                 value: reviewAmountLine,
                 subValue: reviewAmountFiatCaption
             )
             ReviewRow(
-                label: "Network fee",
+                label: Loc.t("Network fee"),
                 value: "≤ \(feeLimitTRX) TRX"
             )
         }
@@ -531,7 +531,7 @@ struct TronSendView: View {
                 Text("Signed. Tap Broadcast to send.")
                     .font(.callout.weight(.medium))
             }
-            PulseBroadcastButton(title: "Broadcast") {
+            PulseBroadcastButton(title: Loc.t("Broadcast")) {
                 Task { await broadcastNow() }
             }
             Text(broadcastExpiryHint)
@@ -599,7 +599,7 @@ struct TronSendView: View {
             f.minimumFractionDigits = 0
             f.maximumFractionDigits = selectedToken.map { Int($0.decimals) } ?? 6
             let nativeStr = f.string(from: NSDecimalNumber(value: native)) ?? String(native)
-            return "= \(nativeStr) \(nativeDenomTag)"
+            return String(format: Loc.t("= %1$@ %2$@"), nativeStr, nativeDenomTag)
         }
         guard let native = parsedNativeUnits, native > 0 else { return nil }
         return store.assetPrices.fiatCaption(
@@ -708,11 +708,11 @@ struct TronSendView: View {
     @MainActor
     private func signNow() async {
         guard let descriptor else {
-            lastError = "Wallet not found."
+            lastError = Loc.t("Wallet not found.")
             return
         }
         if !isHardware, store.sandwich == nil {
-            lastError = "Maknoon is locked. Unlock from the Identity tab and retry."
+            lastError = Loc.t("Maknoon is locked. Unlock from the Identity tab and retry.")
             return
         }
         lastError = nil
@@ -729,9 +729,9 @@ struct TronSendView: View {
 
         // Tron rejects a self-transfer on-chain, so it would only burn the fee.
         // Hard-block sending to your own address with a clear message.
-        if let sender = try? await wallet.resolvedAddress(biometricReason: "Verify recipient"),
+        if let sender = try? await wallet.resolvedAddress(biometricReason: Loc.t("Verify recipient")),
            SelfSendGuard.isSelfSend(recipient: recipient, ownAddresses: [sender], caseInsensitive: false) {
-            lastError = "You're sending to your own Tron address. Tron rejects a self-transfer, so this would only burn the fee. Enter the recipient's address."
+            lastError = Loc.t("You're sending to your own Tron address. Tron rejects a self-transfer, so this would only burn the fee. Enter the recipient's address.")
             state = .idle
             return
         }
@@ -788,7 +788,7 @@ struct TronSendView: View {
                 }
                 // Fresh biometric before broadcast (ADR-0045); refreshes the cache
                 // so sendTRC20 below does not prompt again.
-                _ = try await sandwich.recoveryMaterialFresh(localizedReason: "Authorize \(token.symbol) send")
+                _ = try await sandwich.recoveryMaterialFresh(localizedReason: String(format: Loc.t("Authorize %@ send"), "\(token.symbol)"))
                 state = .broadcasting
                 let txid = try await wallet.sendTRC20(
                     contractAddress: token.contract,
@@ -796,7 +796,7 @@ struct TronSendView: View {
                     rawAmount: rawAmount,
                     recipient: recipient,
                     feeLimitSun: max(feeLimitSun, 10_000_000),
-                    biometricReason: "Authorize \(token.symbol) send"
+                    biometricReason: String(format: Loc.t("Authorize %@ send"), "\(token.symbol)")
                 )
                 markPending(
                     txid: txid,
@@ -858,12 +858,12 @@ struct TronSendView: View {
                 }
                 // Fresh biometric before broadcast (ADR-0045); refreshes the cache
                 // so prepareSoftwareNative below does not prompt again.
-                _ = try await sandwich.recoveryMaterialFresh(localizedReason: "Authorize Tron send")
+                _ = try await sandwich.recoveryMaterialFresh(localizedReason: Loc.t("Authorize Tron send"))
                 let signedJSON = try await wallet.prepareSoftwareNative(
                     recipient: recipient,
                     sunAmount: sunAmount,
                     feeLimitSun: feeLimitSun,
-                    biometricReason: "Authorize Tron send"
+                    biometricReason: Loc.t("Authorize Tron send")
                 )
                 // Software path: auto-broadcast in the same call to
                 // preserve the one-tap UX.
@@ -874,7 +874,7 @@ struct TronSendView: View {
                     recipient: recipient,
                     sunAmount: sunAmount,
                     senderAddress: try? await wallet.resolvedAddress(
-                        biometricReason: "Mark sent tx as pending"
+                        biometricReason: Loc.t("Mark sent tx as pending")
                     )
                 )
                 state = .done(txid: txid)

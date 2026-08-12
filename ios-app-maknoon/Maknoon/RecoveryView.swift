@@ -314,13 +314,13 @@ struct RecoveryView: View {
             // Launch router picks up the new sandwich and swaps to
             // ContentView on the next render.
         } catch BIP39Error.badChecksum {
-            errorMessage = "The phrase is well-formed but the checksum does not match. Double-check the spelling."
+            errorMessage = Loc.t("The phrase is well-formed but the checksum does not match. Double-check the spelling.")
         } catch BIP39Error.unknownWord(let w) {
-            errorMessage = "\"\(w)\" is not in the BIP39 wordlist."
+            errorMessage = String(format: Loc.t("\"%@\" is not in the BIP39 wordlist."), "\(w)")
         } catch BIP39Error.wrongWordCount(let n) {
-            errorMessage = "Expected 24 words, found \(n)."
+            errorMessage = String(format: Loc.t("Expected 24 words, found %@."), "\(n)")
         } catch {
-            errorMessage = "Restore failed: \(error)"
+            errorMessage = String(format: Loc.t("Restore failed: %@"), "\(error)")
         }
     }
 
@@ -333,12 +333,12 @@ struct RecoveryView: View {
         switch pick {
         case .success(let urls):
             guard let first = urls.first else {
-                errorMessage = "No file picked."
+                errorMessage = Loc.t("No file picked.")
                 return
             }
             url = first
         case .failure(let err):
-            errorMessage = "File pick failed: \(err.localizedDescription)"
+            errorMessage = String(format: Loc.t("File pick failed: %@"), "\(err.localizedDescription)")
             return
         }
         // Files coming back from UIDocumentPickerViewController live
@@ -370,31 +370,34 @@ struct RecoveryView: View {
                       let arr = (try? JSONSerialization.jsonObject(with: data)) as? [Any] else { return 0 }
                 return arr.count
             }
-            var restored: [String] = ["Identity & recovery phrase"]
+            var restored: [String] = [Loc.t("Identity & recovery phrase")]
             var warnings: [String] = []
             for (label, key) in [("Bitcoin", "networks.bitcoin.wallets.v1"), ("Ethereum", "networks.ethereum.wallets.v2"), ("Solana", "networks.solana.wallets.v2"), ("Tron", "networks.tron.wallets.v2")] {
-                let n = walletCount(key); if n > 0 { restored.append("\(label) wallets (\(n))") }
+                let n = walletCount(key)
+                if n > 0 {
+                    restored.append(String(format: Loc.t("%1$@ wallets (%2$@)"), "\(label)", "\(n)"))
+                }
             }
-            if backup.walletState != nil { restored.append("Networks, RPC/explorer overrides, tokens, currency & display") }
+            if backup.walletState != nil { restored.append(Loc.t("Networks, RPC/explorer overrides, tokens, currency & display")) }
             if let settings = backup.settings {
                 let report = settings.apply(to: store)
                 warnings.append(contentsOf: report.skipped)
                 if let note = report.versionNote { warnings.append(note) }
-                if !settings.knownIssuers.isEmpty { restored.append("Trusted issuers (\(settings.knownIssuers.count))") }
-                if let devs = settings.devices, !devs.isEmpty { restored.append("Hardware devices (\(devs.count))") }
-                if let ab = settings.addressBook, !ab.isEmpty { restored.append("Address book (\(ab.count))") }
+                if !settings.knownIssuers.isEmpty { restored.append(String(format: Loc.t("Trusted issuers (%@)"), "\(settings.knownIssuers.count)")) }
+                if let devs = settings.devices, !devs.isEmpty { restored.append(String(format: Loc.t("Hardware devices (%@)"), "\(devs.count)")) }
+                if let ab = settings.addressBook, !ab.isEmpty { restored.append(String(format: Loc.t("Address book (%@)"), "\(ab.count)")) }
             }
             if let lightning = backup.lightningAccounts, !lightning.isEmpty {
                 try? store.lightningAccountStore.importFromEncryptedBackup(lightning)
-                restored.append("Lightning accounts (\(lightning.count))")
+                restored.append(String(format: Loc.t("Lightning accounts (%@)"), "\(lightning.count)"))
             }
             if let creds = backup.credentials {
                 store.applyCredentialsBackup(creds)
-                restored.append("Credentials (\(creds.credentials.count))")
+                restored.append(String(format: Loc.t("Credentials (%@)"), "\(creds.credentials.count)"))
             }
             if let docs = backup.idDocuments {
                 store.idDocuments.applyBackup(docs)
-                restored.append("ID documents / passports (\(docs.documents.count))")
+                restored.append(String(format: Loc.t("ID documents / passports (%@)"), "\(docs.documents.count)"))
             }
 
             // 3) Refresh the in-memory stores (wallet lists, settings,
@@ -420,7 +423,7 @@ struct RecoveryView: View {
                 sandwich: sandwich
             )
         } catch {
-            errorMessage = "Restore failed: \(error.localizedDescription)"
+            errorMessage = String(format: Loc.t("Restore failed: %@"), "\(error.localizedDescription)")
         }
     }
 }

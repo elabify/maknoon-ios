@@ -53,7 +53,7 @@ struct LightningTransactionListView: View {
     @MainActor
     private func load() async {
         guard let pw = (try? store.lightningAccountStore.password(for: account.id)) ?? nil else {
-            lastError = "Password missing for this account. Re-import it."
+            lastError = Loc.t("Password missing for this account. Re-import it.")
             return
         }
         loading = true

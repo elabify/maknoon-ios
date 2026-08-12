@@ -2,6 +2,7 @@
 // address as a tap-to-copy bech32 string, an optional label and
 // amount, and a QR for the resulting bitcoin: URI.
 
+import Foundation
 import SwiftUI
 import BitcoinDevKit
 
@@ -135,7 +136,7 @@ struct BitcoinReceiveView: View {
         do {
             addressInfo = try await wallet.nextReceiveAddress()
         } catch {
-            self.error = "Could not derive address: \(error)"
+            self.error = String(format: Loc.t("Could not derive address: %@"), "\(error)")
         }
     }
 }

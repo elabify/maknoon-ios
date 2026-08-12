@@ -65,7 +65,7 @@ final class HolderStore {
 
     /// Status banner messages, last error, last verifier verdict (for
     /// the Present tab).
-    var status: String = "Ready"
+    var status: String = Loc.t("Ready")
     var lastError: String?
     var lastVerdict: VerifyResponse?
     var lastVerifyAt: Date?
@@ -557,7 +557,7 @@ final class HolderStore {
                 guard let message = "elabify-reissue:v1:\(holderDID):\(nonce)".data(using: .utf8) else { continue }
                 let sig = try sandwich.signWithMaster(
                     message,
-                    localizedReason: "Reissue your verified credentials"
+                    localizedReason: Loc.t("Reissue your verified credentials")
                 )
                 let sigHex = "0x" + sig.map { String(format: "%02x", $0) }.joined()
                 let result = try await IssuerClient.reissue(
@@ -573,7 +573,7 @@ final class HolderStore {
                         credentialId: r.credentialId,
                         pickupURL: r.pickupUrl,
                         schemaURI: r.schema,
-                        humanLabel: "Verified credential",
+                        humanLabel: Loc.t("Verified credential"),
                         startedAt: Date()
                     ))
                 }

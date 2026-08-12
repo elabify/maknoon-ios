@@ -125,7 +125,7 @@ struct MiniAppCollectSheet: View {
                 if !showRetry {
                     QRPhotoPickerButton(onCode: { handle($0) }, onNoQR: {
                         banner = .warn
-                        status = "No QR code found in that image. Pick the customer's single Attribute or drop QR; a rotating code needs the live camera."
+                        status = Loc.t("No QR code found in that image. Pick the customer's single Attribute or drop QR; a rotating code needs the live camera.")
                     }) {
                         Label("Choose photo", systemImage: "photo.on.rectangle")
                     }
@@ -194,7 +194,7 @@ struct MiniAppCollectSheet: View {
     }
 
     private func resumeScanning() {
-        status = "Ask the customer to present their credential"
+        status = Loc.t("Ask the customer to present their credential")
         banner = .info
         busy = false
         showRetry = false
@@ -209,7 +209,7 @@ struct MiniAppCollectSheet: View {
         // 1) one-shot drop envelope -> fetch the presentation.
         if let env = try? JSONDecoder().decode(DropEnvelope.self, from: Data(payload.utf8)),
            env.v == 1, !env.dropId.isEmpty {
-            busy = true; banner = .working; status = "Fetching the customer's presentation…"
+            busy = true; banner = .working; status = Loc.t("Fetching the customer's presentation…")
             Task {
                 do {
                     let p = try await PresentationDrop.fetch(host: HolderStore.elabifyDropHost, dropId: env.dropId)
@@ -232,7 +232,7 @@ struct MiniAppCollectSheet: View {
                 }
             } else {
                 banner = .working
-                status = "Receiving frames \(frames.receivedFrames)/\(frames.totalFrames)… hold steady."
+                status = String(format: Loc.t("Receiving frames %1$@/%2$@… hold steady."), "\(frames.receivedFrames)", "\(frames.totalFrames)")
             }
             return
         }
@@ -245,12 +245,12 @@ struct MiniAppCollectSheet: View {
         if let badge = try? JSONDecoder().decode(BadgePayload.self, from: Data(payload.utf8)),
            badge.v == "elabify-badge-1" {
             banner = .warn
-            status = "That's a privacy badge, it shares no attributes. Ask the customer to show their Attribute QR (single or rotating)."
+            status = Loc.t("That's a privacy badge, it shares no attributes. Ask the customer to show their Attribute QR (single or rotating).")
             return
         }
         // 5) anything else: an unrecognized code (a payment QR, a website, etc.).
         banner = .warn
-        status = "Unrecognized code. Ask the customer to show their Attribute QR (single or rotating)."
+        status = Loc.t("Unrecognized code. Ask the customer to show their Attribute QR (single or rotating).")
     }
 
     private func finish(_ p: Presentation) {

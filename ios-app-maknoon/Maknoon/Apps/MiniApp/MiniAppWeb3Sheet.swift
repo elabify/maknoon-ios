@@ -185,7 +185,7 @@ struct MiniAppWeb3Sheet: View {
         case .connect: return Loc.t("Connect")
         case .signMessage, .signTypedData: return Loc.t("Sign")
         case .sendTransaction: return Loc.t("Send")
-        case .switchChain: return "Switch"
+        case .switchChain: return Loc.t("Switch")
         }
     }
     private var reason: String {
@@ -212,16 +212,16 @@ struct MiniAppWeb3Sheet: View {
         default: break
         }
         let ctx = LAContext()
-        ctx.localizedCancelTitle = "Cancel"
+        ctx.localizedCancelTitle = Loc.t("Cancel")
         var err: NSError?
         guard ctx.canEvaluatePolicy(.deviceOwnerAuthentication, error: &err) else {
             onApprove(); return
         }
         do {
             let ok = try await ctx.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)
-            if ok { onApprove() } else { authError = "Authentication failed." }
+            if ok { onApprove() } else { authError = Loc.t("Authentication failed.") }
         } catch {
-            authError = (error as? LocalizedError)?.errorDescription ?? "Authentication canceled."
+            authError = (error as? LocalizedError)?.errorDescription ?? Loc.t("Authentication canceled.")
         }
     }
 }

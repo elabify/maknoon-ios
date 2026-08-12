@@ -126,7 +126,7 @@ struct ScanVerifierSheet: View {
     }
 
     private func noQRFound() {
-        rejectionHint = "No QR code found in that image."
+        rejectionHint = Loc.t("No QR code found in that image.")
         phase = .rejected(nil)
     }
 
@@ -165,7 +165,7 @@ struct ScanVerifierSheet: View {
                 .font(.system(size: 56))
                 .foregroundStyle(.red)
             Text("Request rejected").font(.title3.bold())
-            Text(rejectionHint ?? decision?.reason ?? "Scanned payload is not a valid verifier request.")
+            Text(rejectionHint ?? decision?.reason ?? Loc.t("Scanned payload is not a valid verifier request."))
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -282,7 +282,7 @@ struct ScanVerifierSheet: View {
                     pendingRequest: decision.request,
                     store: store)
                 guard let cb = decision.request.response.callbackUrl, let url = URL(string: cb) else {
-                    sendError = "This verifier did not provide a delivery URL."
+                    sendError = Loc.t("This verifier did not provide a delivery URL.")
                     sending = false
                     return
                 }
@@ -290,7 +290,7 @@ struct ScanVerifierSheet: View {
                 if (200..<300).contains(outcome.status) {
                     phase = .sent(decision.request.verifierName ?? "the verifier")
                 } else {
-                    sendError = "Verifier responded HTTP \(outcome.status). \(outcome.bodyText.prefix(200))"
+                    sendError = String(format: Loc.t("Verifier responded HTTP %1$@. %2$@"), "\(outcome.status)", "\(outcome.bodyText.prefix(200))")
                 }
                 sending = false
             } catch {
@@ -337,9 +337,9 @@ struct ScanVerifierSheet: View {
     private func trustBadge(tier: VerifierRequestValidator.TrustTier, verifierName: String) -> some View {
         let (color, label, systemImage): (Color, String, String) = {
             switch tier {
-            case .registered: return (.green, "Registered verifier", "checkmark.seal.fill")
-            case .selfSigned: return (.orange, "Self-signed verifier", "exclamationmark.shield.fill")
-            case .unknown:    return (.red, "Unverified", "xmark.shield.fill")
+            case .registered: return (.green, Loc.t("Registered verifier"), "checkmark.seal.fill")
+            case .selfSigned: return (.orange, Loc.t("Self-signed verifier"), "exclamationmark.shield.fill")
+            case .unknown:    return (.red, Loc.t("Unverified"), "xmark.shield.fill")
             }
         }()
         HStack(spacing: 10) {
@@ -378,7 +378,7 @@ struct ScanVerifierSheet: View {
         // Legacy serverless multi-frame Verify & Pay code -> redirect.
         if let frame = try? JSONDecoder().decode(LocalFrameEnvelope.self, from: Data(code.utf8)),
            frame.v == LocalFrameEnvelope.version {
-            rejectionHint = "This is a Verify & Pay code. Open Wallet → Verify & Pay to scan it."
+            rejectionHint = Loc.t("This is a Verify & Pay code. Open Wallet → Verify & Pay to scan it.")
             phase = .rejected(nil)
             return
         }

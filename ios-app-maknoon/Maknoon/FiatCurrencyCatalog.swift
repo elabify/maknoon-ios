@@ -47,7 +47,13 @@ enum FiatCurrencyCatalog {
     /// the currency (shouldn't happen for any entry in `codes`).
     static func displayName(_ code: String) -> String {
         let upper = code.uppercased()
-        return Locale.current.localizedString(forCurrencyCode: upper) ?? upper
+        // Loc.locale, NOT Locale.current. Locale.current is bootstrapped from
+        // AppleLanguages at launch, so after an in-app language switch it still
+        // reports the OLD language: a user on Hindi saw every currency name in
+        // the language the process started in. Android has no equivalent bug
+        // because LocaleSupport.wrap sets the JVM default, so its
+        // Locale.getDefault() already follows the app's choice.
+        return Loc.locale.localizedString(forCurrencyCode: upper) ?? upper
     }
 
     /// Currency symbol if the system locale has one (`$`, `€`, etc.),

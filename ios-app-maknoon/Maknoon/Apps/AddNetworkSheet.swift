@@ -36,8 +36,8 @@ struct AddNetworkSheet: View {
                 Section {
                     // Bitcoin leads the list and is highlighted.
                     networkRow(
-                        title: "Bitcoin",
-                        subtitle: "Native SegWit (BIP84).",
+                        title: Loc.t("Bitcoin"),
+                        subtitle: Loc.t("Native SegWit (BIP84)."),
                         systemImage: "bitcoinsign.circle.fill",
                         tint: .orange,
                         highlighted: true,
@@ -47,32 +47,32 @@ struct AddNetworkSheet: View {
                     // Solana. Future networks slot into alphabetical
                     // order at the moment their wire ships.
                     networkRow(
-                        title: "Bitcoin Lightning",
-                        subtitle: "Custodial LNDHub-compatible accounts (manual configuration).",
+                        title: Loc.t("Bitcoin Lightning"),
+                        subtitle: Loc.t("Custodial LNDHub-compatible accounts (manual configuration)."),
                         systemImage: "bolt.fill",
                         tint: .yellow,
                         highlighted: false,
                         action: { pendingAction = .addLightningAccount }
                     )
                     networkRow(
-                        title: "Ethereum",
-                        subtitle: "Mainnet plus EVM-compatible layers.",
+                        title: Loc.t("Ethereum"),
+                        subtitle: Loc.t("Mainnet plus EVM-compatible layers."),
                         systemImage: "diamond.fill",
                         tint: .indigo,
                         highlighted: false,
                         action: { pendingAction = .addEthereumWallet }
                     )
                     networkRow(
-                        title: "Solana",
-                        subtitle: "Mainnet.",
+                        title: Loc.t("Solana"),
+                        subtitle: Loc.t("Mainnet."),
                         systemImage: "circle.hexagongrid.fill",
                         tint: .purple,
                         highlighted: false,
                         action: { pendingAction = .addSolanaWallet }
                     )
                     networkRow(
-                        title: "Tron",
-                        subtitle: "Mainnet plus Shasta and Nile testnets. TRX and TRC-20 tokens.",
+                        title: Loc.t("Tron"),
+                        subtitle: Loc.t("Mainnet plus Shasta and Nile testnets. TRX and TRC-20 tokens."),
                         systemImage: "diamond.fill",
                         tint: .red,
                         highlighted: false,

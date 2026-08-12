@@ -178,11 +178,11 @@ struct TapIDDocumentSheet: View {
                 // re-read its getter mid-edit, so the mask only applied on commit).
                 // The chip-facing value stays the 2-digit-year YYMMDD the MRZ /
                 // BAC key derivation expects (the century is dropped on the way in).
-                MaskedDateField(placeholder: "Date of birth (YYYY-MM-DD)", digits: $dobDigits)
+                MaskedDateField(placeholder: Loc.t("Date of birth (YYYY-MM-DD)"), digits: $dobDigits)
                     .onChange(of: dobDigits) { _, new in
                         parameters.dateOfBirthYYMMDD = Self.yymmdd(fromYYYYMMDD: new)
                     }
-                MaskedDateField(placeholder: "Date of expiry (YYYY-MM-DD)", digits: $expDigits)
+                MaskedDateField(placeholder: Loc.t("Date of expiry (YYYY-MM-DD)"), digits: $expDigits)
                     .onChange(of: expDigits) { _, new in
                         parameters.dateOfExpiryYYMMDD = Self.yymmdd(fromYYYYMMDD: new)
                     }
@@ -241,7 +241,7 @@ struct TapIDDocumentSheet: View {
     private var formIntro: String {
         switch parameters.kind {
         case .passport:
-            return "Passports with this logo on the front can be added. In order to connect to your passport securely, you must type your details from inside of your passport accurately."
+            return Loc.t("Passports with this logo on the front can be added. In order to connect to your passport securely, you must type your details from inside of your passport accurately.")
         case .other:
             return Loc.t("Type the details from the data page of your ID, then hold your phone against it when the system NFC sheet appears.")
         }
@@ -341,23 +341,23 @@ struct TapIDDocumentSheet: View {
                     .padding(.vertical, 4)
                 }
                 Section("Details") {
-                    let docLabel = result.document.userDeclaredKind?.documentNumberLabel ?? "Document number"
+                    let docLabel = result.document.userDeclaredKind?.documentNumberLabel ?? Loc.t("Document number")
                     detailRow(docLabel, value: result.document.documentNumber)
                     // Personal number intentionally not shown (ADR-0039).
                     if let dob = result.document.formattedDateOfBirth {
-                        detailRow("Date of birth", value: dob)
+                        detailRow(Loc.t("Date of birth"), value: dob)
                     }
                     if let exp = result.document.formattedDateOfExpiry {
-                        detailRow("Expires", value: exp)
+                        detailRow(Loc.t("Expires"), value: exp)
                     }
                     if let sex = result.document.sex, !sex.isEmpty {
-                        detailRow("Sex", value: sex)
+                        detailRow(Loc.t("Sex"), value: sex)
                     }
                     if let nat = IDDocument.countryName(for: result.document.nationality) {
-                        detailRow("Nationality", value: nat)
+                        detailRow(Loc.t("Nationality"), value: nat)
                     }
                     if let pob = result.document.formattedPlaceOfBirth, !pob.isEmpty {
-                        detailRow("Place of birth", value: pob)
+                        detailRow(Loc.t("Place of birth"), value: pob)
                     }
                 }
                 Section {
@@ -394,7 +394,7 @@ struct TapIDDocumentSheet: View {
         // De-dup (ADR-0037): refuse a second copy of the same document with a
         // friendly message rather than saving a duplicate card.
         if store.idDocuments.isDuplicate(result.document) {
-            lastError = "This document is already saved."
+            lastError = Loc.t("This document is already saved.")
             step = .error
             return
         }
@@ -539,7 +539,7 @@ struct TapIDDocumentSheet: View {
     private var localCredentialIcon: String { "checkmark.seal.fill" }
 
     private var localCredentialStatus: String {
-        "Chip verified and saved on this phone"
+        Loc.t("Chip verified and saved on this phone")
     }
 
     // MARK: -- minted-step issuance helpers
@@ -591,11 +591,11 @@ struct TapIDDocumentSheet: View {
     @MainActor
     private func runMintIssuance() async {
         guard let doc = mintedDoc else {
-            issuance = .failed("The saved document could not be found.")
+            issuance = .failed(Loc.t("The saved document could not be found."))
             return
         }
         guard let baseURL = resolvedIssuerBaseURL else {
-            issuance = .failed("Pick an issuer or enter a custom URL.")
+            issuance = .failed(Loc.t("Pick an issuer or enter a custom URL."))
             return
         }
         issuance = .submitting
@@ -626,7 +626,7 @@ struct TapIDDocumentSheet: View {
                 .foregroundStyle(.orange)
             Text("Scan didn't finish")
                 .font(.headline)
-            Text(lastError ?? "Something went wrong.")
+            Text(lastError ?? Loc.t("Something went wrong."))
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

@@ -24,6 +24,11 @@ struct BitcoinSendView: View {
         case economy = "Economy"
         case custom = "Custom"
         var id: String { rawValue }
+
+        /// Localized label for display. `rawValue` stays English and
+        /// stable (it's the Identifiable id and may be persisted); this
+        /// is the only thing views should render.
+        var displayName: String { Loc.t(rawValue) }
     }
 
     @State private var address: String = ""
@@ -277,7 +282,7 @@ struct BitcoinSendView: View {
                         feeRateSatsPerVb: effectiveSatsPerVb,
                         enableRbf: rbf,
                         onBroadcast: { txid in
-                            status = "Broadcast. txid \(txid.prefix(12))…"
+                            status = String(format: Loc.t("Broadcast. txid %@…"), "\(txid.prefix(12))")
                             onBroadcast(txid)
                             showOfflineSheet = false
                             dismiss()
@@ -336,7 +341,7 @@ struct BitcoinSendView: View {
     }
 
     private var walletLabel: String {
-        store.bitcoinWalletStore.activeWallet?.label ?? "Bitcoin wallet"
+        store.bitcoinWalletStore.activeWallet?.label ?? Loc.t("Bitcoin wallet")
     }
 
     /// Secondary line under the wallet name: hardware-vendor name
@@ -567,7 +572,7 @@ struct BitcoinSendView: View {
     private var feeSection: some View {
         Section("Fee") {
             Picker("Fee target", selection: $feeMode) {
-                ForEach(FeeMode.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(FeeMode.allCases) { Text($0.displayName).tag($0) }
             }
             .pickerStyle(.segmented)
 
@@ -596,25 +601,25 @@ struct BitcoinSendView: View {
     private var reviewSection: some View {
         Section("Review") {
             ReviewRow(
-                label: "Network",
+                label: Loc.t("Network"),
                 value: activeNetwork.displayName,
                 highlightTint: .orange
             )
             ReviewRow(
-                label: "Pay to",
+                label: Loc.t("Pay to"),
                 value: address.isEmpty ? "-" : shortAddress(address)
             )
             ReviewRow(
-                label: "Amount",
+                label: Loc.t("Amount"),
                 value: amountSats > 0 ? "\(formatBTC(amountSats)) BTC" : "-",
                 subValue: amountFiatCaption
             )
             ReviewRow(
-                label: "Max fee",
+                label: Loc.t("Max fee"),
                 value: estimatedFeeSat.map { "\(formatBTC($0)) BTC (\($0.formatted()) sats)" } ?? "-"
             )
             ReviewRow(
-                label: "Total",
+                label: Loc.t("Total"),
                 value: totalCostSat.map { "\(formatBTC($0)) BTC" } ?? "-",
                 subValue: totalFiatCaption
             )
@@ -850,7 +855,7 @@ struct BitcoinSendView: View {
                 // Fresh biometric / passcode before signing (ADR-0045
                 // Authorization invariant); refreshes the cache so signSoftware
                 // below does not prompt again.
-                _ = try await sandwich.recoveryMaterialFresh(localizedReason: "Authorize Bitcoin send")
+                _ = try await sandwich.recoveryMaterialFresh(localizedReason: Loc.t("Authorize Bitcoin send"))
                 signedB64 = try BitcoinSigningHelpers.signSoftware(
                     unsignedBase64: unsignedB64,
                     sandwich: sandwich,
@@ -879,7 +884,7 @@ struct BitcoinSendView: View {
             sendState = .signed(signedPSBTBase64: signedB64, unsignedPSBTBase64: unsignedB64)
         } catch {
             sendState = .failed(
-                message: (error as? LocalizedError)?.errorDescription ?? "Sign failed: \(error)",
+                message: (error as? LocalizedError)?.errorDescription ?? String(format: Loc.t("Sign failed: %@"), "\(error)"),
                 debugCode: BitcoinSigningHelpers.extractDebugCode(error),
                 recoverable: true
             )
@@ -913,7 +918,7 @@ struct BitcoinSendView: View {
                 store.bitcoinLabels.setLabel(trimmedLabel, forOutput: txid, vout: 0)
             }
             sendState = .done(txid: txid)
-            status = "Broadcast. txid \(txid.prefix(12))…"
+            status = String(format: Loc.t("Broadcast. txid %@…"), "\(txid.prefix(12))")
             onBroadcast(txid)
             // Dismiss back to the wallet view so the user sees the
             // freshly-Unconfirmed transaction in the list.
@@ -924,7 +929,7 @@ struct BitcoinSendView: View {
             // hardware prompt). retryCurrentPhase recovers it via lastSignedState.
             retainedSignedPSBT = (signed: signedB64, unsigned: unsignedB64)
             sendState = .failed(
-                message: (error as? LocalizedError)?.errorDescription ?? "Broadcast failed: \(error)",
+                message: (error as? LocalizedError)?.errorDescription ?? String(format: Loc.t("Broadcast failed: %@"), "\(error)"),
                 debugCode: BitcoinSigningHelpers.extractDebugCode(error),
                 recoverable: true
             )

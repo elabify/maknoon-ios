@@ -506,16 +506,16 @@ struct EthereumWalletView: View {
     private var actionButtons: some View {
         HStack(spacing: 12) {
             actionButton(
-                "Send",
+                Loc.t("Send"),
                 systemImage: "arrow.up.right.circle.fill",
                 enabled: canSend
             ) {
                 showSend = true
             }
-            actionButton("Receive", systemImage: "arrow.down.left.circle.fill", enabled: true) {
+            actionButton(Loc.t("Receive"), systemImage: "arrow.down.left.circle.fill", enabled: true) {
                 showReceive = true
             }
-            actionButton("Explorer", systemImage: "globe", enabled: activeWallet?.address != nil) {
+            actionButton(Loc.t("Explorer"), systemImage: "globe", enabled: activeWallet?.address != nil) {
                 openExplorer()
             }
         }

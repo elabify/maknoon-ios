@@ -327,7 +327,7 @@ struct LightningSendView: View {
             // handles the URL rewrite for both shapes.
             await resolveLNURL(s)
         } else {
-            phase = .error("Doesn't look like a BOLT11 invoice, LNURL, or Lightning Address. Expected lnbc…, lntb…, lnurl1…, or you@domain.tld.")
+            phase = .error(Loc.t("Doesn't look like a BOLT11 invoice, LNURL, or Lightning Address. Expected lnbc…, lntb…, lnurl1…, or you@domain.tld."))
         }
     }
 
@@ -337,7 +337,7 @@ struct LightningSendView: View {
         // Fresh biometric / passcode before sending funds (ADR-0045
         // Authorization invariant). Lightning is custodial (LNDHub), so there is
         // no sandwich seed to gate; use the device-owner-auth gate directly.
-        guard await LocalAuth.authorize(reason: "Authorize Lightning payment") else { return }
+        guard await LocalAuth.authorize(reason: Loc.t("Authorize Lightning payment")) else { return }
         phase = .sending
         do {
             let result = try await client.payInvoice(invoice)
@@ -370,7 +370,7 @@ struct LightningSendView: View {
     private func payLNURL(_ req: LNURL.PayRequest) async {
         guard let client = activeClient(), let sat = lnurlAmountSats, sat > 0 else { return }
         // Fresh biometric / passcode before sending funds (ADR-0045).
-        guard await LocalAuth.authorize(reason: "Authorize Lightning payment") else { return }
+        guard await LocalAuth.authorize(reason: Loc.t("Authorize Lightning payment")) else { return }
         phase = .sending
         do {
             let invoice = try await LNURL.fetchInvoice(
@@ -390,7 +390,7 @@ struct LightningSendView: View {
         guard let account = activeAccount,
               let password = (try? store.lightningAccountStore.password(for: account.id)) ?? nil
         else {
-            phase = .error("No active Lightning account. Add one in Settings → Networks → Lightning.")
+            phase = .error(Loc.t("No active Lightning account. Add one in Settings → Networks → Lightning."))
             return nil
         }
         return LNDHubClient(account: account, password: password)

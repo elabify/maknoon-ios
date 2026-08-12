@@ -8,6 +8,7 @@
 // original (BDK's BumpFeeTxBuilder pulls those from the wallet's
 // stored tx history), so the user only chooses the new fee rate.
 
+import Foundation
 import SwiftUI
 import BitcoinDevKit
 
@@ -29,6 +30,11 @@ struct BumpFeeSheet: View {
         case economy = "Economy"
         case custom = "Custom"
         var id: String { rawValue }
+
+        /// Localized label for display. `rawValue` stays English and
+        /// stable (it's the Identifiable id and may be persisted); this
+        /// is the only thing views should render.
+        var displayName: String { Loc.t(rawValue) }
     }
 
     @State private var feeMode: FeeMode = .fastest
@@ -179,7 +185,7 @@ struct BumpFeeSheet: View {
                     }
                 case .airgappedPSBT:
                     sendState = .failed(
-                        message: "Air-gapped wallets can't bump fees from within Maknoon today; export the original PSBT and sign manually.",
+                        message: Loc.t("Air-gapped wallets can't bump fees from within Maknoon today; export the original PSBT and sign manually."),
                         debugCode: nil
                     )
                 }
@@ -292,7 +298,7 @@ struct BumpFeeSheet: View {
             sendState = .signed(signedPSBTBase64: signedB64, unsignedPSBTBase64: unsignedB64)
         } catch {
             sendState = .failed(
-                message: (error as? LocalizedError)?.errorDescription ?? "Sign failed: \(error)",
+                message: (error as? LocalizedError)?.errorDescription ?? String(format: Loc.t("Sign failed: %@"), "\(error)"),
                 debugCode: BitcoinSigningHelpers.extractDebugCode(error)
             )
         }
@@ -318,11 +324,11 @@ struct BumpFeeSheet: View {
                 store.bitcoinLabels.setLabel(originalLabel, forOutput: txid, vout: 0)
             }
             sendState = .done(txid: txid)
-            status = "Replaced. New txid \(txid.prefix(12))…"
+            status = String(format: Loc.t("Replaced. New txid %@…"), "\(txid.prefix(12))")
             dismiss()
         } catch {
             sendState = .failed(
-                message: (error as? LocalizedError)?.errorDescription ?? "Broadcast failed: \(error)",
+                message: (error as? LocalizedError)?.errorDescription ?? String(format: Loc.t("Broadcast failed: %@"), "\(error)"),
                 debugCode: BitcoinSigningHelpers.extractDebugCode(error)
             )
         }
@@ -356,9 +362,9 @@ struct BumpFeeSheet: View {
 
     private func modeLabel(_ mode: FeeMode) -> String {
         if let rate = recommendedRate(for: mode) {
-            return "\(mode.rawValue) (\(rate) sats/vB)"
+            return "\(mode.displayName) (\(rate) sats/vB)"
         }
-        return mode.rawValue
+        return mode.displayName
     }
 
     @MainActor

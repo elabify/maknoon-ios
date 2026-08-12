@@ -142,10 +142,15 @@ struct AddHardwareDeviceFlow: View {
 
     private func kindHint(_ kind: DeviceKind) -> String {
         switch kind {
-        case .ledger:     return "Bluetooth hardware wallets"
-        case .trezor:     return "Bluetooth hardware wallets"
+        // Three of these four shipped English while their `.seedsigner`
+        // sibling was already wrapped, in the same switch. Android has had
+        // devices_vendor_wallet_desc / devices_vendor_yubikey_desc translated
+        // all along, and the English is byte-identical, so the shared corpus
+        // already holds all 30 locales for these keys.
+        case .ledger:     return Loc.t("Bluetooth hardware wallets")
+        case .trezor:     return Loc.t("Bluetooth hardware wallets")
         case .seedsigner: return Loc.t("Air-gapped Bitcoin signer paired by scanning QR codes.")
-        case .yubikey:    return "Security key for hardware second factor."
+        case .yubikey:    return Loc.t("Security key for hardware second factor.")
         }
     }
 

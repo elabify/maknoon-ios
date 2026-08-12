@@ -145,13 +145,13 @@ final class LocalFrameReceiver: ObservableObject {
             var b64 = ""
             for i in 0..<totalFrames {
                 guard let chunk = chunks[i] else {
-                    lastError = "Missing frame \(i)"
+                    lastError = String(format: Loc.t("Missing frame %@"), "\(i)")
                     return true
                 }
                 b64.append(chunk)
             }
             guard let raw = Data(base64Encoded: b64) else {
-                lastError = "Frame stream did not decode as base64"
+                lastError = Loc.t("Frame stream did not decode as base64")
                 return true
             }
             reassembled = raw

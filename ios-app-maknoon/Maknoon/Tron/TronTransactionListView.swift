@@ -60,7 +60,7 @@ struct TronTransactionListView: View {
         do {
             txs = try await wallet.recentTransactions(
                 limit: 100,
-                biometricReason: "Refresh Tron transactions"
+                biometricReason: Loc.t("Refresh Tron transactions")
             )
         } catch {
             lastError = (error as? LocalizedError)?.errorDescription ?? "\(error)"

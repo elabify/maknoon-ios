@@ -89,10 +89,10 @@ struct EthereumTokenDetailView: View {
 
     private var actionRow: some View {
         HStack(spacing: 12) {
-            actionButton("Send", systemImage: "arrow.up.right.circle.fill") {
+            actionButton(Loc.t("Send"), systemImage: "arrow.up.right.circle.fill") {
                 showSend = true
             }
-            actionButton("Receive", systemImage: "arrow.down.left.circle.fill") {
+            actionButton(Loc.t("Receive"), systemImage: "arrow.down.left.circle.fill") {
                 showReceive = true
             }
             if let url = contractExplorerURL {

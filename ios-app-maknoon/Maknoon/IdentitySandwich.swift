@@ -159,7 +159,7 @@ final class IdentitySandwich {
             throw NSError(
                 domain: "IdentitySandwich",
                 code: Int(status),
-                userInfo: [NSLocalizedDescriptionKey: "SecRandomCopyBytes failed: \(status)"]
+                userInfo: [NSLocalizedDescriptionKey: String(format: Loc.t("SecRandomCopyBytes failed: %@"), "\(status)")]
             )
         }
         let entropy = Data(entropyBytes)
@@ -279,7 +279,7 @@ final class IdentitySandwich {
         // (defense-in-depth); the session cache is the only remaining
         // path, and it's what enables enrolling a SECOND device.
         let material = try sandwich.recoveryMaterial(
-            localizedReason: "Add \(device.label) as a second factor"
+            localizedReason: String(format: Loc.t("Add %@ as a second factor"), "\(device.label)")
         )
         let cek = existingCek ?? SecondFactorWrap.newCek()
         // Seal the entropy under the CEK (once) and flip 2FA on. When
@@ -503,7 +503,7 @@ final class IdentitySandwich {
         return now > delegation.validUntil - renewalLeadTimeSec
     }
 
-    func renewDelegation(localizedReason: String = "Refresh identity delegation") throws {
+    func renewDelegation(localizedReason: String = Loc.t("Refresh identity delegation")) throws {
         let material = try recoveryMaterial(localizedReason: localizedReason)
         let newCert = try Self.signDelegation(
             ephemeralPk: ephemeralPublicKey,
@@ -657,7 +657,7 @@ enum SandwichError: Error, CustomStringConvertible {
         case .masterUnavailable:
             return Loc.t("Master seed is not in Keychain (biometric or passcode prompt was denied, or wallet not provisioned).")
         case .userCancelled:
-            return "Authentication was cancelled."
+            return Loc.t("Authentication was cancelled.")
         }
     }
 }

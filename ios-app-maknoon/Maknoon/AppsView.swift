@@ -143,8 +143,8 @@ struct AppsView: View {
                 .foregroundStyle(.purple)
                 .frame(width: 30)
             VStack(alignment: .leading, spacing: 4) {
-                Text(app.entry.title).font(.callout.weight(.semibold)).foregroundStyle(.primary)
-                Text(app.entry.summary).font(.caption).foregroundStyle(.secondary)
+                Text(app.entry.localizedTitle).font(.callout.weight(.semibold)).foregroundStyle(.primary)
+                Text(app.entry.localizedSummary).font(.caption).foregroundStyle(.secondary)
                 if let v = app.entry.version {
                     Text("v\(v)").font(.caption2.monospaced()).foregroundStyle(.tertiary)
                 }
@@ -304,7 +304,7 @@ private struct InstalledAppDetailSheet: View {
                             .foregroundStyle(.purple)
                             .frame(width: 56)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(app.entry.title).font(.title3.weight(.semibold))
+                            Text(app.entry.localizedTitle).font(.title3.weight(.semibold))
                             Text("\(app.entry.channelLabel)\(app.entry.version.map { " · v\($0)" } ?? "")")
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(app.entry.statusColor)
@@ -312,9 +312,9 @@ private struct InstalledAppDetailSheet: View {
                     }
                     DAppCompatibilityRow(requires: app.entry.requiresMaknoonVersion,
                                          supersededAt: app.entry.supersededAtMaknoonVersion)
-                    Text(app.entry.summary).font(.callout).foregroundStyle(.secondary)
+                    Text(app.entry.localizedSummary).font(.callout).foregroundStyle(.secondary)
                     Divider()
-                    Text(app.entry.details).font(.callout)
+                    Text(app.entry.localizedDetails).font(.callout)
                     capabilitiesSection
                     if hasOpenAction {
                         Button {
@@ -347,7 +347,7 @@ private struct InstalledAppDetailSheet: View {
                 MiniAppHostView(app: app)
                     .environment(store)
             }
-            .navigationTitle(app.entry.title)
+            .navigationTitle(app.entry.localizedTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

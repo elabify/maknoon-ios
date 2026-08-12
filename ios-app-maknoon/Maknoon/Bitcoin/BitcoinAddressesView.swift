@@ -26,6 +26,11 @@ struct BitcoinAddressesView: View {
         case change  = "Change"
         var id: String { rawValue }
         var keychain: KeychainKind { self == .receive ? .external : .internal }
+
+        /// Localized label for display. `rawValue` stays English and
+        /// stable (it's the Identifiable id); this is the only thing
+        /// views should render.
+        var displayName: String { Loc.t(rawValue) }
     }
 
     /// One row per derivation index. Stats keyed off BDK's
@@ -59,7 +64,7 @@ struct BitcoinAddressesView: View {
         NavigationStack {
             VStack(spacing: 12) {
                 Picker("Keychain", selection: $kind) {
-                    ForEach(Kind.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(Kind.allCases) { Text($0.displayName).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 16)
@@ -285,10 +290,10 @@ private struct HardwareDescriptorSheet: View {
             Form {
                 if let info = hardwareInfo {
                     Section {
-                        descriptorRow(label: "Master fingerprint", value: info.fingerprint)
-                        descriptorRow(label: "Derivation path", value: "m/84'/\(info.coinType)'/0'")
-                        descriptorRow(label: "Network", value: wallet.descriptor.network.rawValue)
-                        descriptorRow(label: "Account xpub", value: info.xpub, secret: true)
+                        descriptorRow(label: Loc.t("Master fingerprint"), value: info.fingerprint)
+                        descriptorRow(label: Loc.t("Derivation path"), value: "m/84'/\(info.coinType)'/0'")
+                        descriptorRow(label: Loc.t("Network"), value: wallet.descriptor.network.rawValue)
+                        descriptorRow(label: Loc.t("Account xpub"), value: info.xpub, secret: true)
                     } header: {
                         Text("Hardware wallet descriptor")
                     }

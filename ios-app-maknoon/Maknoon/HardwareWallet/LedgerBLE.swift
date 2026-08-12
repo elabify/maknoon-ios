@@ -255,7 +255,7 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
     /// waiting continuation with a clear timeout message so the
     /// awaited op() in withTimeout throws.
     private func tripTimeout(label: String, seconds: Double) {
-        let msg = "\(label) timed out after \(Int(seconds))s. Make sure your hardware wallet is awake (press a button), Bluetooth is on, and the correct app for this network is open."
+        let msg = String(format: Loc.t("%1$@ timed out after %2$@s. Make sure your hardware wallet is awake (press a button), Bluetooth is on, and the correct app for this network is open."), "\(label)", "\(Int(seconds))")
         if let pa = pendingAPDU?.continuation {
             pa.resume(throwing: HardwareWalletError.transport(msg))
             pendingAPDU = nil
@@ -291,15 +291,15 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
         notifyChar = nil
         batteryLevelChar = nil
         if let pa = pendingAPDU?.continuation {
-            pa.resume(throwing: HardwareWalletError.transport("BLE state reset"))
+            pa.resume(throwing: HardwareWalletError.transport(Loc.t("BLE state reset")))
         }
         pendingAPDU = nil
         if let cc = connectedContinuation {
-            cc.resume(throwing: HardwareWalletError.transport("BLE state reset"))
+            cc.resume(throwing: HardwareWalletError.transport(Loc.t("BLE state reset")))
         }
         connectedContinuation = nil
         if let sr = servicesReadyContinuation {
-            sr.resume(throwing: HardwareWalletError.transport("BLE state reset"))
+            sr.resume(throwing: HardwareWalletError.transport(Loc.t("BLE state reset")))
         }
         servicesReadyContinuation = nil
     }
@@ -317,12 +317,12 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
     private func sendAPDU(_ apdu: Data) async throws -> (data: Data, sw: UInt16) {
         try await ensureConnected()
         guard let writeChar, let peripheral else {
-            throw HardwareWalletError.transport("Not connected to Ledger over BLE")
+            throw HardwareWalletError.transport(Loc.t("Not connected to Ledger over BLE"))
         }
         // If anything left pendingAPDU around from a prior aborted
         // call, fail it explicitly and drop it.
         if let stale = pendingAPDU?.continuation {
-            stale.resume(throwing: HardwareWalletError.transport("Previous APDU was abandoned"))
+            stale.resume(throwing: HardwareWalletError.transport(Loc.t("Previous APDU was abandoned")))
         }
         pendingAPDU = nil
 
@@ -396,7 +396,7 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
 
         guard raw.count >= 2 else {
             LogStore.shared.error("ledger.apdu", "response too short (\(raw.count) bytes)")
-            throw HardwareWalletError.transport("APDU response too short (\(raw.count) bytes)")
+            throw HardwareWalletError.transport(String(format: Loc.t("APDU response too short (%@ bytes)"), "\(raw.count)"))
         }
         let sw = (UInt16(raw[raw.count - 2]) << 8) | UInt16(raw[raw.count - 1])
         let data = raw.prefix(raw.count - 2)
@@ -426,7 +426,7 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
             central.cancelPeripheralConnection(peripheral)
         }
         central?.stopScan()
-        pendingAPDU?.continuation?.resume(throwing: HardwareWalletError.transport("Ledger session reset"))
+        pendingAPDU?.continuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Ledger session reset")))
         pendingAPDU = nil
         writeChar = nil
         notifyChar = nil
@@ -438,11 +438,11 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
         solanaClient = nil
         ethereumClient = nil
         tronClient = nil
-        poweredOnContinuation?.resume(throwing: HardwareWalletError.transport("Ledger session reset"))
+        poweredOnContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Ledger session reset")))
         poweredOnContinuation = nil
-        connectedContinuation?.resume(throwing: HardwareWalletError.transport("Ledger session reset"))
+        connectedContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Ledger session reset")))
         connectedContinuation = nil
-        servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport("Ledger session reset"))
+        servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Ledger session reset")))
         servicesReadyContinuation = nil
     }
 
@@ -477,7 +477,7 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
         defer { resetSession() }
         try await ensureConnected()
         guard let peripheral else {
-            throw HardwareWalletError.transport("Could not connect to Ledger over BLE")
+            throw HardwareWalletError.transport(Loc.t("Could not connect to Ledger over BLE"))
         }
         return peripheral.identifier.uuidString
     }
@@ -829,11 +829,11 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
                  .InvalidPath(let reason),
                  .InvalidEnvelope(let reason),
                  .Protocol(let reason):
-                return HardwareWalletError.transport("\(command) failed: \(reason)")
+                return HardwareWalletError.transport(String(format: Loc.t("%1$@ failed: %2$@"), "\(command)", "\(reason)"))
             }
         }
         if let hwe = error as? HardwareWalletError { return hwe }
-        return HardwareWalletError.transport("\(command) failed: \(error.localizedDescription)")
+        return HardwareWalletError.transport(String(format: Loc.t("%1$@ failed: %2$@"), "\(command)", "\(error.localizedDescription)"))
     }
 
     // MARK: -- Tron (via ledger-tron-core SDK)
@@ -927,11 +927,11 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
                  .InvalidPath(let reason),
                  .InvalidTransaction(let reason),
                  .Protocol(let reason):
-                return HardwareWalletError.transport("\(command) failed: \(reason)")
+                return HardwareWalletError.transport(String(format: Loc.t("%1$@ failed: %2$@"), "\(command)", "\(reason)"))
             }
         }
         if let hwe = error as? HardwareWalletError { return hwe }
-        return HardwareWalletError.transport("\(command) failed: \(error.localizedDescription)")
+        return HardwareWalletError.transport(String(format: Loc.t("%1$@ failed: %2$@"), "\(command)", "\(error.localizedDescription)"))
     }
 
     /// Translate ledger-sol-core's typed errors into HardwareWalletError
@@ -943,18 +943,18 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
             case .DeviceRejected(let statusWord, _):
                 return HardwareWalletError.transport(diagnoseSolanaSW(statusWord, command: command))
             case .UserCanceled:
-                return HardwareWalletError.transport("\(command) failed: you declined the on-device confirmation. Approve on the Ledger and retry.")
+                return HardwareWalletError.transport(String(format: Loc.t("%@ failed: you declined the on-device confirmation. Approve on the Ledger and retry."), "\(command)"))
             case .Transport(let reason),
                  .InvalidPath(let reason),
                  .InvalidMessage(let reason),
                  .Protocol(let reason):
-                return HardwareWalletError.transport("\(command) failed: \(reason)")
+                return HardwareWalletError.transport(String(format: Loc.t("%1$@ failed: %2$@"), "\(command)", "\(reason)"))
             }
         }
         if let hwe = error as? HardwareWalletError {
             return hwe
         }
-        return HardwareWalletError.transport("\(command) failed: \(error.localizedDescription)")
+        return HardwareWalletError.transport(String(format: Loc.t("%1$@ failed: %2$@"), "\(command)", "\(error.localizedDescription)"))
     }
 
     /// Signs a PSBT v0 against a default BIP-84 single-sig policy.
@@ -1034,12 +1034,12 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
             case .DeviceRejected(let statusWord, _):
                 return HardwareWalletError.transport(diagnoseBitcoinSW(statusWord, command: command, coinType: coinType))
             case .UserCanceled:
-                return HardwareWalletError.transport("\(command) failed: you declined the on-device confirmation. Approve on the Ledger and retry.")
+                return HardwareWalletError.transport(String(format: Loc.t("%@ failed: you declined the on-device confirmation. Approve on the Ledger and retry."), "\(command)"))
             case .Transport(let reason),
                  .InvalidPsbt(let reason),
                  .InvalidPolicy(let reason),
                  .Protocol(let reason):
-                return HardwareWalletError.transport("\(command) failed: \(reason)")
+                return HardwareWalletError.transport(String(format: Loc.t("%1$@ failed: %2$@"), "\(command)", "\(reason)"))
             }
         }
         if error is HardwareWalletError {
@@ -1047,7 +1047,7 @@ final class LedgerBLE: NSObject, HardwareWallet, @unchecked Sendable {
             // the SDK error mapping (e.g. BLE disconnect mid-exchange).
             return error as! HardwareWalletError
         }
-        return HardwareWalletError.transport("\(command) failed: \(error.localizedDescription)")
+        return HardwareWalletError.transport(String(format: Loc.t("%1$@ failed: %2$@"), "\(command)", "\(error.localizedDescription)"))
     }
 }
 
@@ -1068,7 +1068,7 @@ private final class BitcoinTransportAdapter: Transport, @unchecked Sendable {
 
     func exchange(apdu: Data) async throws -> ExchangeResponse {
         guard let parent else {
-            throw TransportError.Disconnected(reason: "LedgerBLE deallocated mid-exchange")
+            throw TransportError.Disconnected(reason: Loc.t("LedgerBLE deallocated mid-exchange"))
         }
         do {
             let (data, sw) = try await parent.bitcoinTransportSend(apdu: apdu)
@@ -1118,7 +1118,7 @@ private final class SolanaTransportAdapter: SolanaLedgerTransport, @unchecked Se
 
     func exchange(apdu: Data) async throws -> SolanaExchangeResponse {
         guard let parent else {
-            throw SolanaTransportError.Disconnected(reason: "LedgerBLE deallocated mid-exchange")
+            throw SolanaTransportError.Disconnected(reason: Loc.t("LedgerBLE deallocated mid-exchange"))
         }
         do {
             let (data, sw) = try await parent.solanaTransportSend(apdu: apdu)
@@ -1139,7 +1139,7 @@ private final class EthereumTransportAdapter: EthLedgerTransport, @unchecked Sen
 
     func exchange(apdu: Data) async throws -> EthExchangeResponse {
         guard let parent else {
-            throw EthTransportError.Disconnected(reason: "LedgerBLE deallocated mid-exchange")
+            throw EthTransportError.Disconnected(reason: Loc.t("LedgerBLE deallocated mid-exchange"))
         }
         do {
             let (data, sw) = try await parent.ethereumTransportSend(apdu: apdu)
@@ -1160,7 +1160,7 @@ private final class TronTransportAdapter: TronLedgerTransport, @unchecked Sendab
 
     func exchange(apdu: Data) async throws -> TronExchangeResponse {
         guard let parent else {
-            throw TronTransportError.Disconnected(reason: "LedgerBLE deallocated mid-exchange")
+            throw TronTransportError.Disconnected(reason: Loc.t("LedgerBLE deallocated mid-exchange"))
         }
         do {
             let (data, sw) = try await parent.tronTransportSend(apdu: apdu)
@@ -1344,13 +1344,13 @@ extension LedgerBLE: CBCentralManagerDelegate {
             poweredOnContinuation?.resume()
             poweredOnContinuation = nil
         case .poweredOff:
-            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport("Bluetooth is off"))
+            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Bluetooth is off")))
             poweredOnContinuation = nil
         case .unauthorized:
-            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport("Bluetooth permission denied"))
+            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Bluetooth permission denied")))
             poweredOnContinuation = nil
         case .unsupported:
-            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport("BLE unsupported"))
+            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("BLE unsupported")))
             poweredOnContinuation = nil
         case .resetting, .unknown:
             break
@@ -1391,9 +1391,9 @@ extension LedgerBLE: CBCentralManagerDelegate {
         } else {
             codeStr = ""
         }
-        let reason = (error?.localizedDescription ?? "unknown") + codeStr
+        let reason = (error?.localizedDescription ?? Loc.t("unknown")) + codeStr
         LogStore.shared.error("ledger.ble", "connect failed for \(peripheral.identifier.uuidString): \(reason)")
-        connectedContinuation?.resume(throwing: HardwareWalletError.transport("connect failed: \(reason). Try iOS Settings → Bluetooth → Forget the Nano X, then re-pair."))
+        connectedContinuation?.resume(throwing: HardwareWalletError.transport(String(format: Loc.t("connect failed: %@. Try iOS Settings → Bluetooth → Forget the Nano X, then re-pair."), "\(reason)")))
         connectedContinuation = nil
     }
 
@@ -1419,13 +1419,13 @@ extension LedgerBLE: CBCentralManagerDelegate {
         } else {
             codeStr = ""
         }
-        let reason = (error?.localizedDescription ?? "device disconnected") + codeStr
+        let reason = (error?.localizedDescription ?? Loc.t("device disconnected")) + codeStr
         LogStore.shared.warn("ledger.ble", "disconnected \(peripheral.identifier.uuidString): \(reason)")
-        pendingAPDU?.continuation?.resume(throwing: HardwareWalletError.transport("Ledger disconnected: \(reason). Try iOS Settings → Bluetooth → Forget the Nano X, then re-pair. Or toggle Bluetooth off and on."))
+        pendingAPDU?.continuation?.resume(throwing: HardwareWalletError.transport(String(format: Loc.t("Ledger disconnected: %@. Try iOS Settings → Bluetooth → Forget the Nano X, then re-pair. Or toggle Bluetooth off and on."), "\(reason)")))
         pendingAPDU = nil
-        connectedContinuation?.resume(throwing: HardwareWalletError.transport("Ledger disconnected: \(reason). Try iOS Settings → Bluetooth → Forget the Nano X, then re-pair. Or toggle Bluetooth off and on."))
+        connectedContinuation?.resume(throwing: HardwareWalletError.transport(String(format: Loc.t("Ledger disconnected: %@. Try iOS Settings → Bluetooth → Forget the Nano X, then re-pair. Or toggle Bluetooth off and on."), "\(reason)")))
         connectedContinuation = nil
-        servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport("Ledger disconnected: \(reason). Try iOS Settings → Bluetooth → Forget the Nano X, then re-pair. Or toggle Bluetooth off and on."))
+        servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport(String(format: Loc.t("Ledger disconnected: %@. Try iOS Settings → Bluetooth → Forget the Nano X, then re-pair. Or toggle Bluetooth off and on."), "\(reason)")))
         servicesReadyContinuation = nil
         writeChar = nil
         notifyChar = nil
@@ -1437,7 +1437,7 @@ extension LedgerBLE: CBCentralManagerDelegate {
 extension LedgerBLE: CBPeripheralDelegate {
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         guard error == nil, let services = peripheral.services else {
-            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport("service discovery failed"))
+            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("service discovery failed")))
             servicesReadyContinuation = nil
             return
         }
@@ -1465,14 +1465,14 @@ extension LedgerBLE: CBPeripheralDelegate {
         }
         // Ledger APDU service: required, gate readiness on it.
         guard !chars.isEmpty else {
-            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport("characteristic discovery failed"))
+            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("characteristic discovery failed")))
             servicesReadyContinuation = nil
             return
         }
         writeChar = chars.first { $0.uuid == ledgerWriteUUID }
         notifyChar = chars.first { $0.uuid == ledgerNotifyUUID }
         guard let notifyChar else {
-            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport("notify characteristic missing"))
+            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("notify characteristic missing")))
             servicesReadyContinuation = nil
             return
         }

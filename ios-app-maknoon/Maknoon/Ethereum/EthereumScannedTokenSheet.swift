@@ -204,7 +204,7 @@ struct EthereumScannedTokenSheet: View {
         probeError = nil
         let rpcURL = resolved.rpcURL
         guard let m = await EthereumTokenLookup.fetch(contract: request.contract, rpcURL: rpcURL) else {
-            probeError = "That contract did not answer symbol() or decimals() on \(resolved.displayName). It may not be an ERC-20, or it may live on a different chain."
+            probeError = String(format: Loc.t("That contract did not answer symbol() or decimals() on %@. It may not be an ERC-20, or it may live on a different chain."), "\(resolved.displayName)")
             probing = false
             return
         }
@@ -243,7 +243,7 @@ struct EthereumScannedTokenSheet: View {
     }
 
     private func balanceText(_ value: EthereumWeiValue?, decimals: Int, symbol: String) -> String {
-        guard let value else { return "unknown" }
+        guard let value else { return Loc.t("unknown") }
         let f = AmountFormatting.formatter()
         f.numberStyle = .decimal
         f.minimumFractionDigits = 0

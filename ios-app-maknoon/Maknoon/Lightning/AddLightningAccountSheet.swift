@@ -50,7 +50,7 @@ struct AddLightningAccountSheet: View {
                         if let s = UIPasteboard.general.string {
                             applyImport(s)
                         } else {
-                            lastError = "Clipboard is empty."
+                            lastError = Loc.t("Clipboard is empty.")
                         }
                     } label: {
                         Label("Paste lndhub:// URL", systemImage: "doc.on.clipboard")
@@ -136,9 +136,9 @@ struct AddLightningAccountSheet: View {
         guard let parsed = LightningAccountStore.parseImportURL(trimmed) else {
             let lower = trimmed.lowercased()
             if lower.hasPrefix("http://") || lower.hasPrefix("https://") {
-                lastError = "That looks like a web wallet page link, not an LNDHub connection. In LNbits, enable the LNDHub extension, open it, and scan the admin QR (an lndhub:// URL)."
+                lastError = Loc.t("That looks like a web wallet page link, not an LNDHub connection. In LNbits, enable the LNDHub extension, open it, and scan the admin QR (an lndhub:// URL).")
             } else {
-                lastError = "Could not read an lndhub:// connection URL. Expected lndhub://login:password@host (the LNDHub extension QR)."
+                lastError = Loc.t("Could not read an lndhub:// connection URL. Expected lndhub://login:password@host (the LNDHub extension QR).")
             }
             return
         }
@@ -157,7 +157,7 @@ struct AddLightningAccountSheet: View {
         do {
             let trimmedServer = manualServer.trimmingCharacters(in: .whitespaces)
             guard URL(string: trimmedServer) != nil else {
-                lastError = "Server URL is not a valid URL."
+                lastError = Loc.t("Server URL is not a valid URL.")
                 return
             }
             let label = manualLabel.trimmingCharacters(in: .whitespaces).isEmpty

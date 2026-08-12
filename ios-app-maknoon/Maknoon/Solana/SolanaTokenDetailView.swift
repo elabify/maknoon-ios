@@ -6,6 +6,7 @@
 // reads "Contract" to match Ethereum and Tron even though Solana
 // calls this the mint account under the hood (token.mint).
 
+import Foundation
 import SwiftUI
 
 struct SolanaTokenDetailView: View {
@@ -76,10 +77,10 @@ struct SolanaTokenDetailView: View {
 
     private var actionRow: some View {
         HStack(spacing: 12) {
-            actionButton("Send", systemImage: "arrow.up.right.circle.fill") {
+            actionButton(Loc.t("Send"), systemImage: "arrow.up.right.circle.fill") {
                 showSend = true
             }
-            actionButton("Receive", systemImage: "arrow.down.left.circle.fill") {
+            actionButton(Loc.t("Receive"), systemImage: "arrow.down.left.circle.fill") {
                 showReceive = true
             }
             if let url = contractExplorerURL {
@@ -180,7 +181,7 @@ struct SolanaTokenDetailView: View {
         )
         do {
             let holdings = try await wallet.tokenAccounts(
-                biometricReason: "Read \(token.symbol) balance"
+                biometricReason: String(format: Loc.t("Read %@ balance"), "\(token.symbol)")
             )
             rawBalance = holdings.first(where: { $0.mint == token.mint })?.amount ?? 0
         } catch {

@@ -299,7 +299,7 @@ enum DefaultAppStore {
         id: "elabify.maknoon-dapps",
         name: "Maknoon Apps",
         curator: "Elabify",
-        summary: "First-party Apps bundled with Maknoon; cannot be removed.",
+        summary: Loc.t("First-party Apps bundled with Maknoon; cannot be removed."),
         url: catalogURL,
         apps: []
     )

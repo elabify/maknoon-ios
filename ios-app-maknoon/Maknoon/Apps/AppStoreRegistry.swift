@@ -283,7 +283,7 @@ final class AppStoreRegistry: @unchecked Sendable {
                     id: s.id,
                     name: s.name,
                     curator: s.name,
-                    summary: "Pending fetch. The catalog has not been downloaded yet.",
+                    summary: Loc.t("Pending fetch. The catalog has not been downloaded yet."),
                     url: s.url,
                     apps: []
                 ))

@@ -56,7 +56,7 @@ func humanReadableWrapError(_ error: Error) -> String {
         case .unwrapFailure:
             return Loc.t("unwrap failure")
         @unknown default:
-            return "Crypto error: \(error)"
+            return String(format: Loc.t("Crypto error: %@"), "\(error)")
         }
     }
     return "\(error)"

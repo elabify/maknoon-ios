@@ -91,14 +91,14 @@ struct VerifyFromBannerSheet: View {
     @MainActor
     private func load() async {
         guard let sandwich = store.sandwich else {
-            errorMessage = "Wallet not loaded"
+            errorMessage = Loc.t("Wallet not loaded")
             return
         }
         do {
-            let material = try sandwich.recoveryMaterial(localizedReason: "Verify recovery phrase")
+            let material = try sandwich.recoveryMaterial(localizedReason: Loc.t("Verify recovery phrase"))
             words = material.words
         } catch {
-            errorMessage = "Could not load recovery phrase: \(error)"
+            errorMessage = String(format: Loc.t("Could not load recovery phrase: %@"), "\(error)")
         }
     }
 }

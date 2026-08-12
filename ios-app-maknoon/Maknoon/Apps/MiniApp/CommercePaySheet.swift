@@ -429,10 +429,10 @@ struct CommercePaySheet: View {
                     guard let net = c.solNetwork else { continue }
                     let rpc = store.solanaSettings.rpcURL(for: net)
                     let wallet = SolanaWallet(descriptor: desc, network: net, rpcURL: rpc, sandwich: store.sandwich)
-                    let lamports = try await wallet.refreshBalance(biometricReason: "Show balance")
+                    let lamports = try await wallet.refreshBalance(biometricReason: Loc.t("Show balance"))
                     candidates[idx].gasBalanceText = Self.fmtAmount(Double(lamports) / 1_000_000_000, "SOL")
                     if let mint = c.solMint {
-                        let accounts = try await wallet.tokenAccounts(biometricReason: "Show balance")
+                        let accounts = try await wallet.tokenAccounts(biometricReason: Loc.t("Show balance"))
                         let raw = accounts.first(where: { $0.mint == mint })?.amount ?? 0
                         candidates[idx].balanceText = Self.fmtAmount(Double(raw) / pow(10, Double(c.solDecimals)), c.rail.asset)
                         if let amount = c.rail.amount, let need = try? CommerceSolanaPayment.baseUnits(amount, decimals: c.solDecimals) {
@@ -448,10 +448,10 @@ struct CommercePaySheet: View {
                     guard let net = c.tronNetwork else { continue }
                     let rpc = store.tronSettings.rpcURL(for: net)
                     let wallet = TronWallet(descriptor: desc, network: net, rpcURL: rpc, sandwich: store.sandwich)
-                    let sun = try await wallet.refreshBalance(biometricReason: "Show balance")
+                    let sun = try await wallet.refreshBalance(biometricReason: Loc.t("Show balance"))
                     candidates[idx].gasBalanceText = Self.fmtAmount(Double(sun) / 1_000_000, "TRX")
                     if let contract = c.tronTokenContract {
-                        let holder = try await wallet.resolvedAddress(biometricReason: "Show balance")
+                        let holder = try await wallet.resolvedAddress(biometricReason: Loc.t("Show balance"))
                         let rawStr = try await TronTRC20TransferBuilder.balance(
                             holderBase58: holder, contractBase58: contract, rpcURL: rpc)
                         let raw = Decimal(string: rawStr) ?? 0
@@ -481,13 +481,13 @@ struct CommercePaySheet: View {
                     }
                 case .lightning(let acct):
                     guard let pw = (try? store.lightningAccountStore.password(for: acct.id)) ?? nil else {
-                        candidates[idx].balanceText = "Re-import account"
+                        candidates[idx].balanceText = Loc.t("Re-import account")
                         candidates[idx].payable = false
                         continue
                     }
                     let client = LNDHubClient(account: acct, password: pw)
                     let sats = try await client.balanceSat()
-                    candidates[idx].balanceText = "\(sats) sats"
+                    candidates[idx].balanceText = String(format: Loc.t("%@ sats"), "\(sats)")
                     candidates[idx].gasBalanceText = candidates[idx].balanceText
                     // The merchant-minted BOLT11 carries the amount; sufficiency
                     // compares the holder's sat balance to the ask (Lightning rail
@@ -524,7 +524,7 @@ struct CommercePaySheet: View {
     /// `prepare()`. Software prepares immediately.
     private func confirm() {
         guard let cand = candidates.first(where: { $0.id == selectedId }) else {
-            error = "Select a wallet to pay from."
+            error = Loc.t("Select a wallet to pay from.")
             return
         }
         if case .ethereum(let desc) = cand.wallet,
@@ -560,7 +560,7 @@ struct CommercePaySheet: View {
     private func prepare() {
         guard let matched, let cand = candidates.first(where: { $0.id == selectedId }),
               let amount = cand.rail.amount else {
-            error = "Couldn't prepare the payment."
+            error = Loc.t("Couldn't prepare the payment.")
             return
         }
         phase = .working
@@ -584,7 +584,7 @@ struct CommercePaySheet: View {
                 switch cand.wallet {
                 case .ethereum(let desc):
                     guard let from = desc.address, let net = cand.ethNetwork else {
-                        throw CommercePayError("This wallet has no resolved address.")
+                        throw CommercePayError(Loc.t("This wallet has no resolved address."))
                     }
                     if case .hardware = desc.kind { isSoftware = false }
                     let rpc = store.ethereumSettings.rpcURL(for: net)
@@ -594,28 +594,28 @@ struct CommercePaySheet: View {
                                                rpcURLString: rpc, requestId: request.verifierRequest.requestId)
                 case .solana(let desc):
                     guard let net = cand.solNetwork else {
-                        throw CommercePayError("Unlock your identity to pay.")
+                        throw CommercePayError(Loc.t("Unlock your identity to pay."))
                     }
                     let rpc = store.solanaSettings.rpcURL(for: net)
                     switch desc.kind {
                     case .software(let account):
                         guard let sandwich = store.sandwich else {
-                            throw CommercePayError("Unlock your identity to pay.")
+                            throw CommercePayError(Loc.t("Unlock your identity to pay."))
                         }
                         let signed = try await CommerceSolanaPayment.buildSignedTransfer(
                             sandwich: sandwich, account: account, rpcURLString: rpc,
                             recipient: cand.rail.address, amount: amount, mint: cand.solMint,
-                            decimals: cand.solDecimals, biometricReason: "Authorize \(amount) \(cand.rail.asset) payment")
+                            decimals: cand.solDecimals, biometricReason: String(format: Loc.t("Authorize %1$@ %2$@ payment"), "\(amount)", "\(cand.rail.asset)"))
                         pending = PendingBroadcast(presentation: presentation, rawTx: signed.signed,
                                                    txHash: signed.signature, rail: cand.rail,
                                                    rpcURLString: rpc, requestId: request.verifierRequest.requestId)
                     case .hardware(let deviceId, let account, let pubkeyBase58):
                         isSoftware = false
                         guard let dev = store.devices.find(id: deviceId) else {
-                            throw CommercePayError("Hardware device record is missing. Re-register it in Settings → Devices.")
+                            throw CommercePayError(Loc.t("Hardware device record is missing. Re-register it in Settings → Devices."))
                         }
                         guard let pubkeyBytes = WalletCore.Base58.decodeNoCheck(string: pubkeyBase58), pubkeyBytes.count == 32 else {
-                            throw CommercePayError("Stored signer public key did not decode as 32 bytes.")
+                            throw CommercePayError(Loc.t("Stored signer public key did not decode as 32 bytes."))
                         }
                         // Connect the device (serial guard + Trezor passphrase +
                         // derivation override), then sign on-device over BLE.
@@ -647,7 +647,7 @@ struct CommercePaySheet: View {
                                 signerPublicKey: pubkeyBytes, account: account)
                         }
                         guard let ref = CommerceSolanaPayment.transactionSignature(signedBase64: signedB64) else {
-                            throw CommercePayError("Could not read the transaction signature.")
+                            throw CommercePayError(Loc.t("Could not read the transaction signature."))
                         }
                         pending = PendingBroadcast(presentation: presentation, rawTx: signedB64,
                                                    txHash: ref, rail: cand.rail,
@@ -655,11 +655,11 @@ struct CommercePaySheet: View {
                     }
                 case .tron(let desc):
                     guard let net = cand.tronNetwork else {
-                        throw CommercePayError("Unlock your identity to pay.")
+                        throw CommercePayError(Loc.t("Unlock your identity to pay."))
                     }
                     let rpc = store.tronSettings.rpcURL(for: net)
                     let wallet = TronWallet(descriptor: desc, network: net, rpcURL: rpc, sandwich: store.sandwich)
-                    let reason = "Authorize \(amount) \(cand.rail.asset) payment"
+                    let reason = String(format: Loc.t("Authorize %1$@ %2$@ payment"), "\(amount)", "\(cand.rail.asset)")
                     switch desc.kind {
                     case .software:
                         let signedJSON: String
@@ -681,7 +681,7 @@ struct CommercePaySheet: View {
                     case .hardware(let deviceId, let account, let senderBase58):
                         isSoftware = false
                         guard let dev = store.devices.find(id: deviceId) else {
-                            throw CommercePayError("Hardware device record is missing. Re-register it in Settings → Devices.")
+                            throw CommercePayError(Loc.t("Hardware device record is missing. Re-register it in Settings → Devices."))
                         }
                         // Connect the device (serial guard + Trezor passphrase +
                         // derivation override), then sign raw_data on-device (Ledger
@@ -719,7 +719,7 @@ struct CommercePaySheet: View {
                     }
                 case .bitcoin(let desc):
                     guard let net = cand.btcNetwork else {
-                        throw CommercePayError("Unlock your identity to pay.")
+                        throw CommercePayError(Loc.t("Unlock your identity to pay."))
                     }
                     let url = store.bitcoinSettings.electrumURL(for: net)
                     let feeBase = store.bitcoinSettings.mempoolURL(for: net)
@@ -729,7 +729,7 @@ struct CommercePaySheet: View {
                     switch desc.kind {
                     case .software(let account):
                         guard let sandwich = store.sandwich else {
-                            throw CommercePayError("Unlock your identity to pay.")
+                            throw CommercePayError(Loc.t("Unlock your identity to pay."))
                         }
                         let signed = try await CommerceBitcoinPayment.buildSignedTransfer(
                             descriptor: desc, sandwich: sandwich, account: account,
@@ -740,7 +740,7 @@ struct CommercePaySheet: View {
                     case .hardware(let deviceId, let fingerprint, let xpub):
                         isSoftware = false
                         guard let device = store.devices.find(id: deviceId) else {
-                            throw CommercePayError("Hardware device record is missing. Re-register it in Settings → Devices.")
+                            throw CommercePayError(Loc.t("Hardware device record is missing. Re-register it in Settings → Devices."))
                         }
                         // Build the unsigned PSBT (watch-only), sign it on the
                         // device over BLE, then finalize for the txid + broadcast.
@@ -765,7 +765,7 @@ struct CommercePaySheet: View {
                     // matches the payment to the invoice it issued.
                     let bolt11 = cand.rail.address
                     guard !bolt11.isEmpty else {
-                        throw CommercePayError("Merchant did not provide a Lightning invoice.")
+                        throw CommercePayError(Loc.t("Merchant did not provide a Lightning invoice."))
                     }
                     pending = PendingBroadcast(presentation: presentation, rawTx: bolt11,
                                                txHash: bolt11, rail: cand.rail,
@@ -821,7 +821,7 @@ struct CommercePaySheet: View {
             } else if pending.rail.chain == "lightning" {
                 guard let acct = pending.lightningAccount,
                       let pw = (try? store.lightningAccountStore.password(for: acct.id)) ?? nil else {
-                    throw CommercePayError("Lightning account is unavailable. Re-import it under Wallet.")
+                    throw CommercePayError(Loc.t("Lightning account is unavailable. Re-import it under Wallet."))
                 }
                 let client = LNDHubClient(account: acct, password: pw)
                 // Pay the merchant's invoice (it carries the amount). NO retry on
@@ -863,12 +863,12 @@ struct CommercePaySheet: View {
     private func signedRawTransfer(cand: Candidate, from: String, amount: String, rpcURLString: String) async throws -> String {
         // EVM-only path (Solana signs in prepare() via CommerceSolanaPayment).
         guard let desc = cand.ethDescriptor, let asset = cand.ethAsset else {
-            throw CommercePayError("Unsupported wallet for this rail.")
+            throw CommercePayError(Loc.t("Unsupported wallet for this rail."))
         }
-        let reason = "Authorize \(amount) \(asset.symbol) payment"
+        let reason = String(format: Loc.t("Authorize %1$@ %2$@ payment"), "\(amount)", "\(asset.symbol)")
         switch desc.kind {
         case .software(let account):
-            guard let sandwich = store.sandwich else { throw CommercePayError("Unlock your identity to pay.") }
+            guard let sandwich = store.sandwich else { throw CommercePayError(Loc.t("Unlock your identity to pay.")) }
             return try await CommerceEVMPayment.buildSignedTransfer(
                 sandwich: sandwich, account: account, from: from, rpcURLString: rpcURLString,
                 recipient: cand.rail.address, amount: amount, asset: asset, biometricReason: reason)
@@ -892,7 +892,7 @@ struct CommercePaySheet: View {
                                 derivationPath: String? = nil,
                                 hostEntered: String? = nil) async throws -> String {
         guard let dev = store.devices.find(id: deviceId) else {
-            throw CommercePayError("Hardware device record is missing. Re-register it in Settings → Devices.")
+            throw CommercePayError(Loc.t("Hardware device record is missing. Re-register it in Settings → Devices."))
         }
         let plan = try await CommerceEVMPayment.buildPlan(
             from: from, rpcURLString: rpcURLString, recipient: recipient, amount: amount, asset: asset)

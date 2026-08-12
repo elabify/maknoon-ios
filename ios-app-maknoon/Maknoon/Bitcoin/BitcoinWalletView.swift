@@ -366,8 +366,8 @@ struct BitcoinWalletView: View {
     private var actionButtons: some View {
         HStack(spacing: 12) {
             actionButton(sendButtonLabel, systemImage: "arrow.up.right.circle.fill") { showSend = true }
-            actionButton("Receive", systemImage: "arrow.down.left.circle.fill") { showReceive = true }
-            actionButton("Addresses", systemImage: "list.bullet.rectangle.fill") { showAddresses = true }
+            actionButton(Loc.t("Receive"), systemImage: "arrow.down.left.circle.fill") { showReceive = true }
+            actionButton(Loc.t("Addresses"), systemImage: "list.bullet.rectangle.fill") { showAddresses = true }
         }
         .padding(.horizontal, 16)
     }
@@ -508,7 +508,7 @@ struct BitcoinWalletView: View {
             }
             await refresh()
         } catch {
-            lastError = "Open failed: \(error)"
+            lastError = String(format: Loc.t("Open failed: %@"), "\(error)")
         }
     }
 
@@ -568,7 +568,7 @@ struct BitcoinWalletView: View {
             // A superseded sync (pull-to-refresh racing the .task / a
             // concurrent refresh) is cancellation, not a failure.
             if isSupersededFetch(error) { syncing = false; return }
-            lastError = "Sync failed: \(error)"
+            lastError = String(format: Loc.t("Sync failed: %@"), "\(error)")
         }
         syncing = false
     }

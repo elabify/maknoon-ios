@@ -234,7 +234,7 @@ struct MiniAppIdentitySheet: View {
         defer { working = false }
         // Explicit biometric consent before disclosing anything.
         let ctx = LAContext()
-        ctx.localizedCancelTitle = "Cancel"
+        ctx.localizedCancelTitle = Loc.t("Cancel")
         var err: NSError?
         guard ctx.canEvaluatePolicy(.deviceOwnerAuthentication, error: &err) else {
             // No biometric/passcode available (e.g. simulator): proceed,
@@ -245,11 +245,11 @@ struct MiniAppIdentitySheet: View {
         do {
             let ok = try await ctx.evaluatePolicy(
                 .deviceOwnerAuthentication,
-                localizedReason: "Approve sharing your credential with \(request.appTitle)"
+                localizedReason: String(format: Loc.t("Approve sharing your credential with %@"), "\(request.appTitle)")
             )
-            if ok { onApprove(cred) } else { authError = "Authentication failed." }
+            if ok { onApprove(cred) } else { authError = Loc.t("Authentication failed.") }
         } catch {
-            authError = (error as? LocalizedError)?.errorDescription ?? "Authentication canceled."
+            authError = (error as? LocalizedError)?.errorDescription ?? Loc.t("Authentication canceled.")
         }
     }
 

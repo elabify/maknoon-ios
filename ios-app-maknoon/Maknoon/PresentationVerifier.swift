@@ -94,11 +94,11 @@ enum PresentationVerifier {
                   let sig = hexFrom0x(p.headerSig),
                   let headerBytes = CredentialCanonical.headerBytes(p.header)
             else {
-                return .unverified(reason: "Issuer pubkey not local; verify online for issuer-bound signature")
+                return .unverified(reason: Loc.t("Issuer pubkey not local; verify online for issuer-bound signature"))
             }
             return MLDSAClient.verify(publicKey: pk, signature: sig, message: headerBytes)
                 ? .pass
-                : .fail(reason: "Self-issued header signature does not verify")
+                : .fail(reason: Loc.t("Self-issued header signature does not verify"))
         }()
 
         // 2. Merkle inclusion: every disclosed claim chains to header.root.
@@ -112,13 +112,13 @@ enum PresentationVerifier {
             let drift = abs(nowSec - p.timestamp)
             return drift <= clockSkewToleranceSec
                 ? .pass
-                : .fail(reason: "Timestamp drift \(drift)s > tolerance \(clockSkewToleranceSec)s")
+                : .fail(reason: String(format: Loc.t("Timestamp drift %1$@s > tolerance %2$@s"), "\(drift)", "\(clockSkewToleranceSec)"))
         }()
 
         // 5. Credential expiry.
         let expiryValid: LocalCheckResult = {
             guard let exp = p.header.exp else { return .pass }
-            return exp > nowSec ? .pass : .fail(reason: "Credential expired")
+            return exp > nowSec ? .pass : .fail(reason: Loc.t("Credential expired"))
         }()
 
         // 6. Open-verifier flow: if the presentation carries a verifier
@@ -126,16 +126,16 @@ enum PresentationVerifier {
         //    verifier sees who originally requested this presentation.
         let verifierRequestValid: LocalCheckResult = .unverified(
             reason: p.verifierRequest == nil
-                ? "No verifier request embedded"
-                : "Verifier signature requires registry lookup (online)"
+                ? Loc.t("No verifier request embedded")
+                : Loc.t("Verifier signature requires registry lookup (online)")
         )
 
         // Chain-dependent checks. For a self-issued credential there is no
         // authority and no anchor, so these do not apply; otherwise they are
         // unverified until an online verifier runs them.
         let chainGate: LocalCheckResult = selfIssued
-            ? .notApplicable(reason: "Self-issued; not anchored by an authority")
-            : .unverified(reason: "Requires chain lookup")
+            ? .notApplicable(reason: Loc.t("Self-issued; not anchored by an authority"))
+            : .unverified(reason: Loc.t("Requires chain lookup"))
         let issuerRegistered = chainGate
         let credentialNotRevoked = chainGate
         let rootCurrent = chainGate
@@ -172,15 +172,15 @@ enum PresentationVerifier {
                     ("expiryValid", checks.expiryValid),
                 ] {
                     if case .fail(let r) = result {
-                        return "\(name): \(r)"
+                        return String(format: Loc.t("%1$@: %2$@"), name, r)
                     }
                 }
-                return "Local checks failed"
+                return Loc.t("Local checks failed")
             }
             if selfIssued {
-                return "Self-issued by the holder and verified offline (Merkle + self-signature). Not anchored by an authority."
+                return Loc.t("Self-issued by the holder and verified offline (Merkle + self-signature). Not anchored by an authority.")
             }
-            return "Offline checks passed. Confirming the issuer on-chain needs a network connection."
+            return Loc.t("Offline checks passed. Confirming the issuer on-chain needs a network connection.")
         }()
 
         return LocalVerdict(decision: decision, summary: summary, disclosed: disclosed, checks: checks)
@@ -191,7 +191,7 @@ enum PresentationVerifier {
     private static func verifyMerkleAll(_ p: Presentation) -> LocalCheckResult {
         let expectedRoot = hexFrom0x(p.header.root) ?? Data()
         if expectedRoot.isEmpty {
-            return .fail(reason: "Could not parse header.root")
+            return .fail(reason: Loc.t("Could not parse header.root"))
         }
         for claim in p.disclosed {
             do {
@@ -201,10 +201,10 @@ enum PresentationVerifier {
                     return MerkleProofEntry(sibling: sib, isRight: entry.isRight)
                 }
                 if !verifyMerkleProof(leaf: leaf, proof: proof, expectedRoot: expectedRoot) {
-                    return .fail(reason: "Merkle proof failed for claim '\(claim.key)'")
+                    return .fail(reason: String(format: Loc.t("Merkle proof failed for claim '%@'"), "\(claim.key)"))
                 }
             } catch {
-                return .fail(reason: "Merkle hash error on '\(claim.key)': \(error)")
+                return .fail(reason: String(format: Loc.t("Merkle hash error on '%1$@': %2$@"), "\(claim.key)", "\(error)"))
             }
         }
         return .pass
@@ -212,10 +212,10 @@ enum PresentationVerifier {
 
     private static func verifyChallengeSig(_ p: Presentation) -> LocalCheckResult {
         guard let masterPk = hexFrom0x(p.holderLongTermPk) else {
-            return .fail(reason: "Could not parse holderLongTermPk")
+            return .fail(reason: Loc.t("Could not parse holderLongTermPk"))
         }
         guard let challengeSig = hexFrom0x(p.challengeSig) else {
-            return .fail(reason: "Could not parse challengeSig")
+            return .fail(reason: Loc.t("Could not parse challengeSig"))
         }
         let verifierDid = p.verifierRequest?.verifierDid ?? "did:elabify:open"
         let challengeDict: [String: Any] = [
@@ -229,22 +229,22 @@ enum PresentationVerifier {
             // Legacy v1: the challenge is signed directly by the long-term key.
             guard let d = p.delegation else {
                 let ok = MLDSAClient.verify(publicKey: masterPk, signature: challengeSig, message: challengeBytes)
-                return ok ? .pass : .fail(reason: "Holder challenge signature does not verify")
+                return ok ? .pass : .fail(reason: Loc.t("Holder challenge signature does not verify"))
             }
             // v2 Identity-Sandwich: the SE-resident ephemeral key signs the
             // challenge (not the master), and the delegation cert chains that
             // ephemeral key to the master (holderLongTermPk). Verifying the
             // challenge directly against the master can never pass for v2.
             guard let ephPk = hexFrom0x(d.ephemeralPk) else {
-                return .fail(reason: "Could not parse delegation ephemeralPk")
+                return .fail(reason: Loc.t("Could not parse delegation ephemeralPk"))
             }
             guard MLDSAClient.verify(publicKey: ephPk, signature: challengeSig, message: challengeBytes) else {
-                return .fail(reason: "Ephemeral challenge signature does not verify")
+                return .fail(reason: Loc.t("Ephemeral challenge signature does not verify"))
             }
             // Delegation cert: master signs canonicalize of the inner cert
             // (everything but delegationSig), binding ephemeralPk to the DID.
             guard let delegationSig = hexFrom0x(d.delegationSig) else {
-                return .fail(reason: "Could not parse delegationSig")
+                return .fail(reason: Loc.t("Could not parse delegationSig"))
             }
             let innerDict: [String: Any] = [
                 "ephemeralPk": d.ephemeralPk,
@@ -254,18 +254,18 @@ enum PresentationVerifier {
             ]
             let innerBytes = try canonicalize(innerDict)
             guard MLDSAClient.verify(publicKey: masterPk, signature: delegationSig, message: innerBytes) else {
-                return .fail(reason: "Delegation cert not signed by holder master key")
+                return .fail(reason: Loc.t("Delegation cert not signed by holder master key"))
             }
             let now = Int64(Date().timeIntervalSince1970)
             if now < d.validFrom || now > d.validUntil {
-                return .fail(reason: "Delegation cert outside its validity window")
+                return .fail(reason: Loc.t("Delegation cert outside its validity window"))
             }
             if !d.scope.contains("verify") {
-                return .fail(reason: "Delegation scope does not include 'verify'")
+                return .fail(reason: Loc.t("Delegation scope does not include 'verify'"))
             }
             return .pass
         } catch {
-            return .fail(reason: "Canonicalize failed: \(error)")
+            return .fail(reason: String(format: Loc.t("Canonicalize failed: %@"), "\(error)"))
         }
     }
 

@@ -138,7 +138,7 @@ struct MaknoonApp: App {
         do {
             _ = try store.loadIdentity()
         } catch {
-            bootError = "Could not load identity from Keychain: \(error)"
+            bootError = String(format: Loc.t("Could not load identity from Keychain: %@"), "\(error)")
         }
     }
 
@@ -197,7 +197,7 @@ struct MaknoonApp: App {
                     sandwich: sandwich,
                     account: account,
                     message: data,
-                    biometricReason: "Sign this message for the connected app"
+                    biometricReason: Loc.t("Sign this message for the connected app")
                 )
             case .hardware(let deviceId, let account, _):
                 guard let device = store.devices.find(id: deviceId) else {
@@ -239,7 +239,7 @@ struct MaknoonApp: App {
                     sandwich: sandwich,
                     account: account,
                     typedDataJSON: typedDataJSON,
-                    biometricReason: "Sign typed data for the connected app"
+                    biometricReason: Loc.t("Sign typed data for the connected app")
                 )
             case .hardware(let deviceId, let account, _):
                 guard let device = store.devices.find(id: deviceId) else {
@@ -316,7 +316,7 @@ struct MaknoonApp: App {
         // Refuse a transfer/transferFrom whose token recipient is the call target
         // (the token contract) - it would send the tokens to the contract itself.
         if EthereumCallDataDecoder.transferTargetsCallee(to: to, data: data) {
-            throw NSError(domain: "WalletConnect", code: 0, userInfo: [NSLocalizedDescriptionKey: "This transaction would send tokens to the token contract itself. Refused to prevent loss."])
+            throw NSError(domain: "WalletConnect", code: 0, userInfo: [NSLocalizedDescriptionKey: Loc.t("This transaction would send tokens to the token contract itself. Refused to prevent loss.")])
         }
         let payload: EthereumTxPlan.Payload = data.isEmpty ? .native : .contractCall(data: data)
         let plan = EthereumTxPlan(
@@ -331,10 +331,10 @@ struct MaknoonApp: App {
         switch descriptor.kind {
         case .software(let account):
             guard let sandwich = store.sandwich else { throw WalletConnectSignError.locked }
-            _ = try await sandwich.recoveryMaterialFresh(localizedReason: "Authorize a \(network.displayName) transaction for the connected app")
+            _ = try await sandwich.recoveryMaterialFresh(localizedReason: String(format: Loc.t("Authorize a %@ transaction for the connected app"), "\(network.displayName)"))
             rawTx = try EthereumDescriptors.signTransactionFromSandwich(
                 sandwich: sandwich, account: account, plan: plan,
-                biometricReason: "Authorize a \(network.displayName) transaction for the connected app",
+                biometricReason: String(format: Loc.t("Authorize a %@ transaction for the connected app"), "\(network.displayName)"),
                 expectedAddress: descriptor.address
             )
         case .hardware(let deviceId, let account, _):
@@ -426,10 +426,10 @@ enum WalletConnectSignError: LocalizedError {
     case unsupportedChain(String)
     var errorDescription: String? {
         switch self {
-        case .unknownAddress: return "That address is not one of your wallets."
-        case .hardwareUnsupported: return "WalletConnect signing supports software wallets in this build; hardware support is coming."
-        case .locked: return "Your wallet is locked. Unlock it and try again."
-        case .badTransaction: return "The app sent a transaction this wallet could not read."
+        case .unknownAddress: return Loc.t("That address is not one of your wallets.")
+        case .hardwareUnsupported: return Loc.t("WalletConnect signing supports software wallets in this build; hardware support is coming.")
+        case .locked: return Loc.t("Your wallet is locked. Unlock it and try again.")
+        case .badTransaction: return Loc.t("The app sent a transaction this wallet could not read.")
         case .unsupportedChain(let chain): return String(format: Loc.t("This wallet has no network configured for %@. Add it under the Ethereum network settings, then try again."), "\(chain)")
         }
     }

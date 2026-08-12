@@ -66,7 +66,7 @@ final class SolanaTokenCatalog {
     @MainActor
     func refresh(catalogURL: String) async {
         guard let url = URL(string: catalogURL) else {
-            lastError = "Catalog URL malformed: \(catalogURL)"
+            lastError = String(format: Loc.t("Catalog URL malformed: %@"), "\(catalogURL)")
             LogStore.shared.warn("solana.tokens", "catalog URL malformed: \(catalogURL)")
             return
         }
@@ -77,12 +77,12 @@ final class SolanaTokenCatalog {
             request.timeoutInterval = 20
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else {
-                lastError = "No HTTP response from \(url.host ?? "?")."
+                lastError = String(format: Loc.t("No HTTP response from %@."), "\(url.host ?? "?")")
                 LogStore.shared.warn("solana.tokens", "no HTTP response from \(url.absoluteString)")
                 return
             }
             guard http.statusCode == 200 else {
-                lastError = "HTTP \(http.statusCode) from \(url.host ?? "?")."
+                lastError = String(format: Loc.t("HTTP %1$@ from %2$@."), "\(http.statusCode)", "\(url.host ?? "?")")
                 LogStore.shared.warn("solana.tokens", "catalog HTTP \(http.statusCode) from \(url.absoluteString)")
                 return
             }
@@ -104,7 +104,7 @@ final class SolanaTokenCatalog {
             persist(data: data)
             LogStore.shared.info("solana.tokens", "catalog refreshed: \(decoded.count) tokens from \(url.host ?? "?")")
         } catch {
-            lastError = "Refresh failed: \(error.localizedDescription)"
+            lastError = String(format: Loc.t("Refresh failed: %@"), "\(error.localizedDescription)")
             LogStore.shared.warn("solana.tokens", "catalog refresh failed: \(error.localizedDescription)")
         }
     }

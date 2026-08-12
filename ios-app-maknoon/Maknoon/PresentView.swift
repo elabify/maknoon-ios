@@ -8,6 +8,7 @@
 
 import SwiftUI
 import ElabifyCore
+import Foundation
 
 struct PresentAttributesView: View {
     let credential: Credential
@@ -294,8 +295,8 @@ struct PresentAttributesView: View {
                 } label: {
                     shareLabel(
                         icon: "paperplane.fill",
-                        title: "Send to \(req.verifierName ?? "verifier")",
-                        detail: "POST the signed presentation straight to the verifier's callback. They see the result instantly."
+                        title: String(format: Loc.t("Send to %@"), req.verifierName ?? Loc.t("verifier")),
+                        detail: Loc.t("POST the signed presentation straight to the verifier's callback. They see the result instantly.")
                     )
                 }
                 .disabled(working || workingShare == .callback)
@@ -308,8 +309,8 @@ struct PresentAttributesView: View {
             } label: {
                 shareLabel(
                     icon: "link",
-                    title: "Share via secure link",
-                    detail: "Uploads to a one-shot, 5-minute link and shows a small QR the verifier scans. Works for a full presentation, and across iPhone or web verifiers."
+                    title: Loc.t("Share via secure link"),
+                    detail: Loc.t("Uploads to a one-shot, 5-minute link and shows a small QR the verifier scans. Works for a full presentation, and across iPhone or web verifiers.")
                 )
             }
             Button {
@@ -320,22 +321,22 @@ struct PresentAttributesView: View {
             } label: {
                 shareLabel(
                     icon: "qrcode",
-                    title: "Show QR code",
-                    detail: "Rotating QR, fully offline with no server. Only practical for very small shares; a full presentation is too many frames to scan."
+                    title: Loc.t("Show QR code"),
+                    detail: Loc.t("Rotating QR, fully offline with no server. Only practical for very small shares; a full presentation is too many frames to scan.")
                 )
             }
             Button {
                 copyPresentation()
             } label: {
-                shareLabel(icon: "doc.on.clipboard", title: "Copy presentation",
-                           detail: "Paste into a verifier tool or curl.")
+                shareLabel(icon: "doc.on.clipboard", title: Loc.t("Copy presentation"),
+                           detail: Loc.t("Paste into a verifier tool or curl."))
             }
             Button {
                 callbackUrl = pendingRequest?.response.callbackUrl ?? callbackUrl
                 showCallbackPrompt = true
             } label: {
-                shareLabel(icon: "paperplane", title: "Send to URL…",
-                           detail: pendingRequest?.response.callbackUrl ?? "Paste any HTTPS verifier endpoint.")
+                shareLabel(icon: "paperplane", title: Loc.t("Send to URL…"),
+                           detail: pendingRequest?.response.callbackUrl ?? Loc.t("Paste any HTTPS verifier endpoint."))
             }
         } header: {
             Text("Share")
@@ -442,7 +443,7 @@ struct PresentAttributesView: View {
         guard let url = URL(string: trimmed),
               let scheme = url.scheme?.lowercased(),
               scheme == "http" || scheme == "https" else {
-            callbackError = "Invalid URL, expected http(s)://…"
+            callbackError = Loc.t("Invalid URL, expected http(s)://…")
             return
         }
         workingShare = .callback
@@ -475,7 +476,7 @@ struct PresentAttributesView: View {
     private func recordHistory(presentation: Presentation, via channel: String) {
         let verifierDid = presentation.verifierRequest?.verifierDid ?? "did:elabify:open"
         let verifierName = presentation.verifierRequest?.verifierName
-        let label = verifierName ?? "Open share (\(channel))"
+        let label = verifierName ?? String(format: Loc.t("Open share (%@)"), channel)
         VerifierHistory.record(
             verifierDid: verifierDid,
             verifierName: verifierName,

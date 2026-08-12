@@ -667,15 +667,15 @@ struct PassportCardDetailView: View {
         // can, advertising the gap is misleading (possession is not ownership).
         // Confirming the holder is the verifier's responsibility. ADR-0069.
         return [
-            ("Chip signature valid", sigValid),
-            ("Data traces to a national passport authority", tracesAuthority),
+            (Loc.t("Chip signature valid"), sigValid),
+            (Loc.t("Data traces to a national passport authority"), tracesAuthority),
         ]
     }
 
     @ViewBuilder
     private func chipFactsPopover(_ doc: IDDocument) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("What was checked").font(.subheadline.weight(.semibold))
+            Text(Loc.t("What was checked")).font(.subheadline.weight(.semibold))
             ForEach(Array(chipFacts(doc).enumerated()), id: \.offset) { _, fact in
                 HStack(alignment: .top, spacing: 8) {
                     Image(systemName: fact.state == .ok

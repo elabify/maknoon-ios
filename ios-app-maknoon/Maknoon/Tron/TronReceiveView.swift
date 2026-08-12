@@ -133,7 +133,7 @@ struct TronReceiveView: View {
         loading = true
         defer { loading = false }
         guard let descriptor, let sandwich = store.sandwich else {
-            error = "Wallet not found or identity locked."
+            error = Loc.t("Wallet not found or identity locked.")
             return
         }
         let net = store.tronWalletStore.activeNetwork(for: walletId)
@@ -146,7 +146,7 @@ struct TronReceiveView: View {
         )
         do {
             self.address = try await wallet.resolvedAddress(
-                biometricReason: "Show receive address for \(descriptor.label)"
+                biometricReason: String(format: Loc.t("Show receive address for %@"), "\(descriptor.label)")
             )
         } catch {
             self.error = (error as? LocalizedError)?.errorDescription ?? "\(error)"

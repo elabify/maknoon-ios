@@ -54,15 +54,15 @@ struct DeviceDetailView: View {
                 Text("Device no longer registered.").foregroundStyle(.secondary)
             }
         }
-        .navigationTitle(device?.label ?? "Device")
+        .navigationTitle(device?.label ?? Loc.t("Device"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if let dev = device { renameDraft = dev.label }
         }
         .sheet(isPresented: $showYubiKeyPINPrompt) {
             PINEntrySheet(
-                title: "YubiKey PIN",
-                message: "If your YubiKey has a FIDO2 PIN, enter it now. Leave blank if the key has no PIN (it will register as a tap-only key).",
+                title: Loc.t("YubiKey PIN"),
+                message: Loc.t("If your YubiKey has a FIDO2 PIN, enter it now. Leave blank if the key has no PIN (it will register as a tap-only key)."),
                 pin: $yubiKeyPin,
                 onSubmit: {
                     if let dev = device {
@@ -241,15 +241,15 @@ struct DeviceDetailView: View {
             // entitlement (and the External Accessory protocol for
             // USB-C), which both require the paid Apple Developer
             // Program.
-            return "YubiKey enrollment uses NFC or USB-C and requires the paid Apple Developer Program for NFC reader and accessory entitlements. On a free Personal Team sideload this step surfaces a clear entitlement-missing error."
+            return Loc.t("YubiKey enrollment uses NFC or USB-C and requires the paid Apple Developer Program for NFC reader and accessory entitlements. On a free Personal Team sideload this step surfaces a clear entitlement-missing error.")
         case .ledger, .trezor:
             // BLE-driven FIDO2 enrollment doesn't need any of those
             // entitlements. The codepath is implemented over the
             // device's existing BLE transport; it's currently a
             // skeleton pending hardware iteration.
-            return "Enrollment runs over the device's existing Bluetooth transport. No additional iOS entitlements are required."
+            return Loc.t("Enrollment runs over the device's existing Bluetooth transport. No additional iOS entitlements are required.")
         case .seedsigner:
-            return "SeedSigner is Bitcoin-only and cannot be a second factor. Use a Ledger or YubiKey to protect your wallet."
+            return Loc.t("SeedSigner is Bitcoin-only and cannot be a second factor. Use a Ledger or YubiKey to protect your wallet.")
         }
     }
 
@@ -321,9 +321,9 @@ struct DeviceDetailView: View {
         case .trezor:
             return Loc.t("Confirm the wrap signature on your Trezor's touchscreen. The device times out after ~30s of no input.")
         case .yubikey:
-            return "Tap the YubiKey when it flashes. iOS holds the NFC session open for ~60s."
+            return Loc.t("Tap the YubiKey when it flashes. iOS holds the NFC session open for ~60s.")
         case .seedsigner:
-            return "SeedSigner is Bitcoin-only and never enrolls as a second factor."
+            return Loc.t("SeedSigner is Bitcoin-only and never enrolls as a second factor.")
         }
     }
 
@@ -348,13 +348,13 @@ struct DeviceDetailView: View {
     private func promotionPrompt(for kind: DeviceKind) -> String {
         switch kind {
         case .yubikey:
-            return "Add this YubiKey as a second factor. Tap the YubiKey to the top of the iPhone when iOS shows the NFC sheet. Maknoon enrolls a FIDO2 credential and derives a deterministic ECDSA-based wrap key so the YubiKey can re-protect your recovery phrase. NFC tap only takes a second."
+            return Loc.t("Add this YubiKey as a second factor. Tap the YubiKey to the top of the iPhone when iOS shows the NFC sheet. Maknoon enrolls a FIDO2 credential and derives a deterministic ECDSA-based wrap key so the YubiKey can re-protect your recovery phrase. NFC tap only takes a second.")
         case .ledger:
             return Loc.t("Add this Ledger as a second factor. Unlock the Ledger and open the ETHEREUM app on the device, then tap Add. Maknoon will reconnect over BLE, confirm the same serial, and sign a one-time wrap challenge whose deterministic signature derives the AES key that seals your BIP39 entropy. Confirm the prompt on the device.")
         case .trezor:
             return Loc.t("Add this Trezor as a second factor. Unlock the device and confirm the wrap signature on-screen.")
         case .seedsigner:
-            return "SeedSigner is Bitcoin-only and cannot be a second factor."
+            return Loc.t("SeedSigner is Bitcoin-only and cannot be a second factor.")
         }
     }
 
@@ -435,7 +435,7 @@ struct DeviceDetailView: View {
                 let sig = try await hardware.signMessage(challenge)
                 secret = SecondFactorSignature.secret(fromSignature: sig)
             case .seedsigner:
-                throw HardwareWalletError.transport("SeedSigner is Bitcoin-only and cannot be a second factor.")
+                throw HardwareWalletError.transport(Loc.t("SeedSigner is Bitcoin-only and cannot be a second factor."))
             }
 
             let seal = try IdentitySandwich.sealForSecondFactorEnroll(
@@ -487,7 +487,7 @@ struct DeviceDetailView: View {
             // 2FA on but nothing to recover the CEK with (the clean-cut
             // migration state). Cannot add a device here; the user must
             // restore from backup first.
-            throw IdentityWrapError.sealFailed("Your existing security key enrollment is from an older version. Restore from your encrypted backup, then add this device.")
+            throw IdentityWrapError.sealFailed(Loc.t("Your existing security key enrollment is from an older version. Restore from your encrypted backup, then add this device."))
         }
         let deviceSalt = bytesFromHexLocal(saltHex)
         let secret: Data
@@ -510,7 +510,7 @@ struct DeviceDetailView: View {
             let sig = try await hardware.signMessage(challenge)
             secret = SecondFactorSignature.secret(fromSignature: sig)
         case .seedsigner:
-            throw HardwareWalletError.transport("SeedSigner cannot recover the second factor.")
+            throw HardwareWalletError.transport(Loc.t("SeedSigner cannot recover the second factor."))
         }
         return try IdentitySandwich.recoverCek(device: authorizer, secret: secret)
     }

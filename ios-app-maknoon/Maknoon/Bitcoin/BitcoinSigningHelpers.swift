@@ -25,7 +25,7 @@ enum BitcoinSigningHelpers {
             sandwich: sandwich,
             account: account,
             network: network,
-            biometricReason: "Authorize Bitcoin send"
+            biometricReason: Loc.t("Authorize Bitcoin send")
         )
         let psbt = try Psbt(psbtBase64: unsignedBase64)
         // `trustWitnessUtxo: true` is required when the PSBT only

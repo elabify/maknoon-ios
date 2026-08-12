@@ -3,6 +3,7 @@
 // EthereumTokenStore. Used from the EthereumWalletView's tokens
 // section "+" affordance.
 
+import Foundation
 import SwiftUI
 
 struct EthereumAddTokenSheet: View {
@@ -108,7 +109,7 @@ struct EthereumAddTokenSheet: View {
         do {
             let meta = try await wallet.probeTokenMetadata(contract: contract, rpcURL: rpcURL)
             guard let meta else {
-                lastError = "Contract did not respond to symbol() or decimals(). Check the address and network, or this contract may not be a standard ERC-20."
+                lastError = Loc.t("Contract did not respond to symbol() or decimals(). Check the address and network, or this contract may not be a standard ERC-20.")
                 loading = false
                 return
             }
@@ -116,7 +117,7 @@ struct EthereumAddTokenSheet: View {
             probedDecimals = meta.decimals
             if probedName.isEmpty { probedName = meta.symbol }
         } catch {
-            lastError = (error as? LocalizedError)?.errorDescription ?? "Probe failed: \(error)"
+            lastError = (error as? LocalizedError)?.errorDescription ?? String(format: Loc.t("Probe failed: %@"), "\(error)")
         }
         loading = false
     }
@@ -153,7 +154,7 @@ struct EthereumAddTokenSheet: View {
                 probedDecimals = meta.decimals
                 if probedName.isEmpty { probedName = meta.name }
             } else {
-                lastError = "Contract did not respond to symbol() or decimals() on \(network.displayName). Check the network and address, or use Retry probe."
+                lastError = String(format: Loc.t("Contract did not respond to symbol() or decimals() on %@. Check the network and address, or use Retry probe."), "\(network.displayName)")
             }
         }
     }

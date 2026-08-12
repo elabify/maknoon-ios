@@ -67,7 +67,7 @@ struct MiniAppPaymentSheet: View {
     let onCancel: () -> Void
 
     @State private var baseline: Decimal?
-    @State private var status: String = "Waiting for payment…"
+    @State private var status: String = Loc.t("Waiting for payment…")
     @State private var watching = true
     @State private var bolt11: String?          // lightning invoice once created
     @State private var lnError: String?         // lightning invoice-creation error
@@ -219,7 +219,7 @@ struct MiniAppPaymentSheet: View {
         guard let account = lightningAccount,
               let pw = (try? store.lightningAccountStore.password(for: account.id)) ?? nil else {
             watching = false
-            lnError = "No Lightning account. Add one in Maknoon, then retry."
+            lnError = Loc.t("No Lightning account. Add one in Maknoon, then retry.")
             status = lnError!
             return false
         }
@@ -227,11 +227,12 @@ struct MiniAppPaymentSheet: View {
         do {
             let pr = try await LNDHubClient(account: account, password: pw).addInvoice(amountSat: sats, memo: request.appTitle)
             bolt11 = pr
-            status = "Waiting for payment to \(account.label)…"
+            status = String(format: Loc.t("Waiting for payment to %@…"), "\(account.label)")
             return true
         } catch {
             watching = false
-            lnError = "Could not create invoice on \(account.label): \((error as? LocalizedError)?.errorDescription ?? "\(error)")"
+            lnError = String(format: Loc.t("Could not create invoice on %1$@: %2$@"),
+                             "\(account.label)", "\((error as? LocalizedError)?.errorDescription ?? "\(error)")")
             status = lnError!
             return false
         }
@@ -243,7 +244,7 @@ struct MiniAppPaymentSheet: View {
     private func handleWithdraw(_ scanned: String) async {
         guard let account = lightningAccount,
               let pw = (try? store.lightningAccountStore.password(for: account.id)) ?? nil else {
-            lnError = "No Lightning account to receive into."; status = lnError!; return
+            lnError = Loc.t("No Lightning account to receive into."); status = lnError!; return
         }
         let sats = (request.amount as NSDecimalNumber).int64Value
         do {
@@ -251,16 +252,18 @@ struct MiniAppPaymentSheet: View {
             let w = try await LNURL.fetchWithdrawRequest(url)
             let msat = sats * 1000
             guard msat >= w.minWithdrawable && msat <= w.maxWithdrawable else {
-                lnError = "Voucher allows \(w.minWithdrawable / 1000)-\(w.maxWithdrawable / 1000) sat, need \(sats)."
+                lnError = String(format: Loc.t("Voucher allows %1$@-%2$@ sat, need %3$@."),
+                                 "\(w.minWithdrawable / 1000)", "\(w.maxWithdrawable / 1000)", "\(sats)")
                 status = lnError!; return
             }
             let client = LNDHubClient(account: account, password: pw)
             let invoice = try await client.addInvoice(amountSat: sats, memo: request.appTitle)
             try await LNURL.submitWithdraw(w, bolt11: invoice)
-            status = "Voucher accepted, waiting for settlement to \(account.label)…"
+            status = String(format: Loc.t("Voucher accepted, waiting for settlement to %@…"), "\(account.label)")
             // The balance watcher (already running) resolves on receipt.
         } catch {
-            lnError = "Could not pull from voucher: \((error as? LocalizedError)?.errorDescription ?? "\(error)")"
+            lnError = String(format: Loc.t("Could not pull from voucher: %@"),
+                             "\((error as? LocalizedError)?.errorDescription ?? "\(error)")")
             status = lnError!
         }
     }
@@ -283,7 +286,7 @@ struct MiniAppPaymentSheet: View {
             let base = baseline ?? now
             if now - base >= request.amount {
                 watching = false
-                status = "Payment received"
+                status = Loc.t("Payment received")
                 onResolve(nil, bolt11, nowSec())
                 return
             }

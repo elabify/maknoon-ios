@@ -130,11 +130,11 @@ struct CustomNetworkEditorSheet: View {
 
     private func save() {
         guard let chainId = UInt64(chainIdString), chainId > 0 else {
-            error = "Chain ID must be a positive integer."
+            error = Loc.t("Chain ID must be a positive integer.")
             return
         }
         guard URL(string: rpcURL) != nil else {
-            error = "RPC URL is not a valid URL."
+            error = Loc.t("RPC URL is not a valid URL.")
             return
         }
         let network = CustomEthereumNetwork(

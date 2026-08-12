@@ -153,7 +153,7 @@ struct VerifyOtherSheet: View {
     }
 
     private func noQRFound() {
-        phase = .rejected(reason: "No QR code found in that image. Note: multi-frame / rotating QR can't be read from a still photo, use the live camera for those.")
+        phase = .rejected(reason: Loc.t("No QR code found in that image. Note: multi-frame / rotating QR can't be read from a still photo, use the live camera for those."))
     }
 
     private var cameraDeniedView: some View {
@@ -265,7 +265,7 @@ struct VerifyOtherSheet: View {
                     kv("Issuer", p.header.iss)
                     kv("Schema", SchemaPalette.forSchema(p.header.schema).humanLabel)
                     kv("CID", p.header.cid)
-                } label: { groupLabel("Credential", .neutral) }
+                } label: { groupLabel(Loc.t("Credential"), .neutral) }
             }
             Section {
                 DisclosureGroup {
@@ -456,14 +456,14 @@ struct VerifyOtherSheet: View {
             case .keyAlignmentFailure, .integrityFailure, .expiredRevoked:
                 HStack(alignment: .top, spacing: 8) {
                     Image(systemName: "xmark.shield.fill").foregroundStyle(.red)
-                    Text(h.detail ?? "Issuer certificate does not match the DID")
+                    Text(h.detail ?? Loc.t("Issuer certificate does not match the DID"))
                         .font(.callout).foregroundStyle(.red)
                 }
             case .noEndorsement:
                 Text("This issuer publishes no X.509 organisational certificate.")
                     .font(.callout).foregroundStyle(.secondary)
             case .notResolvable:
-                Text(h.detail ?? "Issuer identity could not be resolved.")
+                Text(h.detail ?? Loc.t("Issuer identity could not be resolved."))
                     .font(.callout).foregroundStyle(.secondary)
             }
         } else {
@@ -510,24 +510,24 @@ struct VerifyOtherSheet: View {
     /// reference is confirmed, with that caveat spelled out.
     private func badgeOverallStatus() -> (icon: String, color: Color, title: String, summary: String) {
         guard let oc = onChain else {
-            return ("hourglass", .gray, "Checking on-chain…", "Confirming the reference against the chain.")
+            return ("hourglass", .gray, Loc.t("Checking on-chain…"), Loc.t("Confirming the reference against the chain."))
         }
         if !oc.reachedChain {
-            return ("wifi.slash", .orange, "Reference (offline)",
-                    "Couldn't reach the chain to confirm this reference. Tap Scan another to retry.")
+            return ("wifi.slash", .orange, Loc.t("Reference (offline)"),
+                    Loc.t("Couldn't reach the chain to confirm this reference. Tap Scan another to retry."))
         }
         if let failReason = firstOnChainFailure(oc) {
-            return ("exclamationmark.shield.fill", .red, "Verification failed", failReason)
+            return ("exclamationmark.shield.fill", .red, Loc.t("Verification failed"), failReason)
         }
         let corePass = oc.issuerRegistered == .pass && oc.notRevoked == .pass && oc.rootCurrent == .pass
         if corePass {
-            var summary = "Registered issuer, not revoked, current root, confirmed on-chain. Full signature check needs the complete credential."
+            var summary = Loc.t("Registered issuer, not revoked, current root, confirmed on-chain. Full signature check needs the complete credential.")
             if havid?.state == .crossEndorsed {
-                summary = "Registered issuer, not revoked, current root. Issuer certificate matches its DID. Full signature check needs the complete credential."
+                summary = Loc.t("Registered issuer, not revoked, current root. Issuer certificate matches its DID. Full signature check needs the complete credential.")
             }
-            return ("checkmark.seal.fill", .green, "Reference verified on-chain", summary)
+            return ("checkmark.seal.fill", .green, Loc.t("Reference verified on-chain"), summary)
         }
-        return ("checkmark.shield", .orange, "Reference verified, with limits", limitsSummary(oc))
+        return ("checkmark.shield", .orange, Loc.t("Reference verified, with limits"), limitsSummary(oc))
     }
 
     /// On-chain section glyph for a badge: core issuer-assurance (no headerSig).
@@ -546,39 +546,39 @@ struct VerifyOtherSheet: View {
     /// when everything passes it says "Fully verified" rather than "locally valid".
     private func overallStatus(_ p: Presentation, _ v: LocalVerdict) -> (icon: String, color: Color, title: String, summary: String) {
         if v.decision == "DENY" {
-            return ("xmark.shield.fill", .red, "Not valid", v.summary)
+            return ("xmark.shield.fill", .red, Loc.t("Not valid"), v.summary)
         }
         if v.decision == "SELF_ATTESTED" {
             switch appAttestResult(p) {
             case .pass:
-                return ("checkmark.seal.fill", .green, "Self-issued (app-verified)",
-                        "Self-issued by the holder, no third-party issuer. This device's app is genuine.")
+                return ("checkmark.seal.fill", .green, Loc.t("Self-issued (app-verified)"),
+                        Loc.t("Self-issued by the holder, no third-party issuer. This device's app is genuine."))
             default:
-                return ("person.crop.circle.badge.exclamationmark", .orange, "Self-issued",
-                        "Self-issued by the holder, no third-party issuer.")
+                return ("person.crop.circle.badge.exclamationmark", .orange, Loc.t("Self-issued"),
+                        Loc.t("Self-issued by the holder, no third-party issuer."))
             }
         }
         // Issuer-bound: the top line reflects the on-chain result this app performs.
         guard let oc = onChain else {
-            return ("hourglass", .gray, "Checking on-chain…",
-                    "Cryptographic checks passed. Confirming issuer registration, revocation, and root on-chain.")
+            return ("hourglass", .gray, Loc.t("Checking on-chain…"),
+                    Loc.t("Cryptographic checks passed. Confirming issuer registration, revocation, and root on-chain."))
         }
         if !oc.reachedChain {
-            return ("wifi.slash", .orange, "Valid on this phone (offline)",
-                    "Cryptographically valid, but the chain could not be reached to confirm the issuer. Tap retry below.")
+            return ("wifi.slash", .orange, Loc.t("Valid on this phone (offline)"),
+                    Loc.t("Cryptographically valid, but the chain could not be reached to confirm the issuer. Tap retry below."))
         }
         // A genuine on-chain FAILURE (revoked, unregistered, bad signature, stale
         // root) is red. A check we simply couldn't run (unknown, e.g. the
         // presentation carries no anchor for this network) is NOT a failure.
         if let failReason = firstOnChainFailure(oc) {
-            return ("exclamationmark.shield.fill", .red, "Verification failed", failReason)
+            return ("exclamationmark.shield.fill", .red, Loc.t("Verification failed"), failReason)
         }
         if oc.fullyVerified {
-            var summary = "Registered issuer, not revoked, current root, and issuer signature valid on-chain."
-            if havid?.state == .crossEndorsed { summary += " Issuer certificate matches its DID." }
-            return ("checkmark.seal.fill", .green, "Fully verified", summary)
+            var summary = Loc.t("Registered issuer, not revoked, current root, and issuer signature valid on-chain.")
+            if havid?.state == .crossEndorsed { summary += Loc.t(" Issuer certificate matches its DID.") }
+            return ("checkmark.seal.fill", .green, Loc.t("Fully verified"), summary)
         }
-        return ("checkmark.shield", .orange, "Verified, with limits", limitsSummary(oc))
+        return ("checkmark.shield", .orange, Loc.t("Verified, with limits"), limitsSummary(oc))
     }
 
     /// The first genuine on-chain failure reason, or nil when nothing FAILED
@@ -600,14 +600,18 @@ struct VerifyOtherSheet: View {
             if case .pass = t { confirmed.append(name) }
             else if case .unknown = t { couldNot.append(name) }
         }
-        note("registration", oc.issuerRegistered)
-        note("revocation", oc.notRevoked)
-        note("signature", oc.headerSigValid)
-        note("anchor freshness", oc.rootCurrent)
+        note(Loc.t("registration"), oc.issuerRegistered)
+        note(Loc.t("revocation"), oc.notRevoked)
+        note(Loc.t("signature"), oc.headerSigValid)
+        note(Loc.t("anchor freshness"), oc.rootCurrent)
         var s = ""
-        if !confirmed.isEmpty { s += "Confirmed on-chain: \(confirmed.joined(separator: ", ")). " }
-        if !couldNot.isEmpty { s += "Couldn't confirm: \(couldNot.joined(separator: ", "))." }
-        return s.isEmpty ? "Some on-chain checks couldn't be completed." : s
+        if !confirmed.isEmpty {
+            s += String(format: Loc.t("Confirmed on-chain: %@. "), confirmed.joined(separator: ", "))
+        }
+        if !couldNot.isEmpty {
+            s += String(format: Loc.t("Couldn't confirm: %@."), couldNot.joined(separator: ", "))
+        }
+        return s.isEmpty ? Loc.t("Some on-chain checks couldn't be completed.") : s
     }
 
     private func rejectedView(reason: String) -> some View {
@@ -733,7 +737,7 @@ struct VerifyOtherSheet: View {
                     phase = .verdict(presentation, verdict)
                     return
                 }
-                phase = .rejected(reason: "Frame stream reassembled but is not a Presentation")
+                phase = .rejected(reason: Loc.t("Frame stream reassembled but is not a Presentation"))
                 return
             }
             if let err = frames.lastError {
@@ -745,7 +749,7 @@ struct VerifyOtherSheet: View {
         }
 
         guard let data = trimmed.data(using: .utf8) else {
-            phase = .rejected(reason: "Could not read payload as text")
+            phase = .rejected(reason: Loc.t("Could not read payload as text"))
             return
         }
         // BadgePayload (small QR).
@@ -768,7 +772,7 @@ struct VerifyOtherSheet: View {
             phase = .verdict(presentation, verdict)
             return
         }
-        phase = .rejected(reason: "Unrecognised QR payload (badge, drop envelope, frame, or raw presentation expected)")
+        phase = .rejected(reason: Loc.t("Unrecognised QR payload (badge, drop envelope, frame, or raw presentation expected)"))
     }
 
     @MainActor
@@ -808,7 +812,7 @@ struct VerifyOtherSheet: View {
             let v = PresentationVerifier.verifyOffline(p)
             phase = .verdict(p, v)
         } catch {
-            phase = .rejected(reason: "Could not fetch drop: \(error)")
+            phase = .rejected(reason: String(format: Loc.t("Could not fetch drop: %@"), "\(error)"))
         }
     }
 

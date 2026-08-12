@@ -134,7 +134,7 @@ final class PoolAccessBridgeHandler: MiniAppNamespaceHandler {
             case .software(let account):
                 signature = try EthereumDescriptors.signTypedDataFromSandwich(
                     sandwich: sandwich, account: account, typedDataJSON: typedDataJSON,
-                    biometricReason: "Prove you control this wallet for pool access")
+                    biometricReason: Loc.t("Prove you control this wallet for pool access"))
             case .hardware(let deviceId, let account, _):
                 guard let device = store.devices.find(id: deviceId) else {
                     throw MiniAppBridgeError.unauthorized("the paired device for this wallet was not found")

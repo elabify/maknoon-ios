@@ -8,6 +8,7 @@
 // Hardware wallets surface the disabled hardware-not-implemented
 // path. Phase 2.1 will add Ledger SIGN_TRANSACTION over BLE.
 
+import Foundation
 import SwiftUI
 
 struct EthereumSendView: View {
@@ -145,7 +146,7 @@ struct EthereumSendView: View {
     }
 
     private var sendLabel: String {
-        "Send"
+        Loc.t("Send")
     }
 
     private var sendLabelInProgress: String {
@@ -226,7 +227,7 @@ struct EthereumSendView: View {
                     if let frame = try? JSONDecoder().decode(LocalFrameEnvelope.self, from: Data(scanned.utf8)),
                        frame.v == LocalFrameEnvelope.version {
                         // A Verify & Pay request, not a send target.
-                        ensError = "That's a Verify & Pay code. Use Wallet → Verify & Pay, not Send."
+                        ensError = Loc.t("That's a Verify & Pay code. Use Wallet → Verify & Pay, not Send.")
                     } else {
                         applyScannedOrPastedURI(scanned)
                     }
@@ -301,7 +302,7 @@ struct EthereumSendView: View {
     }
 
     private var walletLabel: String {
-        activeDescriptor?.label ?? "Ethereum wallet"
+        activeDescriptor?.label ?? Loc.t("Ethereum wallet")
     }
 
     /// Device kind label (e.g. "Ledger Nano X") for hardware-backed
@@ -436,7 +437,7 @@ struct EthereumSendView: View {
         }
         let url = store.ethereumSettings.effectiveENSRPCURL()
         guard let resolver = ENSResolver(rpcURLString: url) else {
-            ensError = "ENS gateway URL is invalid. Fix it in Settings → Networks → Ethereum."
+            ensError = Loc.t("ENS gateway URL is invalid. Fix it in Settings → Networks → Ethereum.")
             return
         }
         ensResolving = true
@@ -683,7 +684,7 @@ struct EthereumSendView: View {
     private var feeSection: some View {
         Section("Network fee") {
             Picker("Gas tier", selection: $selectedTier) {
-                ForEach(EthereumGasEstimator.Tier.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(EthereumGasEstimator.Tier.allCases) { Text($0.displayName).tag($0) }
             }
             .pickerStyle(.segmented)
 
@@ -827,7 +828,7 @@ struct EthereumSendView: View {
                 // Hardware sign succeeded; user needs to tap Broadcast
                 // to actually put the signed tx on chain. Matches the
                 // BTC / SOL / TRX two-step flow.
-                PulseBroadcastButton(title: "Broadcast transaction") {
+                PulseBroadcastButton(title: Loc.t("Broadcast transaction")) {
                     Task { await broadcastSigned() }
                 }
                 .disabled(submitting)
@@ -998,7 +999,7 @@ struct EthereumSendView: View {
         // user confirms the switch.
         if let want = parsed.chainId, want != activeNetwork.chainId {
             guard let targetID = EthereumChainResolver.networkID(for: want, store: store) else {
-                ensError = "That code is for chain \(want), which this wallet has no network for. Add it in Settings → Networks → Ethereum, then scan again."
+                ensError = String(format: Loc.t("That code is for chain %@, which this wallet has no network for. Add it in Settings → Networks → Ethereum, then scan again."), "\(want)")
                 return
             }
             let target = store.ethereumWalletStore.resolve(
@@ -1032,7 +1033,7 @@ struct EthereumSendView: View {
                 // rather than dead-ending: it probes the contract and offers
                 // adding it or sending a token the wallet already holds.
                 guard case .builtin = activeNetwork.networkID else {
-                    ensError = "Token payment codes are not supported on custom networks yet. This one asks for the contract at \(tc)."
+                    ensError = String(format: Loc.t("Token payment codes are not supported on custom networks yet. This one asks for the contract at %@."), "\(tc)")
                     return
                 }
                 pendingTokenRequest = ScannedTokenRequest(
@@ -1045,7 +1046,7 @@ struct EthereumSendView: View {
         }
         let r = parsed.recipient
         guard isValidAddress(r) || ENSResolver.looksLikeName(r) else {
-            ensError = "That QR isn't an Ethereum address."
+            ensError = Loc.t("That QR isn't an Ethereum address.")
             return
         }
         recipient = r
@@ -1074,7 +1075,11 @@ struct EthereumSendView: View {
         token = choice.token
         amountDenomination = choice.token.symbol
         if let from = choice.substitutedFrom {
-            substitutedTokenNote = "The code asked for \(from.symbol) at \(shortContract(from.contract)). You are sending \(choice.token.symbol) at \(shortContract(choice.token.contractAddress)). Confirm the payee accepts this contract."
+            substitutedTokenNote = String(
+                format: Loc.t("The code asked for %1$@ at %2$@. You are sending %3$@ at %4$@. Confirm the payee accepts this contract."),
+                "\(from.symbol)", "\(shortContract(from.contract))",
+                "\(choice.token.symbol)", "\(shortContract(choice.token.contractAddress))",
+            )
         } else {
             substitutedTokenNote = nil
         }
@@ -1096,7 +1101,7 @@ struct EthereumSendView: View {
         if isValidAddress(r) || ENSResolver.looksLikeName(r) {
             recipient = r
         } else {
-            ensError = "That QR isn't an Ethereum address."
+            ensError = Loc.t("That QR isn't an Ethereum address.")
         }
     }
 
@@ -1175,7 +1180,7 @@ struct EthereumSendView: View {
             let tiers = try await EthereumGasEstimator.estimate(rpcURL: rpcURL)
             estimates = Dictionary(uniqueKeysWithValues: tiers.map { ($0.tier, $0) })
         } catch {
-            lastError = "Gas estimation failed: \((error as? LocalizedError)?.errorDescription ?? "\(error)")"
+            lastError = String(format: Loc.t("Gas estimation failed: %@"), "\((error as? LocalizedError)?.errorDescription ?? "\(error)")")
         }
         loadingFees = false
     }
@@ -1190,7 +1195,7 @@ struct EthereumSendView: View {
         // button; this guards the programmatic path (and any state that
         // changed between enabling the button and this call).
         if tokenSendToContractBlocked {
-            lastError = "This address is a token contract. Sending tokens here would lose them permanently. Enter the recipient's wallet address."
+            lastError = Loc.t("This address is a token contract. Sending tokens here would lose them permanently. Enter the recipient's wallet address.")
             return
         }
 
@@ -1272,13 +1277,13 @@ struct EthereumSendView: View {
                 // Authorization invariant); refreshes the cache so the sign call
                 // below does not prompt again.
                 _ = try await sandwich.recoveryMaterialFresh(
-                    localizedReason: "Authorize \(network.displayName) \(promptVerb)"
+                    localizedReason: String(format: Loc.t("Authorize %1$@ %2$@"), "\(network.displayName)", "\(promptVerb)")
                 )
                 let rawTx = try EthereumDescriptors.signTransactionFromSandwich(
                     sandwich: sandwich,
                     account: account,
                     plan: plan,
-                    biometricReason: "Authorize \(network.displayName) \(promptVerb)",
+                    biometricReason: String(format: Loc.t("Authorize %1$@ %2$@"), "\(network.displayName)", "\(promptVerb)"),
                     expectedAddress: descriptor.address
                 )
                 // Software path: broadcast inline. The biometric
@@ -1306,10 +1311,10 @@ struct EthereumSendView: View {
                 // user tap Broadcast. Same pattern as BTC / SOL /
                 // TRX. The Broadcast button appears in `sendSection`.
                 signedRawTx = rawTx
-                status = "Signed. Tap Broadcast to send on chain."
+                status = Loc.t("Signed. Tap Broadcast to send on chain.")
             }
         } catch {
-            lastError = (error as? LocalizedError)?.errorDescription ?? "Send failed: \(error)"
+            lastError = (error as? LocalizedError)?.errorDescription ?? String(format: Loc.t("Send failed: %@"), "\(error)")
             // Leave signedRawTx as-is: if signing succeeded and only the
             // broadcast failed (software path), it stays populated so the
             // Broadcast button reappears for a re-push without re-signing. A
@@ -1343,7 +1348,7 @@ struct EthereumSendView: View {
             // resets if the user keeps the view open.
             signedRawTx = nil
         } catch {
-            lastError = (error as? LocalizedError)?.errorDescription ?? "Broadcast failed: \(error)"
+            lastError = (error as? LocalizedError)?.errorDescription ?? String(format: Loc.t("Broadcast failed: %@"), "\(error)")
         }
         submitting = false
     }
@@ -1365,7 +1370,7 @@ struct EthereumSendView: View {
         LogStore.shared.info("eth.send",
             "broadcast on \(network.displayName) (chain \(network.chainId)) tx=\(hash)")
         broadcastedTxHash = hash
-        status = "Broadcast. tx \(hash.prefix(10))…\(hash.suffix(6))"
+        status = String(format: Loc.t("Broadcast. tx %1$@…%2$@"), "\(hash.prefix(10))", "\(hash.suffix(6))")
         let senderAddr = descriptor.address ?? ""
         store.ethereumWalletStore.markPendingOutbound(
             senderWalletId: descriptor.id,

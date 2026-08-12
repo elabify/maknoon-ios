@@ -68,13 +68,13 @@ enum VerifierRequestValidator {
 
         // Cheap structural checks first.
         if request.v != 1 {
-            return Decision(request: request, tier: .unknown, isValid: false, reason: "Unsupported request version")
+            return Decision(request: request, tier: .unknown, isValid: false, reason: Loc.t("Unsupported request version"))
         }
         if nowSec > request.expiresAt {
-            return Decision(request: request, tier: .unknown, isValid: false, reason: "Request has expired")
+            return Decision(request: request, tier: .unknown, isValid: false, reason: Loc.t("Request has expired"))
         }
         guard let sigHex = request.signature else {
-            return Decision(request: request, tier: .unknown, isValid: false, reason: "Request is missing a signature")
+            return Decision(request: request, tier: .unknown, isValid: false, reason: Loc.t("Request is missing a signature"))
         }
 
         // Resolve the pubkey + tier.
@@ -93,12 +93,12 @@ enum VerifierRequestValidator {
                     request: request,
                     tier: .unknown,
                     isValid: false,
-                    reason: "Verifier DID not in registry"
+                    reason: Loc.t("Verifier DID not in registry")
                 )
             }
         }
         guard let pubkey, let sig = hexToData(sigHex) else {
-            return Decision(request: request, tier: tier, isValid: false, reason: "Malformed pubkey or signature hex")
+            return Decision(request: request, tier: tier, isValid: false, reason: Loc.t("Malformed pubkey or signature hex"))
         }
 
         // Canonicalize the request WITHOUT the signature field, byte-for-byte
@@ -110,7 +110,7 @@ enum VerifierRequestValidator {
             encoder.outputFormatting = []
             let raw = try encoder.encode(request)
             guard var obj = try JSONSerialization.jsonObject(with: raw) as? [String: Any] else {
-                return Decision(request: request, tier: tier, isValid: false, reason: "Could not re-canonicalize")
+                return Decision(request: request, tier: tier, isValid: false, reason: Loc.t("Could not re-canonicalize"))
             }
             obj.removeValue(forKey: "signature")
             let msgBytes = try canonicalize(obj)
@@ -119,7 +119,7 @@ enum VerifierRequestValidator {
                 request: request,
                 tier: tier,
                 isValid: ok,
-                reason: ok ? nil : "Signature does not validate"
+                reason: ok ? nil : Loc.t("Signature does not validate")
             )
         } catch {
             return Decision(request: request, tier: tier, isValid: false, reason: "\(error)")

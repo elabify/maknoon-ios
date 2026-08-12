@@ -29,20 +29,20 @@ enum CommerceRequestValidator {
         // 1. Authenticate the verifier request (signature + expiry + trust tier).
         guard let vrData = try? JSONEncoder().encode(request.verifierRequest),
               let vrJSON = String(data: vrData, encoding: .utf8) else {
-            return Result(ok: false, tier: .unknown, tierLabel: "Unverified", reason: "Malformed request.")
+            return Result(ok: false, tier: .unknown, tierLabel: Loc.t("Unverified"), reason: Loc.t("Malformed request."))
         }
         guard let decision = await VerifierRequestValidator.validate(
                 scannedJsonString: vrJSON, registryHost: registryHost, nowSec: nowSec),
               decision.isValid else {
-            return Result(ok: false, tier: .unknown, tierLabel: "Unverified",
-                          reason: "The merchant request signature is invalid or expired.")
+            return Result(ok: false, tier: .unknown, tierLabel: Loc.t("Unverified"),
+                          reason: Loc.t("The merchant request signature is invalid or expired."))
         }
         let tier: Tier
         let tierLabel: String
         switch decision.tier {
-        case .registered(let name): tier = .registered; tierLabel = "Verified: \(name)"
-        case .selfSigned:           tier = .selfSigned; tierLabel = "Self-signed merchant"
-        case .unknown:              tier = .unknown;    tierLabel = "Unverified merchant"
+        case .registered(let name): tier = .registered; tierLabel = String(format: Loc.t("Verified: %@"), "\(name)")
+        case .selfSigned:           tier = .selfSigned; tierLabel = Loc.t("Self-signed merchant")
+        case .unknown:              tier = .unknown;    tierLabel = Loc.t("Unverified merchant")
         }
 
         // 2. Verify merchantSig over paymentTerms against the verifier pubkey.
@@ -58,20 +58,20 @@ enum CommerceRequestValidator {
         }
         guard let pubHex = resolvedPubHex, let pub = Self.hex(pubHex),
               let sigHex = request.merchantSig, let sig = Self.hex(sigHex) else {
-            return Result(ok: false, tier: tier, tierLabel: tierLabel, reason: "Missing the merchant's payment signature.")
+            return Result(ok: false, tier: tier, tierLabel: tierLabel, reason: Loc.t("Missing the merchant's payment signature."))
         }
         do {
             let raw = try JSONEncoder().encode(request.paymentTerms)
             guard var obj = try JSONSerialization.jsonObject(with: raw) as? [String: Any] else {
-                return Result(ok: false, tier: tier, tierLabel: tierLabel, reason: "Could not read the payment terms.")
+                return Result(ok: false, tier: tier, tierLabel: tierLabel, reason: Loc.t("Could not read the payment terms."))
             }
             obj.removeValue(forKey: "signature")
             let msg = try canonicalize(obj)
             let valid = MLDSAClient.verify(publicKey: pub, signature: sig, message: msg)
             return Result(ok: valid, tier: tier, tierLabel: tierLabel,
-                          reason: valid ? nil : "The merchant's payment signature does not verify (possible tampering).")
+                          reason: valid ? nil : Loc.t("The merchant's payment signature does not verify (possible tampering)."))
         } catch {
-            return Result(ok: false, tier: tier, tierLabel: tierLabel, reason: "Could not verify the payment terms.")
+            return Result(ok: false, tier: tier, tierLabel: tierLabel, reason: Loc.t("Could not verify the payment terms."))
         }
     }
 

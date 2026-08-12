@@ -26,9 +26,9 @@ enum SolanaMessageSigningError: LocalizedError {
         case .identityRequired:
             return Loc.t("Unlock Maknoon first; signing needs your wallet's private key.")
         case .noWallet:
-            return "No active Solana wallet. Pick one in the Solana tab first."
+            return Loc.t("No active Solana wallet. Pick one in the Solana tab first.")
         case .trezorFirmwareUnsupported:
-            return "Your Trezor's firmware doesn't support Solana message signing yet. Update it in Trezor Suite, then try again."
+            return Loc.t("Your Trezor's firmware doesn't support Solana message signing yet. Update it in Trezor Suite, then try again.")
         case .signingFailed(let m):
             return m
         }
@@ -190,8 +190,8 @@ struct SolanaSignMessageSheet: View {
                     }
                     if let signature, let signedAddress {
                         VStack(alignment: .leading, spacing: 8) {
-                            labeledCopyable("Address", signedAddress)
-                            labeledCopyable("Signature", signature)
+                            labeledCopyable(Loc.t("Address"), signedAddress)
+                            labeledCopyable(Loc.t("Signature"), signature)
                         }
                     }
                 }
@@ -273,13 +273,13 @@ struct SolanaSignMessageSheet: View {
                 // Authorization invariant); refreshes the cache so the sign call
                 // below does not prompt again.
                 _ = try await sandwich.recoveryMaterialFresh(
-                    localizedReason: "Sign a message with your Solana wallet"
+                    localizedReason: Loc.t("Sign a message with your Solana wallet")
                 )
                 let result = try SolanaMessageSigning.sign(
                     message: message,
                     account: account,
                     sandwich: sandwich,
-                    biometricReason: "Sign a message with your Solana wallet"
+                    biometricReason: Loc.t("Sign a message with your Solana wallet")
                 )
                 signedAddress = result.address
                 signature = result.signature

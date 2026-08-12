@@ -62,7 +62,7 @@ struct HavidVerifier {
     func verify(header: CredentialHeader, headerSig: String, candidateBaseURLs: [URL]) async -> HavidResult {
         guard let headerBytes = Self.canonicalHeaderBytes(header),
               let sigData = Self.hexData(headerSig) else {
-            return HavidResult(state: .notResolvable, detail: "Malformed credential header")
+            return HavidResult(state: .notResolvable, detail: Loc.t("Malformed credential header"))
         }
         // DID -> cert binding: the doc key must ALSO have signed this credential's
         // header. Proves the endorsing key is the key that signed the credential.
@@ -101,8 +101,8 @@ struct HavidVerifier {
         return HavidResult(
             state: .notResolvable,
             detail: sawIssuerDoc
-                ? "Issuer identity did not bind to this credential"
-                : "Could not reach the issuer's published identity"
+                ? Loc.t("Issuer identity did not bind to this credential")
+                : Loc.t("Could not reach the issuer's published identity")
         )
     }
 
@@ -112,25 +112,25 @@ struct HavidVerifier {
         guard let havid = doc.havid, let leafB64 = havid.x5c.first,
               let leafDER = Data(base64Encoded: leafB64) else {
             return HavidResult(state: .noEndorsement,
-                               detail: "Issuer publishes no X.509 cross-endorsement")
+                               detail: Loc.t("Issuer publishes no X.509 cross-endorsement"))
         }
         let fp = SHA256.hash(data: leafDER).map { String(format: "%02x", $0) }.joined()
         if fp != havid.certFingerprintSha256.lowercased() {
-            return HavidResult(state: .integrityFailure, detail: "Leaf certificate fingerprint mismatch")
+            return HavidResult(state: .integrityFailure, detail: Loc.t("Leaf certificate fingerprint mismatch"))
         }
         guard let cert = MinimalX509(der: leafDER) else {
-            return HavidResult(state: .integrityFailure, detail: "Leaf certificate could not be parsed")
+            return HavidResult(state: .integrityFailure, detail: Loc.t("Leaf certificate could not be parsed"))
         }
         if !cert.sanURIs.contains(did) {
             return HavidResult(state: .keyAlignmentFailure,
-                               detail: "Certificate SAN does not carry \(did)",
+                               detail: String(format: Loc.t("Certificate SAN does not carry %@"), "\(did)"),
                                subject: cert.subjectCN)
         }
         if let (notBefore, notAfter) = cert.validity {
             let now = Date()
             if now < notBefore || now > notAfter {
                 return HavidResult(state: .expiredRevoked,
-                                   detail: "Certificate is outside its validity window",
+                                   detail: Loc.t("Certificate is outside its validity window"),
                                    subject: cert.subjectCN)
             }
         }

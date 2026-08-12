@@ -34,7 +34,7 @@ struct WalletConnectView: View {
         guard let data = try? await item.loadTransferable(type: Data.self),
               let code = Self.decodeQRString(from: data) else {
             showScanner = false
-            wc.lastError = "No WalletConnect QR code was found in that image."
+            wc.lastError = Loc.t("No WalletConnect QR code was found in that image.")
             return
         }
         showScanner = false

@@ -14,7 +14,7 @@ struct MiniAppCommerceSheet: View {
     let onCancel: () -> Void
 
     @State private var qr: UIImage?
-    @State private var status = "Preparing…"
+    @State private var status = Loc.t("Preparing…")
     @State private var requestId: String?
     /// expiresAt (unix s) of the request currently on screen; drives the
     /// countdown. The QR auto-rotates (re-mints a fresh request) on expiry.
@@ -87,7 +87,7 @@ struct MiniAppCommerceSheet: View {
             do {
                 id = try await CommerceTransport.hostRequest(baseURL: base, commerce)
             } catch {
-                status = "Couldn't reach the server. Check connectivity and try again."
+                status = Loc.t("Couldn't reach the server. Check connectivity and try again.")
                 return
             }
             requestId = id
@@ -95,7 +95,7 @@ struct MiniAppCommerceSheet: View {
             remaining = max(0, Int(activeExpiresAt - Int64(Date().timeIntervalSince1970)))
             let url = base.appendingPathComponent("/v1/commerce-request/\(id)").absoluteString
             qr = BadgeQR.render(Data(url.utf8), scale: 7)
-            status = "Waiting for the customer to confirm…"
+            status = Loc.t("Waiting for the customer to confirm…")
 
             // 2. Poll until the holder responds OR the request expires.
             var expired = false
@@ -112,16 +112,16 @@ struct MiniAppCommerceSheet: View {
                     let resp = try CommerceSeal.open(env, keypair: keypair, as: CommerceServerResponse.self)
                     finish(resp, commerce: commerce)
                 } catch {
-                    status = "Received a response but couldn't decrypt it. Ask the customer to try again."
+                    status = Loc.t("Received a response but couldn't decrypt it. Ask the customer to try again.")
                 }
                 return
             }
 
             // 3. Expired with no response -> re-mint a fresh request + keypair.
             guard expired, !Task.isCancelled else { return }
-            status = "Refreshing code…"
+            status = Loc.t("Refreshing code…")
             guard let rebuilt = try? await rebuild(from: commerce) else {
-                status = "This code expired. Tap Cancel and charge again."
+                status = Loc.t("This code expired. Tap Cancel and charge again.")
                 return
             }
             commerce = rebuilt.request

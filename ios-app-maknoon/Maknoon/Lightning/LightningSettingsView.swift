@@ -78,7 +78,7 @@ struct LightningSettingsView: View {
     private func rowSubtitle(_ a: LightningAccount) -> String {
         let host = URL(string: a.serverURL)?.host ?? a.serverURL
         var parts = ["\(a.username)@\(host)"]
-        if a.allowInsecureTLS { parts.append("insecure TLS") }
+        if a.allowInsecureTLS { parts.append(Loc.t("insecure TLS")) }
         return parts.joined(separator: " · ")
     }
 }

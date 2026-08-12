@@ -236,8 +236,8 @@ struct BitcoinSignMessageSheet: View {
                     }
                     if let signature, let signedAddress {
                         VStack(alignment: .leading, spacing: 8) {
-                            labeledCopyable("Address", signedAddress)
-                            labeledCopyable("Signature", signature)
+                            labeledCopyable(Loc.t("Address"), signedAddress)
+                            labeledCopyable(Loc.t("Signature"), signature)
                         }
                     }
                 }
@@ -326,7 +326,7 @@ struct BitcoinSignMessageSheet: View {
                 // Authorization invariant); refreshes the cache so the sign call
                 // below does not prompt again.
                 _ = try await sandwich.recoveryMaterialFresh(
-                    localizedReason: "Sign a message with your Bitcoin wallet"
+                    localizedReason: Loc.t("Sign a message with your Bitcoin wallet")
                 )
                 let result = try BitcoinMessageSigning.sign(
                     message: message,
@@ -334,7 +334,7 @@ struct BitcoinSignMessageSheet: View {
                     scriptType: scriptType,
                     network: w.network,
                     sandwich: sandwich,
-                    biometricReason: "Sign a message with your Bitcoin wallet"
+                    biometricReason: Loc.t("Sign a message with your Bitcoin wallet")
                 )
                 signedAddress = result.address
                 signature = result.signature

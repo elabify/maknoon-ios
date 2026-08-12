@@ -183,7 +183,7 @@ final class Web3BridgeHandler: MiniAppNamespaceHandler {
                 guard let sandwich = store.sandwich else { throw MiniAppBridgeError.unauthorized("wallet is locked") }
                 return try EthereumDescriptors.signPersonalMessageFromSandwich(
                     sandwich: sandwich, account: account, message: message,
-                    biometricReason: "Sign a message for \(appTitle)")
+                    biometricReason: String(format: Loc.t("Sign a message for %@"), "\(appTitle)"))
             case .hardware(let deviceId, _, _):
                 let device = try hardwareDevice(for: deviceId)
                 let hostPass = try await hardwareSignCoordinator.present(
@@ -258,7 +258,7 @@ final class Web3BridgeHandler: MiniAppNamespaceHandler {
                 guard let sandwich = store.sandwich else { throw MiniAppBridgeError.unauthorized("wallet is locked") }
                 signed = try EthereumDescriptors.signTransactionFromSandwich(
                     sandwich: sandwich, account: account, plan: plan,
-                    biometricReason: "Authorize sending from your wallet",
+                    biometricReason: Loc.t("Authorize sending from your wallet"),
                     expectedAddress: desc.address)
             case .hardware(let deviceId, _, _):
                 // Arbitrary contract calls (approve, swap) are blind-signed on the
@@ -345,7 +345,7 @@ final class Web3BridgeHandler: MiniAppNamespaceHandler {
                 guard let sandwich = store.sandwich else { throw MiniAppBridgeError.unauthorized("wallet is locked") }
                 return try EthereumDescriptors.signTypedDataFromSandwich(
                     sandwich: sandwich, account: account, typedDataJSON: json,
-                    biometricReason: "Sign typed data for \(appTitle)")
+                    biometricReason: String(format: Loc.t("Sign typed data for %@"), "\(appTitle)"))
             case .hardware(let deviceId, _, _):
                 let device = try hardwareDevice(for: deviceId)
                 let hostPass = try await hardwareSignCoordinator.present(

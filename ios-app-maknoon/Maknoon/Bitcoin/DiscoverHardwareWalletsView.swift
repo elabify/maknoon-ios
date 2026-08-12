@@ -277,12 +277,12 @@ struct DiscoverHardwareWalletsView: View {
                     // that template rather than aborting the sweep.
                     let xpub: String
                     do {
-                        progress.append("Reading account \(account) \(pathOverride ?? "BIP84")…")
+                        progress.append(String(format: Loc.t("Reading account %1$@ %2$@…"), "\(account)", pathOverride ?? "BIP84"))
                         xpub = try await client.getBitcoinAccountXpub(
                             account: account, networkCoinType: network.coinType
                         )
                     } catch {
-                        progress.append("Account \(account): \(pathOverride ?? "standard path") not supported, skipped")
+                        progress.append(String(format: Loc.t("Account %1$@: %2$@ not supported, skipped"), "\(account)", pathOverride ?? "standard path"))
                         continue
                     }
                     guard seenXpubs.insert(xpub).inserted else { continue }
@@ -309,7 +309,7 @@ struct DiscoverHardwareWalletsView: View {
                     try probe.applyUpdate(update: update)
                     let txCount = probe.transactions().count
                     let balanceSat = probe.balance().total.toSat()
-                    progress.append("  account \(account) \(pathOverride ?? "BIP84"): \(txCount) tx, \(balanceSat) sats")
+                    progress.append(String(format: Loc.t("  account %1$@ %2$@: %3$@ tx, %4$@ sats"), "\(account)", pathOverride ?? "BIP84", "\(txCount)", "\(balanceSat)"))
 
                     let d = Discovered(
                         account: account, xpub: xpub, fingerprint: fingerprint,
@@ -341,7 +341,7 @@ struct DiscoverHardwareWalletsView: View {
                 found.append(first)
                 selection.insert(first.id)
             }
-            progress.append("Stopped after \(Self.emptyAccountGapLimit) consecutive empty accounts.")
+            progress.append(String(format: Loc.t("Stopped after %@ consecutive empty accounts."), "\(Self.emptyAccountGapLimit)"))
         } catch {
             errorText = (error as? LocalizedError)?.errorDescription ?? "\(error)"
         }
@@ -364,7 +364,7 @@ struct DiscoverHardwareWalletsView: View {
                 return walletXpub == d.xpub
             }
             if let existing {
-                report.append("Account \(d.account) (\(network.displayName)), already labelled \"\(existing.label)\", skipped.")
+                report.append(String(format: Loc.t("Account %1$@ (%2$@), already labelled \"%3$@\", skipped."), "\(d.account)", "\(network.displayName)", "\(existing.label)"))
                 continue
             }
             // Relink-by-key (ADR-0033): if a wallet with this SAME xpub already
@@ -380,7 +380,7 @@ struct DiscoverHardwareWalletsView: View {
             if let orphan {
                 store.bitcoinWalletStore.relink(walletId: orphan.id, toDeviceId: device.id)
                 store.devices.addBitcoinWallet(deviceId: device.id, walletId: orphan.id)
-                report.append("Account \(d.account) (\(network.displayName)) re-linked to existing \"\(orphan.label)\".")
+                report.append(String(format: Loc.t("Account %1$@ (%2$@) re-linked to existing \"%3$@\"."), "\(d.account)", "\(network.displayName)", "\(orphan.label)"))
                 continue
             }
             let suffix = baseSuffix + (d.derivationPath != nil ? " (Custom path)" : "")
@@ -395,7 +395,7 @@ struct DiscoverHardwareWalletsView: View {
             )
             store.bitcoinWalletStore.add(descriptor, makeActive: false)
             store.devices.addBitcoinWallet(deviceId: device.id, walletId: descriptor.id)
-            report.append("Account \(d.account) (\(network.displayName)) added as \"\(label)\".")
+            report.append(String(format: Loc.t("Account %1$@ (%2$@) added as \"%3$@\"."), "\(d.account)", "\(network.displayName)", "\(label)"))
         }
         addReport = report
     }

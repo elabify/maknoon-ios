@@ -357,13 +357,13 @@ struct TronWalletView: View {
 
     private var actionButtons: some View {
         HStack(spacing: 12) {
-            actionButton("Send", systemImage: "arrow.up.right.circle.fill", enabled: address != nil) {
+            actionButton(Loc.t("Send"), systemImage: "arrow.up.right.circle.fill", enabled: address != nil) {
                 showSend = true
             }
-            actionButton("Receive", systemImage: "arrow.down.left.circle.fill", enabled: true) {
+            actionButton(Loc.t("Receive"), systemImage: "arrow.down.left.circle.fill", enabled: true) {
                 showReceive = true
             }
-            actionButton("Explorer", systemImage: "globe", enabled: address != nil) {
+            actionButton(Loc.t("Explorer"), systemImage: "globe", enabled: address != nil) {
                 openExplorer()
             }
         }

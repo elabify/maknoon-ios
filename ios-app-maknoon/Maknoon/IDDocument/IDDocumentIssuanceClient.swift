@@ -247,7 +247,7 @@ enum IDDocumentIssuanceClient {
         do {
             holderSig = try sandwich.signWithMaster(
                 packetIdBytes,
-                localizedReason: "Authorize identity credential issuance"
+                localizedReason: Loc.t("Authorize identity credential issuance")
             )
         } catch {
             throw IDDocumentIssuanceError.mldsaSignFailed(error.localizedDescription)

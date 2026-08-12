@@ -214,12 +214,12 @@ struct SolanaSendView: View {
         )
         do {
             let lamports = try await wallet.refreshBalance(
-                biometricReason: "Read \(descriptor.label) balance"
+                biometricReason: String(format: Loc.t("Read %@ balance"), "\(descriptor.label)")
             )
             nativeLamports = lamports
             if !availableTokens.isEmpty {
                 let holdings = (try? await wallet.tokenAccounts(
-                    biometricReason: "Read \(descriptor.label) token balances"
+                    biometricReason: String(format: Loc.t("Read %@ token balances"), "\(descriptor.label)")
                 )) ?? []
                 var balances: [String: UInt64] = [:]
                 for h in holdings where h.amount > 0 { balances[h.mint] = h.amount }
@@ -255,7 +255,7 @@ struct SolanaSendView: View {
     }
 
     private var walletLabel: String {
-        descriptor?.label ?? "Solana wallet"
+        descriptor?.label ?? Loc.t("Solana wallet")
     }
 
     private var walletSublabel: String? {
@@ -384,11 +384,12 @@ struct SolanaSendView: View {
         if let token = selectedToken {
             guard let raw = splTokenBalances[token.mint] else { return nil }
             let scaled = Double(raw) / pow(10.0, Double(token.decimals))
-            return String(format: "Available: %.\(token.decimals)f \(token.symbol)", scaled)
+            let scaledStr = String(format: "%.\(token.decimals)f", scaled)
+            return String(format: Loc.t("Available: %1$@ %2$@"), scaledStr, token.symbol)
         }
         guard let lamports = nativeLamports else { return nil }
         let sol = Double(lamports) / 1_000_000_000.0
-        return String(format: "Available: %.9f SOL", sol)
+        return String(format: Loc.t("Available: %@ SOL"), String(format: "%.9f", sol))
     }
 
     /// Native SOL leaves a small reserve (~0.001 SOL = 1M lamports)
@@ -451,18 +452,18 @@ struct SolanaSendView: View {
     private var reviewSection: some View {
         Section("Review") {
             ReviewRow(
-                label: "Network",
+                label: Loc.t("Network"),
                 value: activeNetwork.displayName,
                 highlightTint: .purple
             )
-            ReviewRow(label: "Pay to", value: shortAddress(recipient.isEmpty ? "-" : recipient))
+            ReviewRow(label: Loc.t("Pay to"), value: shortAddress(recipient.isEmpty ? "-" : recipient))
             ReviewRow(
-                label: "Amount",
+                label: Loc.t("Amount"),
                 value: reviewAmountLine,
                 subValue: reviewAmountFiatCaption
             )
             ReviewRow(
-                label: "Network fee",
+                label: Loc.t("Network fee"),
                 value: priorityFeeReviewValue
             )
         }
@@ -540,7 +541,7 @@ struct SolanaSendView: View {
                 Text("Signed. Tap Broadcast to send.")
                     .font(.callout.weight(.medium))
             }
-            PulseBroadcastButton(title: "Broadcast") {
+            PulseBroadcastButton(title: Loc.t("Broadcast")) {
                 Task { await broadcastNow() }
             }
             Text(broadcastExpiryHint)
@@ -613,7 +614,7 @@ struct SolanaSendView: View {
             f.minimumFractionDigits = 0
             f.maximumFractionDigits = selectedToken.map { Int($0.decimals) } ?? 9
             let nativeStr = f.string(from: NSDecimalNumber(value: nativeUnits)) ?? String(nativeUnits)
-            return "= \(nativeStr) \(nativeDenomTag)"
+            return String(format: Loc.t("= %1$@ %2$@"), nativeStr, nativeDenomTag)
         }
         guard let nativeUnits = parsedNativeUnits, nativeUnits > 0 else { return nil }
         return store.assetPrices.fiatCaption(
@@ -721,11 +722,11 @@ struct SolanaSendView: View {
     @MainActor
     private func signNow() async {
         guard let descriptor else {
-            lastError = "Wallet not found."
+            lastError = Loc.t("Wallet not found.")
             return
         }
         if !isHardware, store.sandwich == nil {
-            lastError = "Maknoon is locked. Unlock from the Identity tab and retry."
+            lastError = Loc.t("Maknoon is locked. Unlock from the Identity tab and retry.")
             return
         }
         lastError = nil
@@ -780,7 +781,7 @@ struct SolanaSendView: View {
                     }
                     // Fresh biometric before broadcast (ADR-0045); refreshes the
                     // cache so sendSPLToken below does not prompt again.
-                    _ = try await sandwich.recoveryMaterialFresh(localizedReason: "Authorize \(token.symbol) send")
+                    _ = try await sandwich.recoveryMaterialFresh(localizedReason: String(format: Loc.t("Authorize %@ send"), "\(token.symbol)"))
                     state = .broadcasting
                     let sig = try await wallet.sendSPLToken(
                         mint: token.mint,
@@ -788,7 +789,7 @@ struct SolanaSendView: View {
                         rawAmount: rawAmount,
                         recipient: recipient,
                         priorityFeeMicroLamports: priority,
-                        biometricReason: "Authorize \(token.symbol) send"
+                        biometricReason: String(format: Loc.t("Authorize %@ send"), "\(token.symbol)")
                     )
                     await markPendingAndPollForConfirmation(
                         signature: sig,
@@ -842,16 +843,16 @@ struct SolanaSendView: View {
                 // Fresh biometric / passcode before broadcast (ADR-0045
                 // Authorization invariant); refreshes the cache so sendSoftware
                 // below does not prompt again.
-                _ = try await sandwich.recoveryMaterialFresh(localizedReason: "Authorize Solana send")
+                _ = try await sandwich.recoveryMaterialFresh(localizedReason: Loc.t("Authorize Solana send"))
                 state = .broadcasting
                 let sig = try await wallet.sendSoftware(
                     recipient: recipient,
                     lamports: lamports,
                     priorityFeeMicroLamports: priority,
-                    biometricReason: "Authorize Solana send"
+                    biometricReason: Loc.t("Authorize Solana send")
                 )
                 let senderAddr = try? await wallet.resolvedAddress(
-                    biometricReason: "Mark sent tx as pending"
+                    biometricReason: Loc.t("Mark sent tx as pending")
                 )
                 await markPendingAndPollForConfirmation(
                     signature: sig,

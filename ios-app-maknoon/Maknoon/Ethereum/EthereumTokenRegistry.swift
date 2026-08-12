@@ -82,7 +82,7 @@ final class EthereumTokenRegistry {
     @MainActor
     func refresh(catalogURL: String) async {
         guard let url = URL(string: catalogURL) else {
-            lastError = "Catalog URL malformed: \(catalogURL)"
+            lastError = String(format: Loc.t("Catalog URL malformed: %@"), "\(catalogURL)")
             LogStore.shared.warn("ethereum.tokens", "catalog URL malformed: \(catalogURL)")
             return
         }
@@ -93,11 +93,11 @@ final class EthereumTokenRegistry {
             request.timeoutInterval = 20
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else {
-                lastError = "No HTTP response from \(url.host ?? "?")."
+                lastError = String(format: Loc.t("No HTTP response from %@."), "\(url.host ?? "?")")
                 return
             }
             guard http.statusCode == 200 else {
-                lastError = "HTTP \(http.statusCode) from \(url.host ?? "?")."
+                lastError = String(format: Loc.t("HTTP %1$@ from %2$@."), "\(http.statusCode)", "\(url.host ?? "?")")
                 LogStore.shared.warn("ethereum.tokens", "catalog HTTP \(http.statusCode) from \(url.absoluteString)")
                 return
             }
@@ -124,7 +124,7 @@ final class EthereumTokenRegistry {
                 "catalog refreshed: \(totalEntries) tokens across \(grouped.count) chains from \(url.host ?? "?")"
             )
         } catch {
-            lastError = "Refresh failed: \(error.localizedDescription)"
+            lastError = String(format: Loc.t("Refresh failed: %@"), "\(error.localizedDescription)")
             LogStore.shared.warn("ethereum.tokens", "catalog refresh failed: \(error.localizedDescription)")
         }
     }

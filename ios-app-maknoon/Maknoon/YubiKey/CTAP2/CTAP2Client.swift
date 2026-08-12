@@ -439,17 +439,17 @@ func userFacingYubiKeyMessage(for error: Error) -> String {
 
 private func friendlyCTAPStatus(_ code: UInt8) -> String? {
     switch code {
-    case 0x31: return "YubiKey PIN is incorrect."
-    case 0x32: return "YubiKey PIN is blocked. The key needs a FIDO2 reset to unblock."
-    case 0x33: return "YubiKey PIN authentication failed."
-    case 0x34: return "YubiKey PIN authentication is blocked."
-    case 0x35: return "This YubiKey has no FIDO2 PIN set. Set one in Yubico Authenticator first."
-    case 0x36: return "YubiKey requires its PIN for this operation."
-    case 0x19, 0x21: return "YubiKey didn't respond in time. Tap it again."
-    case 0x2E: return "No matching FIDO2 credential on this YubiKey."
-    case 0x27: return "The credential on this YubiKey doesn't match what Maknoon enrolled."
-    case 0x2B, 0x2C: return "YubiKey rejected the request (unsupported option)."
-    case 0x39: return "YubiKey rejected the request."
+    case 0x31: return Loc.t("YubiKey PIN is incorrect.")
+    case 0x32: return Loc.t("YubiKey PIN is blocked. The key needs a FIDO2 reset to unblock.")
+    case 0x33: return Loc.t("YubiKey PIN authentication failed.")
+    case 0x34: return Loc.t("YubiKey PIN authentication is blocked.")
+    case 0x35: return Loc.t("This YubiKey has no FIDO2 PIN set. Set one in Yubico Authenticator first.")
+    case 0x36: return Loc.t("YubiKey requires its PIN for this operation.")
+    case 0x19, 0x21: return Loc.t("YubiKey didn't respond in time. Tap it again.")
+    case 0x2E: return Loc.t("No matching FIDO2 credential on this YubiKey.")
+    case 0x27: return Loc.t("The credential on this YubiKey doesn't match what Maknoon enrolled.")
+    case 0x2B, 0x2C: return Loc.t("YubiKey rejected the request (unsupported option).")
+    case 0x39: return Loc.t("YubiKey rejected the request.")
     default:   return nil
     }
 }

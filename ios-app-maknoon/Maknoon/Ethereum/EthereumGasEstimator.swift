@@ -17,6 +17,11 @@ struct EthereumGasEstimator: Sendable {
         case standard = "Standard"
         case fast = "Fast"
         var id: String { rawValue }
+
+        /// Localized label for display. `rawValue` stays English and
+        /// stable (it's the Identifiable id); this is the only thing
+        /// views should render.
+        var displayName: String { Loc.t(rawValue) }
     }
 
     struct Estimate: Sendable, Equatable {

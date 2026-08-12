@@ -288,17 +288,30 @@ final class IDDocumentReader {
     #if MAKNOON_NFC
     /// Plain-language NFC sheet copy. Overrides the library defaults
     /// ("Authenticating with passport.....") with words a non-technical user
-    /// understands; returns nil to keep the library default (errors, success).
-    /// ADR-0069.
+    /// understands. ADR-0069.
+    ///
+    /// Every case a user actually reads is handled here. Returning nil hands
+    /// the sheet back to NFCPassportReader, whose strings are hardcoded English
+    /// in the package (`NFCViewDisplayMessage.swift`), so a nil is not a
+    /// neutral default: it ships English. That is how "Passport read
+    /// successfully" reached a user scanning a passport on a Japanese phone,
+    /// after the three progress messages above had already been localized.
     static func nfcDisplayMessage(for message: NFCViewDisplayMessage) -> String? {
         switch message {
         case .requestPresentPassport:
-            return "Hold your iPhone near your passport."
+            return Loc.t("Hold your iPhone near your passport.")
         case .authenticatingWithPassport(let progress):
-            return "Reading and checking the passport chip on this phone.\n\n" + nfcProgressBar(progress)
+            return Loc.t("Reading and checking the passport chip on this phone.") + "\n\n" + nfcProgressBar(progress)
         case .readingDataGroupProgress(_, let progress):
-            return "Reading passport data on this phone.\n\n" + nfcProgressBar(progress)
+            return Loc.t("Reading passport data on this phone.") + "\n\n" + nfcProgressBar(progress)
+        case .successfulRead:
+            // Same English as Android's id_read_success, so the text-keyed
+            // corpus already holds all 30 locales for it.
+            return Loc.t("Passport read successfully")
         default:
+            // Error cases only. The library's own error text is more specific
+            // than anything generic we could substitute, and humanMessage()
+            // below localizes the errors we surface in our own UI.
             return nil
         }
     }

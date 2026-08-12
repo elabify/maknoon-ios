@@ -22,8 +22,8 @@ struct NetworksDestination: View {
                         .environment(store)
                 } label: {
                     networkRow(
-                        title: "Bitcoin",
-                        subtitle: "Electrum, mempool.space, block explorer, fiat",
+                        title: Loc.t("Bitcoin"),
+                        subtitle: Loc.t("Electrum, mempool.space, block explorer, fiat"),
                         systemImage: "bitcoinsign.circle.fill",
                         tint: .orange,
                         live: true
@@ -34,8 +34,8 @@ struct NetworksDestination: View {
                         .environment(store)
                 } label: {
                     networkRow(
-                        title: "Bitcoin Lightning",
-                        subtitle: "LNDHub-compatible custodial accounts (manual configuration)",
+                        title: Loc.t("Bitcoin Lightning"),
+                        subtitle: Loc.t("LNDHub-compatible custodial accounts (manual configuration)"),
                         systemImage: "bolt.fill",
                         tint: .yellow,
                         live: true
@@ -46,8 +46,8 @@ struct NetworksDestination: View {
                         .environment(store)
                 } label: {
                     networkRow(
-                        title: "Ethereum",
-                        subtitle: "RPC, Etherscan-family API, explorer (mainnet plus EVM-compatible L2s)",
+                        title: Loc.t("Ethereum"),
+                        subtitle: Loc.t("RPC, Etherscan-family API, explorer (mainnet plus EVM-compatible L2s)"),
                         systemImage: "diamond.fill",
                         tint: .indigo,
                         live: true
@@ -58,8 +58,8 @@ struct NetworksDestination: View {
                         .environment(store)
                 } label: {
                     networkRow(
-                        title: "Solana",
-                        subtitle: "RPC endpoint, Solana Explorer",
+                        title: Loc.t("Solana"),
+                        subtitle: Loc.t("RPC endpoint, Solana Explorer"),
                         systemImage: "circle.hexagongrid.fill",
                         tint: .purple,
                         live: true
@@ -70,8 +70,8 @@ struct NetworksDestination: View {
                         .environment(store)
                 } label: {
                     networkRow(
-                        title: "Tron",
-                        subtitle: "TronGrid endpoint, TronScan explorer, TRC-20 catalog",
+                        title: Loc.t("Tron"),
+                        subtitle: Loc.t("TronGrid endpoint, TronScan explorer, TRC-20 catalog"),
                         systemImage: "diamond.fill",
                         tint: .red,
                         live: true

@@ -27,6 +27,11 @@ struct AddTronWalletSheet: View {
         case software = "Software"
         case hardware = "Hardware"
         var id: String { rawValue }
+
+        /// Localized label for display. `rawValue` stays English and
+        /// stable (it's the Identifiable id); this is the only thing
+        /// views should render.
+        var displayName: String { Loc.t(rawValue) }
     }
 
     @State private var source: Source = .software
@@ -81,7 +86,7 @@ struct AddTronWalletSheet: View {
                 }
                 Section("Source") {
                     Picker("Source", selection: $source) {
-                        ForEach(Source.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(Source.allCases) { Text($0.displayName).tag($0) }
                     }
                     .pickerStyle(.segmented)
                     .onChange(of: source) { _, _ in errorText = nil }
@@ -213,7 +218,7 @@ struct AddTronWalletSheet: View {
     private var sourceFooter: String {
         switch source {
         case .software:
-            return "Creates a wallet on this iPhone. One biometric or passcode confirmation at setup; everyday use is silent."
+            return Loc.t("Creates a wallet on this iPhone. One biometric or passcode confirmation at setup; everyday use is silent.")
         case .hardware:
             return Loc.t("Pairs a wallet with a Ledger or Trezor you've registered. Sending requires the device to confirm each transaction.")
         }
@@ -425,7 +430,7 @@ struct AddTronWalletSheet: View {
             creating = false
         case .hardware:
             guard let dev = selectedDevice else {
-                errorText = "Pick a device first."
+                errorText = Loc.t("Pick a device first.")
                 return
             }
             // Trezor is fixed to account 0 and may add a hidden wallet (a
@@ -435,7 +440,7 @@ struct AddTronWalletSheet: View {
             // Ledger has no hidden wallets, so the early check is safe.
             if dev.kind != .trezor,
                let existing = existingHardwareWallet(deviceId: dev.id, account: effectiveAccount) {
-                errorText = "A wallet for \(dev.label) at account #\(effectiveAccount) already exists, labelled \"\(existing.label)\"."
+                errorText = String(format: Loc.t("A wallet for %1$@ at account #%2$@ already exists, labelled \"%3$@\"."), "\(dev.label)", "\(effectiveAccount)", "\(existing.label)")
                 return
             }
             if HardwareOperationPurpose.shouldPresent(for: dev.kind) {
@@ -461,14 +466,14 @@ struct AddTronWalletSheet: View {
     @MainActor
     private func createSoftware() async {
         guard let sandwich = store.sandwich else {
-            errorText = "Software wallets derive from your master seed and need your identity unlocked. Unlock from the Identity tab, or switch the Source to Hardware."
+            errorText = Loc.t("Software wallets derive from your master seed and need your identity unlocked. Unlock from the Identity tab, or switch the Source to Hardware.")
             return
         }
         let account = softwareAccount
         // Never create a second software wallet at the same account: it
         // would derive the identical keypair and address.
         if store.tronWalletStore.hasSoftwareWallet(account: account) {
-            errorText = "A software wallet at account \(account) already exists. Pick a different account number."
+            errorText = String(format: Loc.t("A software wallet at account %@ already exists. Pick a different account number."), "\(account)")
             return
         }
         let trimmed = label.trimmingCharacters(in: .whitespaces)
@@ -494,12 +499,12 @@ struct AddTronWalletSheet: View {
     @MainActor
     private func createHardware() async {
         guard let dev = selectedDevice else {
-            errorText = "Pick a device first."
+            errorText = Loc.t("Pick a device first.")
             return
         }
         let account = effectiveAccount
         if dev.kind == .trezor, !hwPassphrase.isReady(hostPassphrase: hwHostPassphrase) {
-            errorText = "Enter the hidden-wallet passphrase first."
+            errorText = Loc.t("Enter the hidden-wallet passphrase first.")
             return
         }
         // Persist the hidden-wallet binding (records only the entry
@@ -510,7 +515,7 @@ struct AddTronWalletSheet: View {
             : nil
         let pathOverride = DerivationPathAdvancedField.resolve(useCustom: useCustomPath, customPath: customPath)
         if let p = pathOverride, !BIP32Path.isValid(p) {
-            errorText = "Not a valid derivation path: \(p)"
+            errorText = String(format: Loc.t("Not a valid derivation path: %@"), "\(p)")
             return
         }
         var suffix = hidden == nil ? "" : " (Hidden)"
@@ -524,7 +529,7 @@ struct AddTronWalletSheet: View {
         // skipped; the address-based check below catches a true dup.
         if hidden == nil, pathOverride == nil,
            let existing = existingHardwareWallet(deviceId: dev.id, account: account) {
-            errorText = "A wallet for \(dev.label) at account #\(account) already exists, labelled \"\(existing.label)\"."
+            errorText = String(format: Loc.t("A wallet for %1$@ at account #%2$@ already exists, labelled \"%3$@\"."), "\(dev.label)", "\(account)", "\(existing.label)")
             return
         }
         let kind: HardwareWalletKind = dev.kind == .ledger ? .ledger : .trezor
@@ -550,7 +555,7 @@ struct AddTronWalletSheet: View {
                 guard case let .hardware(d, _, addr) = $0.kind else { return false }
                 return d == dev.id && addr == address
             }) {
-                errorText = "This wallet (\(address.prefix(8))…) already exists, labelled \"\(existing.label)\"."
+                errorText = String(format: Loc.t("This wallet (%1$@…) already exists, labelled \"%2$@\"."), "\(address.prefix(8))", "\(existing.label)")
                 return
             }
             let descriptor = TronWalletDescriptor(

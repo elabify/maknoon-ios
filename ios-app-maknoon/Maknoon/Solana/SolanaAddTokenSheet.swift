@@ -212,7 +212,7 @@ struct SolanaAddTokenSheet: View {
 
     private func addToken() {
         guard parsedMintIsValid else {
-            error = "Mint address is not valid."
+            error = Loc.t("Mint address is not valid.")
             return
         }
         let token: SolanaSPLToken
@@ -228,7 +228,7 @@ struct SolanaAddTokenSheet: View {
             )
         } else {
             guard let d = UInt8(decimalsInput) else {
-                error = "Decimals must be an integer between 0 and 18."
+                error = Loc.t("Decimals must be an integer between 0 and 18.")
                 return
             }
             token = SolanaSPLToken(

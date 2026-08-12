@@ -43,21 +43,21 @@ final class YubiKeyClient {
         var errorDescription: String? {
             switch self {
             case .sdkUnavailable:
-                return "YubiKey SDK is not linked in this build."
+                return Loc.t("YubiKey SDK is not linked in this build.")
             case .noConnection:
-                return "Tap your YubiKey to the top of the iPhone and try again."
+                return Loc.t("Tap your YubiKey to the top of the iPhone and try again.")
             case .timeout:
-                return "YubiKey tap timed out. Tap again and hold the key steady against the top of the phone."
+                return Loc.t("YubiKey tap timed out. Tap again and hold the key steady against the top of the phone.")
             case .userCanceled:
                 return Loc.t("Canceled")
             case .session(let s):
                 return s
             case .fido2(let s):
-                return "FIDO2 error: \(s)"
+                return String(format: Loc.t("FIDO2 error: %@"), "\(s)")
             case .missingSignature:
-                return "The YubiKey didn't return a signature."
+                return Loc.t("The YubiKey didn't return a signature.")
             case .nfcRequired:
-                return "Adding a YubiKey as a second factor needs an NFC tap. USB-C is supported for reading the device serial, but FIDO2 isn't reachable over USB-C on iPhone."
+                return Loc.t("Adding a YubiKey as a second factor needs an NFC tap. USB-C is supported for reading the device serial, but FIDO2 isn't reachable over USB-C on iPhone.")
             }
         }
     }
@@ -233,14 +233,14 @@ final class YubiKeyClient {
         let info = try await ctap.getInfo()
         guard info.extensions.contains("hmac-secret") else {
             LogStore.shared.error("YubiKey", "enrollCore: authenticator does not list hmac-secret in getInfo.extensions")
-            throw Error.fido2("This YubiKey's firmware does not advertise the hmac-secret extension. Maknoon needs hmac-secret to derive a stable wrap key; try a YubiKey 5 series with firmware 5.2 or newer.")
+            throw Error.fido2(Loc.t("This YubiKey's firmware does not advertise the hmac-secret extension. Maknoon needs hmac-secret to derive a stable wrap key; try a YubiKey 5 series with firmware 5.2 or newer."))
         }
         // A PIN is only used when the key actually has one set (#47). A no-PIN
         // key does hmac-secret with user presence (the touch) alone; we record
         // `pinProtected` so unlock knows whether to prompt for the PIN.
         let pinProtected = (info.clientPinSet == true)
         if pinProtected, (pin ?? "").isEmpty {
-            throw Error.fido2("This YubiKey has a FIDO2 PIN set. Enter the PIN to continue.")
+            throw Error.fido2(Loc.t("This YubiKey has a FIDO2 PIN set. Enter the PIN to continue."))
         }
         // PIN-protocol-v1 ECDH: the shared secret also encrypts the hmac-secret
         // salt, so we establish it whether or not a PIN is used.
@@ -366,7 +366,7 @@ final class YubiKeyClient {
         LogStore.shared.info("YubiKey", "recomputeHMACSecretOverNFC: starting (serial=\(deviceSerial), credId=\(credentialIdHex.prefix(16))...)")
         defer { observer.clearAllPendingState() }
         guard let credId = Data(hexString: credentialIdHex) else {
-            throw Error.fido2("Stored credential id is not hex")
+            throw Error.fido2(Loc.t("Stored credential id is not hex"))
         }
         let connection = try await waitForNFCConnection(prompt: "Tap your YubiKey to unlock")
         defer {
@@ -380,7 +380,7 @@ final class YubiKeyClient {
         // the recorded pinProtected flag; here we trust the live device state.)
         let pinProtected = (info.clientPinSet == true)
         if pinProtected, (pin ?? "").isEmpty {
-            throw Error.fido2("This YubiKey has a FIDO2 PIN set. Enter the PIN to continue.")
+            throw Error.fido2(Loc.t("This YubiKey has a FIDO2 PIN set. Enter the PIN to continue."))
         }
         let authPub = try await ctap.getKeyAgreement()
         let platformPriv = P256.KeyAgreement.PrivateKey()
@@ -428,7 +428,7 @@ final class YubiKeyClient {
         LogStore.shared.info("YubiKey", "recomputeSecretOverNFC: starting (serial=\(deviceSerial), salt=\(salt.count)B, credId=\(credentialIdHex.prefix(16))..., pin=\(pin?.isEmpty == false ? "set" : "none"))")
         guard let credId = Data(hexString: credentialIdHex) else {
             LogStore.shared.error("YubiKey", "recomputeSecretOverNFC: stored credential id is not hex")
-            throw Error.fido2("stored credential id is not hex")
+            throw Error.fido2(Loc.t("stored credential id is not hex"))
         }
         let connection = try await waitForNFCConnection(prompt: "Tap your YubiKey to unlock")
         defer {
@@ -545,7 +545,7 @@ final class YubiKeyClient {
         // nil; treat as a hard precondition rather than threading
         // optional-ness through the async path.
         guard let selectAPDU = YKFSelectApplicationAPDU(applicationName: .FIDO2) else {
-            throw Error.session("Could not build select-FIDO2 APDU")
+            throw Error.session(Loc.t("Could not build select-FIDO2 APDU"))
         }
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Swift.Error>) in
             smartCard.selectApplication(selectAPDU) { data, err in
@@ -567,7 +567,7 @@ final class YubiKeyClient {
             session.verifyPin(pin) { err in
                 if let err {
                     LogStore.shared.error("YubiKey", "verifyPin: \(err.localizedDescription)")
-                    cont.resume(throwing: Error.fido2("PIN verification failed: \(err.localizedDescription)"))
+                    cont.resume(throwing: Error.fido2(String(format: Loc.t("PIN verification failed: %@"), "\(err.localizedDescription)")))
                     return
                 }
                 cont.resume(returning: ())
@@ -621,7 +621,7 @@ final class YubiKeyClient {
                 if let id = resp?.authenticatorData?.credentialId, !id.isEmpty {
                     cont.resume(returning: id); return
                 }
-                cont.resume(throwing: Error.fido2("credential id missing in attestation"))
+                cont.resume(throwing: Error.fido2(Loc.t("credential id missing in attestation")))
             }
         }
     }

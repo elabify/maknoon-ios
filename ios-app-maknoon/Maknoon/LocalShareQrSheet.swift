@@ -127,7 +127,7 @@ struct LocalShareQrSheet: View {
             // Pre-render every frame so animation is glitch-free.
             renderedFrames = envs.map { LocalFrames.renderFrame($0) }
         } catch {
-            prepError = "Could not encode presentation: \(error)"
+            prepError = String(format: Loc.t("Could not encode presentation: %@"), "\(error)")
         }
     }
 

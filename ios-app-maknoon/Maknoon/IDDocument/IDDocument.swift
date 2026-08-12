@@ -359,7 +359,10 @@ struct IDDocument: Codable, Identifiable, Hashable, Sendable {
     static func countryName(for alpha3: String) -> String? {
         let code = alpha3.uppercased()
         if let alpha2 = ISO3166.alpha2(for: code) {
-            return Locale.current.localizedString(forRegionCode: alpha2)
+            // Loc.locale for the same reason as the currency names: a
+            // passport's country would otherwise render in whichever
+            // language the process launched in, not the chosen one.
+            return Loc.locale.localizedString(forRegionCode: alpha2)
         }
         return nil
     }

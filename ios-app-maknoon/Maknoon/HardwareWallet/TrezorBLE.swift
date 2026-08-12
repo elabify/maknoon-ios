@@ -189,7 +189,7 @@ final class TrezorBLE: NSObject, HardwareWallet, @unchecked Sendable {
     }
 
     private func tripTimeout(label: String, seconds: Double) {
-        let msg = "\(label) timed out after \(Int(seconds))s. Make sure your Trezor is unlocked, Bluetooth is on, and the device is in range."
+        let msg = String(format: Loc.t("%1$@ timed out after %2$@s. Make sure your Trezor is unlocked, Bluetooth is on, and the device is in range."), "\(label)", "\(Int(seconds))")
         let err = HardwareWalletError.transport(msg)
         readContinuation?.resume(throwing: err)
         readContinuation = nil
@@ -242,18 +242,18 @@ final class TrezorBLE: NSObject, HardwareWallet, @unchecked Sendable {
             central.cancelPeripheralConnection(peripheral)
         }
         central?.stopScan()
-        readContinuation?.resume(throwing: HardwareWalletError.transport("Trezor session reset"))
+        readContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Trezor session reset")))
         readContinuation = nil
         inbox.removeAll()
         writeChar = nil
         notifyChar = nil
         peripheral = nil
         client = nil
-        poweredOnContinuation?.resume(throwing: HardwareWalletError.transport("Trezor session reset"))
+        poweredOnContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Trezor session reset")))
         poweredOnContinuation = nil
-        connectedContinuation?.resume(throwing: HardwareWalletError.transport("Trezor session reset"))
+        connectedContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Trezor session reset")))
         connectedContinuation = nil
-        servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport("Trezor session reset"))
+        servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Trezor session reset")))
         servicesReadyContinuation = nil
     }
 
@@ -263,7 +263,7 @@ final class TrezorBLE: NSObject, HardwareWallet, @unchecked Sendable {
     fileprivate func transportWrite(_ data: Data) async throws {
         try await ensureConnected()
         guard let writeChar, let peripheral else {
-            throw HardwareWalletError.transport("Not connected to Trezor over BLE")
+            throw HardwareWalletError.transport(Loc.t("Not connected to Trezor over BLE"))
         }
         peripheral.writeValue(data, for: writeChar, type: .withResponse)
     }
@@ -292,7 +292,7 @@ final class TrezorBLE: NSObject, HardwareWallet, @unchecked Sendable {
     private func credentialAndHostKey() throws -> (credential: Data, hostKey: Data) {
         guard let credential = try TrezorCredentialStore.loadCredential() else {
             throw HardwareWalletError.transport(
-                "Register your Trezor first so Maknoon has a pairing credential."
+                Loc.t("Register your Trezor first so Maknoon has a pairing credential.")
             )
         }
         return (credential, try TrezorCredentialStore.hostStaticKey())
@@ -726,7 +726,7 @@ private final class TrezorTransportAdapter: TrezorTransport, @unchecked Sendable
 
     func writeChunk(data: Data) async throws {
         guard let parent else {
-            throw TrezorTransportError.Disconnected(reason: "TrezorBLE deallocated mid-exchange")
+            throw TrezorTransportError.Disconnected(reason: Loc.t("TrezorBLE deallocated mid-exchange"))
         }
         do {
             try await parent.transportWrite(data)
@@ -739,7 +739,7 @@ private final class TrezorTransportAdapter: TrezorTransport, @unchecked Sendable
 
     func readChunk() async throws -> Data {
         guard let parent else {
-            throw TrezorTransportError.Disconnected(reason: "TrezorBLE deallocated mid-exchange")
+            throw TrezorTransportError.Disconnected(reason: Loc.t("TrezorBLE deallocated mid-exchange"))
         }
         do {
             return try await parent.transportRead()
@@ -760,13 +760,13 @@ extension TrezorBLE: CBCentralManagerDelegate {
             poweredOnContinuation?.resume()
             poweredOnContinuation = nil
         case .poweredOff:
-            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport("Bluetooth is off"))
+            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Bluetooth is off")))
             poweredOnContinuation = nil
         case .unauthorized:
-            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport("Bluetooth permission denied"))
+            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Bluetooth permission denied")))
             poweredOnContinuation = nil
         case .unsupported:
-            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport("BLE unsupported"))
+            poweredOnContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("BLE unsupported")))
             poweredOnContinuation = nil
         case .resetting, .unknown:
             break
@@ -796,16 +796,16 @@ extension TrezorBLE: CBCentralManagerDelegate {
     func centralManager(_ central: CBCentralManager,
                         didFailToConnect peripheral: CBPeripheral,
                         error: Error?) {
-        let reason = error?.localizedDescription ?? "unknown"
-        connectedContinuation?.resume(throwing: HardwareWalletError.transport("connect failed: \(reason)"))
+        let reason = error?.localizedDescription ?? Loc.t("unknown")
+        connectedContinuation?.resume(throwing: HardwareWalletError.transport(String(format: Loc.t("connect failed: %@"), "\(reason)")))
         connectedContinuation = nil
     }
 
     func centralManager(_ central: CBCentralManager,
                         didDisconnectPeripheral peripheral: CBPeripheral,
                         error: Error?) {
-        let reason = error?.localizedDescription ?? "device disconnected"
-        let err = HardwareWalletError.transport("Trezor disconnected: \(reason)")
+        let reason = error?.localizedDescription ?? Loc.t("device disconnected")
+        let err = HardwareWalletError.transport(String(format: Loc.t("Trezor disconnected: %@"), "\(reason)"))
         readContinuation?.resume(throwing: err)
         readContinuation = nil
         connectedContinuation?.resume(throwing: err)
@@ -821,7 +821,7 @@ extension TrezorBLE: CBCentralManagerDelegate {
 extension TrezorBLE: CBPeripheralDelegate {
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         guard error == nil, let services = peripheral.services else {
-            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport("Trezor service discovery failed"))
+            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Trezor service discovery failed")))
             servicesReadyContinuation = nil
             return
         }
@@ -835,14 +835,14 @@ extension TrezorBLE: CBPeripheralDelegate {
                     error: Error?) {
         let chars = service.characteristics ?? []
         guard !chars.isEmpty else {
-            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport("Trezor characteristic discovery failed"))
+            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Trezor characteristic discovery failed")))
             servicesReadyContinuation = nil
             return
         }
         writeChar = chars.first { $0.uuid == trezorWriteUUID }
         notifyChar = chars.first { $0.uuid == trezorNotifyUUID }
         guard let notifyChar, writeChar != nil else {
-            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport("Trezor write/notify characteristic missing"))
+            servicesReadyContinuation?.resume(throwing: HardwareWalletError.transport(Loc.t("Trezor write/notify characteristic missing")))
             servicesReadyContinuation = nil
             return
         }

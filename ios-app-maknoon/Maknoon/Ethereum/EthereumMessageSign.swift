@@ -31,7 +31,7 @@ enum EthereumMessageSigningError: LocalizedError {
         case .hardwareUnsupported:
             return Loc.t("Message signing is available for software wallets only. This wallet is hardware-backed; its key never leaves the device.")
         case .noWallet:
-            return "No active Ethereum wallet. Pick one in the Ethereum tab first."
+            return Loc.t("No active Ethereum wallet. Pick one in the Ethereum tab first.")
         case .signingFailed(let m):
             return m
         }
@@ -239,8 +239,8 @@ struct EthereumSignMessageSheet: View {
                     }
                     if let signature, let address = activeWallet?.address {
                         VStack(alignment: .leading, spacing: 8) {
-                            labeledCopyable("Address", address)
-                            labeledCopyable("Signature", signature)
+                            labeledCopyable(Loc.t("Address"), address)
+                            labeledCopyable(Loc.t("Signature"), signature)
                         }
                     }
                 }
@@ -323,13 +323,13 @@ struct EthereumSignMessageSheet: View {
                 // Authorization invariant); refreshes the cache so the sign call
                 // below does not prompt again.
                 _ = try await sandwich.recoveryMaterialFresh(
-                    localizedReason: "Sign a message with your Ethereum wallet"
+                    localizedReason: Loc.t("Sign a message with your Ethereum wallet")
                 )
                 signature = try EthereumMessageSigning.sign(
                     message: message,
                     account: account,
                     sandwich: sandwich,
-                    biometricReason: "Sign a message with your Ethereum wallet"
+                    biometricReason: Loc.t("Sign a message with your Ethereum wallet")
                 )
             case .hardware(let deviceId, _, _):
                 guard let device = store.devices.find(id: deviceId) else {

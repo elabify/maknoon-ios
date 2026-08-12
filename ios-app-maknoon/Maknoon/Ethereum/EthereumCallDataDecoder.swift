@@ -23,11 +23,11 @@ enum EthereumCallDataDecoder {
         switch selector {
         case "095ea7b3": // approve(address,uint256)
             guard let (spender, amount) = addressAndUint(args) else { return nil }
-            return Decoded(summary: "Approve token spend",
+            return Decoded(summary: Loc.t("Approve token spend"),
                            fields: [("Token", to), ("Spender", spender), ("Amount", amount)])
         case "a9059cbb": // transfer(address,uint256)
             guard let (recipient, amount) = addressAndUint(args) else { return nil }
-            return Decoded(summary: "Token transfer",
+            return Decoded(summary: Loc.t("Token transfer"),
                            fields: [("Token", to), ("To", recipient), ("Amount", amount)])
         default:
             return nil

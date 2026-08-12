@@ -411,7 +411,7 @@ struct OnboardingView: View {
             case .success:
                 beginPostIdentitySteps()
             case .failure(let err):
-                errorMessage = "Save was canceled: \(err.localizedDescription)"
+                errorMessage = String(format: Loc.t("Save was canceled: %@"), "\(err.localizedDescription)")
             }
         }
     }
@@ -445,7 +445,7 @@ struct OnboardingView: View {
             pendingBackupDocument = MaknoonBackupDocument(blob: blob)
             showBackupExporter = true
         } catch {
-            errorMessage = "Encrypted backup failed: \(error.localizedDescription)"
+            errorMessage = String(format: Loc.t("Encrypted backup failed: %@"), "\(error.localizedDescription)")
         }
     }
 
@@ -481,13 +481,13 @@ struct OnboardingView: View {
             let status = SecRandomCopyBytes(kSecRandomDefault, 32, &entropyBytes)
             guard status == errSecSuccess else {
                 throw NSError(domain: "Maknoon", code: Int(status),
-                              userInfo: [NSLocalizedDescriptionKey: "Could not generate entropy"])
+                              userInfo: [NSLocalizedDescriptionKey: Loc.t("Could not generate entropy")])
             }
             pendingEntropy = Data(entropyBytes)
             pendingWords = BIP39.mnemonicFromSeed(Data(entropyBytes))
             phase = .passphraseEntry
         } catch {
-            errorMessage = "Could not generate a new identity: \(error.localizedDescription)"
+            errorMessage = String(format: Loc.t("Could not generate a new identity: %@"), "\(error.localizedDescription)")
         }
     }
 
@@ -509,7 +509,7 @@ struct OnboardingView: View {
     @MainActor
     private func buildSandwich() async {
         guard let entropy = pendingEntropy else {
-            errorMessage = "Internal error: no pending entropy"
+            errorMessage = Loc.t("Internal error: no pending entropy")
             phase = .welcome
             return
         }
@@ -520,7 +520,7 @@ struct OnboardingView: View {
             pendingSandwich = sandwich
             phase = .encryptedBackup
         } catch {
-            errorMessage = "Could not provision identity: \(error.localizedDescription)"
+            errorMessage = String(format: Loc.t("Could not provision identity: %@"), "\(error.localizedDescription)")
             phase = .passphraseEntry
         }
     }
@@ -548,10 +548,10 @@ struct OnboardingView: View {
                 .buttonStyle(.bordered)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    bulletRow("Read here: your passport chip is read on this phone.")
-                    bulletRow("Stays here: the photo and chip data never leave this phone.")
-                    bulletRow("Sent only if you choose: nothing is shared unless you ask for a verified credential later.")
-                    bulletRow("The credential is signed by your key and can be checked by another Maknoon user offline, with no server.")
+                    bulletRow(Loc.t("Read here: your passport chip is read on this phone."))
+                    bulletRow(Loc.t("Stays here: the photo and chip data never leave this phone."))
+                    bulletRow(Loc.t("Sent only if you choose: nothing is shared unless you ask for a verified credential later."))
+                    bulletRow(Loc.t("The credential is signed by your key and can be checked by another Maknoon user offline, with no server."))
                 }
             }
         }
@@ -626,7 +626,7 @@ struct OnboardingView: View {
     /// run with a live `store.sandwich`.
     private func beginPostIdentitySteps() {
         guard let s = pendingSandwich else {
-            errorMessage = "Internal error: no pending sandwich"
+            errorMessage = Loc.t("Internal error: no pending sandwich")
             phase = .welcome
             return
         }

@@ -22,17 +22,13 @@ actor BitcoinWallet {
         var errorDescription: String? {
             switch self {
             case .sandwichRequired:                  return Loc.t("Maknoon is locked")
-            case .descriptorFailed(let m):           return "Descriptor: \(m)"
+            case .descriptorFailed(let m):           return String(format: Loc.t("Descriptor: %@"), m)
             case .syncFailed(let m):                 return String(format: Loc.t("Sync failed: %@"), m)
             case .sendFailed(let m):                 return String(format: Loc.t("Send failed: %@"), m)
             case .bleSigningNotYetImplemented:
-                return """
-                Bluetooth signing on Ledger / Trezor is not wired up yet (Ledger SIGN_PSBT v2 / Trezor SignTx). Use the "Or sign offline (PSBT QR)" button below to export the unsigned PSBT and sign it on the device through Ledger Live / Trezor Suite / Sparrow / Specter, then paste the signed PSBT back in to broadcast.
-                """
+                return Loc.t("Bluetooth signing on Ledger / Trezor is not wired up yet (Ledger SIGN_PSBT v2 / Trezor SignTx). Use the \"Or sign offline (PSBT QR)\" button below to export the unsigned PSBT and sign it on the device through Ledger Live / Trezor Suite / Sparrow / Specter, then paste the signed PSBT back in to broadcast.")
             case .hardwareSigningNotImplemented:
-                return """
-                This wallet is hardware-backed, and live on-device signing for this device kind is not implemented yet. Use the offline-PSBT path: tap "Generate PSBT for offline signing", scan or transfer the unsigned PSBT to the device, sign there, then paste the signed PSBT back into Maknoon to broadcast.
-                """
+                return Loc.t("This wallet is hardware-backed, and live on-device signing for this device kind is not implemented yet. Use the offline-PSBT path: tap \"Generate PSBT for offline signing\", scan or transfer the unsigned PSBT to the device, sign there, then paste the signed PSBT back into Maknoon to broadcast.")
             }
         }
     }
@@ -108,7 +104,7 @@ actor BitcoinWallet {
                     sandwich: sandwich,
                     account: account,
                     network: descriptor.network,
-                    biometricReason: "Set up your Bitcoin wallet"
+                    biometricReason: Loc.t("Set up your Bitcoin wallet")
                 )
                 descriptorPair = derived.pair
                 var updated = descriptor

@@ -4,6 +4,7 @@
 // EthereumTokenDetailView so the tap → details → send flow is the
 // same across chains.
 
+import Foundation
 import SwiftUI
 
 struct TronTokenDetailView: View {
@@ -74,10 +75,10 @@ struct TronTokenDetailView: View {
 
     private var actionRow: some View {
         HStack(spacing: 12) {
-            actionButton("Send", systemImage: "arrow.up.right.circle.fill") {
+            actionButton(Loc.t("Send"), systemImage: "arrow.up.right.circle.fill") {
                 showSend = true
             }
-            actionButton("Receive", systemImage: "arrow.down.left.circle.fill") {
+            actionButton(Loc.t("Receive"), systemImage: "arrow.down.left.circle.fill") {
                 showReceive = true
             }
             if let url = contractExplorerURL {
@@ -174,7 +175,7 @@ struct TronTokenDetailView: View {
         )
         do {
             let holder = try await wallet.resolvedAddress(
-                biometricReason: "Read \(token.symbol) balance"
+                biometricReason: String(format: Loc.t("Read %@ balance"), "\(token.symbol)")
             )
             rawBalance = try await TronTRC20TransferBuilder.balance(
                 holderBase58: holder,

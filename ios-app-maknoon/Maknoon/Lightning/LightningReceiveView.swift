@@ -116,7 +116,7 @@ struct LightningReceiveView: View {
         guard let account = activeAccount,
               let password = (try? store.lightningAccountStore.password(for: account.id)) ?? nil
         else {
-            lastError = "No active account."
+            lastError = Loc.t("No active account.")
             return
         }
         let sats = Int64(amountSat) ?? 0
