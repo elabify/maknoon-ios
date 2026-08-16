@@ -106,8 +106,31 @@ enum ChainABI {
 
     /// A `bytes32` value from hex: exactly 32 bytes, right-padded if short
     /// (fixed bytesN are left-aligned in a word).
+    ///
+    /// Prefer `bytes32Checked` for anything that came off a QR code. This one
+    /// pads whatever `dataFromHex` returned, and for unparseable input that is
+    /// an empty `Data`, so the result is the ZERO word.
     static func bytes32(hex: String) -> Data {
         let d = dataFromHex(hex)
+        if d.count >= 32 { return d.prefix(32) }
+        return d + Data(repeating: 0, count: 32 - d.count)
+    }
+
+    /// A `bytes32` from hex, or nil when the hex does not parse.
+    ///
+    /// The distinction is not cosmetic. A credential id reaching the verifier
+    /// comes from a scanned presentation or badge, so it is whatever the person
+    /// holding the QR chose. Encoded as `bytes32(0)`, the chain gets a perfectly
+    /// well-formed `isRevoked(did, 0x00..00)`, the registry has no such
+    /// credential and answers false, and the app shows a green "not revoked"
+    /// tier. Nothing errors, nothing logs, and the verifier is told the
+    /// credential is fine.
+    ///
+    /// Callers must treat nil as UNKNOWN rather than as a pass or a fail: a
+    /// malformed id means the question could not be asked.
+    static func bytes32Checked(hex: String) -> Data? {
+        let s = hex.hasPrefix("0x") ? String(hex.dropFirst(2)) : hex
+        guard !s.isEmpty, let d = Data(hexString: s) else { return nil }
         if d.count >= 32 { return d.prefix(32) }
         return d + Data(repeating: 0, count: 32 - d.count)
     }
@@ -147,15 +170,35 @@ enum ChainABI {
 
     /// Decode the FIRST `bytes` value of a `(bytes, bytes)` return (the ML-DSA
     /// pubkey from getIssuerPubkey). Head has two offsets; follow the first.
+    ///
+    /// Every word is validated before it is used as an index. Return data is
+    /// whatever the RPC sent and the endpoint is user-configurable, so an offset
+    /// or length here is untrusted input. The earlier version cast the low eight
+    /// bytes straight to `Int`, which TRAPS for any value above `Int.max`, and
+    /// computed `off + 32` and `start + len` unguarded, which overflows before
+    /// the bounds check can reject it.
     static func decodeFirstBytes(_ hexResult: String) -> Data? {
         let d = dataFromHex(hexResult)
-        guard d.count >= 32 else { return nil }
-        let off = Int(d.prefix(32).suffix(8).reduce(UInt64(0)) { ($0 << 8) | UInt64($1) })
-        guard d.count >= off + 32 else { return nil }
-        let len = Int(d[off..<off + 32].suffix(8).reduce(UInt64(0)) { ($0 << 8) | UInt64($1) })
+        guard let off = wordAsIndex(d, at: 0) else { return nil }
+        guard let len = wordAsIndex(d, at: off) else { return nil }
         let start = off + 32
-        guard d.count >= start + len else { return nil }
-        return d.subdata(in: start..<start + len)
+        // Subtraction rather than `start + len`, so a huge length cannot wrap.
+        guard start <= d.count, len <= d.count - start else { return nil }
+        return d.subdata(in: start..<(start + len))
+    }
+
+    /// A 32-byte word read as an offset or length, or nil when it cannot be one.
+    ///
+    /// Rejects a word wider than 8 bytes outright: every legitimate value here is
+    /// a byte position inside a response, so a larger one means the decode is
+    /// wrong rather than that the response is big.
+    private static func wordAsIndex(_ d: Data, at index: Int) -> Int? {
+        guard index >= 0, d.count >= index + 32 else { return nil }
+        let word = d.subdata(in: index..<(index + 32))
+        guard word.prefix(24).allSatisfy({ $0 == 0 }) else { return nil }
+        let value = word.suffix(8).reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
+        guard value <= UInt64(Int.max) else { return nil }
+        return Int(value)
     }
 }
 
@@ -269,15 +312,26 @@ struct OnChainVerifier {
         var notRevoked: OnChainTier = .unknown("No reachable anchor chain")
         var rootCurrent: OnChainTier = .unknown("Carries no on-chain anchor for a supported network")
         if let arpc = anchorRPC {
-            let cidData = ChainABI.bytes32(hex: cid)
-            if let hex = try? await arpc.ethCall(
-                to: revRegistry,
-                data: ChainABI.selector("isRevoked(string,bytes32)") + ChainABI.word(0x40) + cidData + ChainABI.stringTail(did)
-            ), let revoked = ChainABI.decodeBool(hex) {
-                reached = true
-                notRevoked = revoked ? .fail("Credential has been revoked on-chain") : .pass
+            // A cid that will not parse is UNKNOWN, never a pass. The old code
+            // encoded it as the zero word, which asks the chain a well-formed
+            // question about a credential that does not exist and gets back
+            // "not revoked" for anything scanned with a malformed id.
+            //
+            // Not an early return: the issuer key is fetched below and HAVID
+            // binds against it, so bailing out here would also downgrade the
+            // HAVID tier for what is only a bad credential id.
+            if let cidData = ChainABI.bytes32Checked(hex: cid) {
+                if let hex = try? await arpc.ethCall(
+                    to: revRegistry,
+                    data: ChainABI.selector("isRevoked(string,bytes32)") + ChainABI.word(0x40) + cidData + ChainABI.stringTail(did)
+                ), let revoked = ChainABI.decodeBool(hex) {
+                    reached = true
+                    notRevoked = revoked ? .fail("Credential has been revoked on-chain") : .pass
+                } else {
+                    notRevoked = .unknown("Could not read the revocation registry")
+                }
             } else {
-                notRevoked = .unknown("Could not read the revocation registry")
+                notRevoked = .unknown("Credential id is not valid hex, so revocation could not be checked")
             }
 
             if let batchRoot = anchorBatchRoot, !batchRoot.isEmpty,
@@ -312,14 +366,22 @@ struct OnChainVerifier {
         var cscaProvenance: OnChainTier?
         if let certIdHex = cscaCertIdHex, let cscaRegistry = config.cscaRegistry {
             let ts = UInt64(max(0, iat))
-            if let hex = try? await rpc.ethCall(
-                to: cscaRegistry,
-                data: ChainABI.selector("isValidAt(bytes32,uint64)") + ChainABI.bytes32(hex: certIdHex) + ChainABI.word(ts)
-            ), let valid = ChainABI.decodeBool(hex) {
-                reached = true
-                cscaProvenance = valid ? .pass : .fail("Passport CSCA certificate was not anchored/valid at issuance")
+            // Same guard as the cid. The cert id is a disclosed claim value, so it
+            // is also attacker-chosen. The zero word here failed rather than
+            // passed, so this was fail-safe and not a hole, but "we could not ask"
+            // is still the accurate answer and not "the certificate is invalid".
+            if let certWord = ChainABI.bytes32Checked(hex: certIdHex) {
+                if let hex = try? await rpc.ethCall(
+                    to: cscaRegistry,
+                    data: ChainABI.selector("isValidAt(bytes32,uint64)") + certWord + ChainABI.word(ts)
+                ), let valid = ChainABI.decodeBool(hex) {
+                    reached = true
+                    cscaProvenance = valid ? .pass : .fail("Passport CSCA certificate was not anchored/valid at issuance")
+                } else {
+                    cscaProvenance = .unknown("Could not read CSCA registry")
+                }
             } else {
-                cscaProvenance = .unknown("Could not read CSCA registry")
+                cscaProvenance = .unknown("Passport CSCA certificate id is not valid hex")
             }
         }
 

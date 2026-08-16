@@ -93,7 +93,7 @@ struct TapIDDocumentSheet: View {
 
     private var navTitle: String {
         switch step {
-        case .kindPicker: return Loc.t("Hold ID document to phone")
+        case .kindPicker: return Loc.t("Tap ID document")
         case .minted:     return Loc.t("Saved")
         case .form, .scanning, .review, .error:
             return parameters.kind.displayName

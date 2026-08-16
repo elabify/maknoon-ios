@@ -105,25 +105,27 @@ struct AboutView: View {
 
     private var servicesSection: some View {
         Section {
-            credit("mempool.space", "Bitcoin fee estimates, block explorer, and the Electrum endpoint Maknoon uses by default", "https://mempool.space")
-            credit("Blockstream", "Public Electrum servers and esplora APIs that Bitcoin wallets fall back on", "https://blockstream.info")
-            credit("CoinGecko", "Fiat price feeds for Bitcoin display", "https://www.coingecko.com")
-            credit("PublicNode", "Default JSON-RPC for Ethereum mainnet + Sepolia, Polygon, and BNB Chain", "https://www.publicnode.com")
             credit("Arbitrum Foundation", "Arbitrum One + Sepolia RPC", "https://arbitrum.foundation")
-            credit("Optimism", "OP Mainnet + Sepolia RPC", "https://www.optimism.io")
-            credit("Base", "Base Mainnet + Sepolia RPC", "https://base.org")
-            credit("Polygon Labs", "Polygon PoS + zkEVM RPC", "https://polygon.technology")
-            credit("BNB Chain", "BSC RPC", "https://www.bnbchain.org")
             credit("Ava Labs", "Avalanche C-Chain RPC", "https://www.avax.network")
-            credit("Scroll", "Scroll mainnet RPC", "https://scroll.io")
-            credit("Linea", "Linea mainnet RPC", "https://linea.build")
-            credit("Matter Labs", "zkSync Era RPC", "https://zksync.io")
-            credit("Mantle", "Mantle mainnet RPC", "https://mantle.xyz")
-            credit("Hyperliquid", "Hyperliquid EVM RPC", "https://hyperliquid.xyz")
+            credit("Base", "Base Mainnet + Sepolia RPC", "https://base.org")
             credit("Blockscout", "Open-source block-explorer API used by default on every EVM chain that has a Blockscout deployment", "https://www.blockscout.com")
-            credit("Snowtrace", "Avalanche block explorer API", "https://snowtrace.io")
-            credit("Circle", "USDC contract addresses across chains and the Sepolia faucet for test USDC", "https://www.circle.com")
+            credit("Blockstream", "Public Electrum servers and esplora APIs that Bitcoin wallets fall back on", "https://blockstream.info")
+            credit("BNB Chain", "BSC RPC", "https://www.bnbchain.org")
             credit("Chainlink", "LINK contract addresses and the Sepolia LINK faucet", "https://chain.link")
+            credit("Circle", "USDC contract addresses across chains and the Sepolia faucet for test USDC", "https://www.circle.com")
+            credit("CoinGecko", "Fiat price feeds for Bitcoin display", "https://www.coingecko.com")
+            credit("HashKey Chain", "HashKey Chain testnet RPC and block explorer", "https://hsk.xyz")
+            credit("Hyperliquid", "Hyperliquid EVM RPC", "https://hyperliquid.xyz")
+            credit("Linea", "Linea mainnet RPC", "https://linea.build")
+            credit("Mantle", "Mantle mainnet RPC", "https://mantle.xyz")
+            credit("Matter Labs", "zkSync Era RPC", "https://zksync.io")
+            credit("mempool.space", "Bitcoin fee estimates, block explorer, and the Electrum endpoint Maknoon uses by default", "https://mempool.space")
+            credit("Optimism", "OP Mainnet + Sepolia RPC", "https://www.optimism.io")
+            credit("Pharos", "Pharos Atlantic testnet RPC and block explorer", "https://pharosnetwork.xyz")
+            credit("Polygon Labs", "Polygon PoS + zkEVM RPC", "https://polygon.technology")
+            credit("PublicNode", "Default JSON-RPC for Ethereum mainnet + Sepolia, Polygon, and BNB Chain", "https://www.publicnode.com")
+            credit("Scroll", "Scroll mainnet RPC", "https://scroll.io")
+            credit("Snowtrace", "Avalanche block explorer API", "https://snowtrace.io")
             credit("Trust Wallet token lists", "Reputable-token verification cross-reference for auto-discover", "https://github.com/trustwallet/assets")
         } header: {
             Text("Default services")
@@ -135,36 +137,36 @@ struct AboutView: View {
 
     private var componentsSection: some View {
         Section {
-            component("Trust Wallet Core", version: "4.6.9", license: "Apache 2.0",
-                      url: "https://github.com/trustwallet/wallet-core")
+            component("BC DCBOR", version: "1.0.7", license: "BSD-2-Clause-Patent",
+                      url: "https://github.com/BlockchainCommons/BCSwiftDCBOR")
+            component("BC Float16", version: "1.0.0", license: "BSD-2-Clause-Patent",
+                      url: "https://github.com/BlockchainCommons/BCSwiftFloat16")
+            component("BC Tags", version: "0.2.3", license: "BSD-2-Clause-Patent",
+                      url: "https://github.com/BlockchainCommons/BCSwiftTags")
             component("BitcoinDevKit", version: "2.3.1", license: "MIT / Apache 2.0",
                       url: "https://github.com/bitcoindevkit/bdk-swift")
-            component("SwiftProtobuf", version: "Bundled with TWC", license: "Apache 2.0",
-                      url: "https://github.com/apple/swift-protobuf")
             component("ElabifyCore", version: "In-tree", license: "Apache 2.0 / MIT",
                       url: "https://github.com/elabify/elabify-core")
             component("Ledger device SDKs (BTC/ETH/SOL/TRON)", version: "In-tree", license: "Apache 2.0",
                       url: "https://github.com/elabify/maknoon-ios")
+            component("NFCPassportReader", version: "2.3.0", license: "MIT",
+                      url: "https://github.com/AndyQ/NFCPassportReader")
+            component("NumberKit", version: "2.4.3", license: "Apache 2.0",
+                      url: "https://github.com/wolfmcnally/swift-numberkit")
+            component("OpenSSL", version: "3.3.3001", license: "Apache 2.0",
+                      url: "https://github.com/krzyzanowskim/OpenSSL-Package")
+            component("Swift Collections", version: "1.1.4", license: "Apache 2.0",
+                      url: "https://github.com/wolfmcnally/swift-collections")
+            component("SwiftProtobuf", version: "Bundled with TWC", license: "Apache 2.0",
+                      url: "https://github.com/apple/swift-protobuf")
+            component("Trust Wallet Core", version: "4.6.9", license: "Apache 2.0",
+                      url: "https://github.com/trustwallet/wallet-core")
+            component("URKit", version: "14.0.2", license: "BSD-2-Clause-Patent",
+                      url: "https://github.com/BlockchainCommons/URKit")
             component("WalletConnect (Reown)", version: "2.3.0", license: "Apache 2.0",
                       url: "https://github.com/reown-com/reown-swift")
             component("YubiKit", version: "4.7.0", license: "Apache 2.0",
                       url: "https://github.com/Yubico/yubikit-ios")
-            component("NFCPassportReader", version: "2.3.0", license: "MIT",
-                      url: "https://github.com/AndyQ/NFCPassportReader")
-            component("URKit", version: "14.0.2", license: "BSD-2-Clause-Patent",
-                      url: "https://github.com/BlockchainCommons/URKit")
-            component("BC DCBOR", version: "1.0.7", license: "BSD-2-Clause-Patent",
-                      url: "https://github.com/BlockchainCommons/BCSwiftDCBOR")
-            component("BC Tags", version: "0.2.3", license: "BSD-2-Clause-Patent",
-                      url: "https://github.com/BlockchainCommons/BCSwiftTags")
-            component("BC Float16", version: "1.0.0", license: "BSD-2-Clause-Patent",
-                      url: "https://github.com/BlockchainCommons/BCSwiftFloat16")
-            component("NumberKit", version: "2.4.3", license: "Apache 2.0",
-                      url: "https://github.com/wolfmcnally/swift-numberkit")
-            component("Swift Collections", version: "1.1.4", license: "Apache 2.0",
-                      url: "https://github.com/wolfmcnally/swift-collections")
-            component("OpenSSL", version: "3.3.3001", license: "Apache 2.0",
-                      url: "https://github.com/krzyzanowskim/OpenSSL-Package")
         } header: {
             Text("Open-source components")
         }

@@ -51,8 +51,33 @@ struct ChainMark {
             return ChainMark(name: "Arbitrum", assetName: nil, glyph: "A", color: Color(hex: 0x28a0f0), isTestnet: false)
         case id == "eip155:137":
             return ChainMark(name: "Polygon", assetName: nil, glyph: "P", color: Color(hex: 0x8247e5), isTestnet: false)
+        // ADR-0078. Named so these read as themselves; NOT added to
+        // productionChains, which stays the deliberate gate on what a holder
+        // sees by default.
+        case id == "eip155:1672":
+            return ChainMark(name: "Pharos", assetName: nil, glyph: "P", color: Color(hex: 0x00b3a4), isTestnet: false)
+        case id == "eip155:688689":
+            return ChainMark(name: "Pharos Atlantic", assetName: nil, glyph: "P", color: Color(hex: 0x00b3a4), isTestnet: true, testnetLabel: "Testnet")
+        case id == "eip155:177":
+            return ChainMark(name: "HashKey Chain", assetName: nil, glyph: "H", color: Color(hex: 0x1f6feb), isTestnet: false)
+        case id == "eip155:133":
+            return ChainMark(name: "HashKey", assetName: nil, glyph: "H", color: Color(hex: 0x1f6feb), isTestnet: true, testnetLabel: "Testnet")
         case id.hasPrefix("eip155:"):
-            return ChainMark(name: "EVM", assetName: "ChainEthereum", glyph: "Ξ", color: Color(hex: 0x627eea), isTestnet: false)
+            // An EVM chain we have no mark for. Two things were wrong here and
+            // both mattered: it borrowed Ethereum's name and glyph, so a Pharos
+            // anchor rendered as if it were Ethereum, and `isTestnet: false`
+            // combined with not being on the production allowlist meant the card
+            // filter hid it in BOTH modes. Now it is honest about being
+            // unrecognised and fails safe to non-production, which is the
+            // direction that cannot overstate an anchor.
+            return ChainMark(
+                name: caip2,
+                assetName: nil,
+                glyph: "\u{26D3}",
+                color: Color(hex: 0x64748b),
+                isTestnet: true,
+                testnetLabel: "Unverified"
+            )
         case id.hasPrefix("solana:"):
             let test = id.contains("devnet") || id.contains("testnet")
             return ChainMark(name: "Solana", assetName: "ChainSolana", glyph: "◎", color: Color(hex: 0x9945ff), isTestnet: test, testnetLabel: "Devnet")
@@ -61,7 +86,9 @@ struct ChainMark {
         case id.hasPrefix("tron:"), id.contains("tron"):
             return ChainMark(name: "Tron", assetName: "ChainTron", glyph: "T", color: Color(hex: 0xef0027), isTestnet: false)
         default:
-            return ChainMark(name: caip2, assetName: nil, glyph: "⛓", color: Color(hex: 0x64748b), isTestnet: false)
+            // Any other CAIP-2 namespace. Same rule: name it, show it under the
+            // toggle, never imply it is production.
+            return ChainMark(name: caip2, assetName: nil, glyph: "⛓", color: Color(hex: 0x64748b), isTestnet: true, testnetLabel: "Unverified")
         }
     }
 

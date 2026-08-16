@@ -123,7 +123,10 @@ enum EthereumTokenCatalog {
                 // https://faucets.chain.link/sepolia
                 .init(network: .sepolia, contractAddress: "0x779877a7b0d9e8603169ddbd7836e478b4624789", symbol: "LINK", name: "Chainlink Token",    decimals: 18, curated: true),
             ]
-        case .arbitrumSepolia, .baseSepolia, .optimismSepolia:
+        case .arbitrumSepolia, .baseSepolia, .optimismSepolia,
+             .pharosAtlanticTestnet, .hashkeyTestnet:
+            // No curated tokens: these carry anchors, not assets we ship. Users
+            // can still add a custom ERC-20 through Add Token.
             return []
         case .adiTestnet:
             // LARA AED-pegged stablecoin will live here once the

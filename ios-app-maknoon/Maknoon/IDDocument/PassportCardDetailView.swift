@@ -53,12 +53,17 @@ struct PassportCardDetailView: View {
 
     private var anchors: [AnchorEntry] { matchedCredential?.anchor?.anchors ?? [] }
 
-    /// Anchors shown on the card: production always, testnets only when the
-    /// holder opted in via Settings, Identity, Advanced.
+    /// Anchors shown on the card: production always, everything else only when
+    /// the holder opted in via Settings, Identity, Advanced.
+    ///
+    /// The second arm is deliberately `showTestnetAnchors` alone rather than
+    /// `showTestnetAnchors && isTestnet(...)`. An anchor on a chain the app does
+    /// not recognise satisfied NEITHER arm and was therefore invisible in both
+    /// modes: Pharos and HashKey anchors landed on chain and never appeared,
+    /// with no way for a holder to see them. Any chain we add from now on shows
+    /// up under the toggle without needing an app release first.
     private var shownAnchors: [AnchorEntry] {
-        anchors.filter {
-            ChainMark.isProduction($0.chain) || (showTestnetAnchors && ChainMark.isTestnet($0.chain))
-        }
+        anchors.filter { ChainMark.isProduction($0.chain) || showTestnetAnchors }
     }
 
     var body: some View {

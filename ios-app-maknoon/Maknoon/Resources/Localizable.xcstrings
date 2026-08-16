@@ -136244,191 +136244,6 @@
         }
       }
     },
-    "Hold ID document to phone": {
-      "extractionState": "manual",
-      "localizations": {
-        "aa": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Hawiyya warkat telefonal hay"
-          }
-        },
-        "am": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "መታወቂያ ሰነዱን በስልኩ ላይ ያዝ"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "قرّب وثيقة الهوية من الهاتف"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "আইডি নথি ফোনের কাছে ধরুন"
-          }
-        },
-        "ckb": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "بەڵگەنامەی ناسنامە لە مۆبایل نزیک بکەرەوە"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Ausweis an das Telefon halten"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Acerca el documento de identidad al teléfono"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "مدرک شناسایی را روی گوشی نگه دارید"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Ilapit ang dokumentong ID sa telepono"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Approchez le document d'identité du téléphone"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "יש להצמיד את מסמך הזהות לטלפון"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "पहचान दस्तावेज़ को फ़ोन से सटाएँ"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Appoggia il documento d'identità al telefono"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "身分証明書を端末にかざす"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "신분증을 휴대폰에 대십시오"
-          }
-        },
-        "ku": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Belgeya nasnameyê li telefonê bigire"
-          }
-        },
-        "ml": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "ഐഡി രേഖ ഫോണിനോട് ചേർത്ത് പിടിക്കുക"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Houd ID-document tegen telefoon"
-          }
-        },
-        "om": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Sanada eenyummaa bilbilatti qabi"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Encoste o documento de identidade ao telefone"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Приложите ID-документ к телефону"
-          }
-        },
-        "so": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Dukumeentiga aqoonsiga saar telefoonka"
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Shikilia hati ya utambulisho kwenye simu"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "அடையாள ஆவணத்தைத் தொலைபேசியில் வைத்திரு"
-          }
-        },
-        "ti": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "ሰነድ መንነት ናብ ሞባይል ኣጸግዕ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Kimlik belgesini telefona tutun"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "شناختی دستاویز فون سے لگائیں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Giữ giấy tờ tùy thân sát điện thoại"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "将身份证件贴近手机"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "將身分證件靠近手機"
-          }
-        }
-      }
-    },
     "Hold assets in a secure hardware wallet": {
       "localizations": {
         "aa": {
@@ -274219,187 +274034,188 @@
         }
       }
     },
-    "Show on-chain anchor badges for Testnet chains (Sepolia, Base Sepolia) on credential cards. Off by default; the credential itself always shows.": {
+    "Show on-chain anchor badges for Testnet chains on credential cards. Off by default; the credential itself always shows.": {
+      "comment": "Advanced settings footer. Deliberately does NOT name the test chains: the list changes as chains are added, and a stale list here was shipped in 30 locales.",
       "extractionState": "manual",
       "localizations": {
         "aa": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sumaq kaartitte amol Testnet Chainitteh (Sepolia, Base Sepolia) Chainil yan sabbito qalaamatitte ubullus. Qaadih alfimeh; sumaq isi nafsi inkih ubullumta."
+            "value": "Sumaq kaartitte amol Testnet Chainitteh Chainil yan sabbito qalaamatitte ubullus. Qaadih alfimeh; sumaq isi nafsi inkih ubullumta."
           }
         },
         "am": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "በክሬደንሻል ካርዶች ላይ ለTestnet ቼይኖች (Sepolia, Base Sepolia) የቼይን ላይ መልሕቅ ባጆችን አሳይ። በነባሪ ጠፍቷል፤ ክሬደንሻሉ ራሱ ሁልጊዜም ይታያል።"
+            "value": "በክሬደንሻል ካርዶች ላይ ለTestnet ቼይኖች የቼይን ላይ መልሕቅ ባጆችን አሳይ። በነባሪ ጠፍቷል፤ ክሬደንሻሉ ራሱ ሁልጊዜም ይታያል።"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "إظهار شارات المرساة على السلسلة لسلاسل Testnet (Sepolia, Base Sepolia) على بطاقات بيانات الاعتماد. مُعطّل بشكل افتراضي؛ وتظهر بيانات الاعتماد نفسها دائماً."
+            "value": "إظهار شارات المرساة على السلسلة لسلاسل Testnet على بطاقات بيانات الاعتماد. مُعطّل بشكل افتراضي؛ وتظهر بيانات الاعتماد نفسها دائماً."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ক্রেডেনশিয়াল কার্ডে Testnet চেইনের (Sepolia, Base Sepolia) অন-চেইন অ্যাঙ্কর ব্যাজ দেখান। ডিফল্টে বন্ধ; ক্রেডেনশিয়ালটি নিজে সবসময়ই দেখা যায়।"
+            "value": "ক্রেডেনশিয়াল কার্ডে Testnet চেইনের অন-চেইন অ্যাঙ্কর ব্যাজ দেখান। ডিফল্টে বন্ধ; ক্রেডেনশিয়ালটি নিজে সবসময়ই দেখা যায়।"
           }
         },
         "ckb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "نیشانەکانی لەنگەری لەسەر زنجیرە بۆ زنجیرەکانی Testnet (Sepolia، Base Sepolia) لەسەر کارتەکانی بڕوانامە پیشان بدە. بە بنەڕەت کوژاوەتەوە؛ خودی بڕوانامەکە هەمیشە پیشان دەدرێت."
+            "value": "نیشانەکانی لەنگەری لەسەر زنجیرە بۆ زنجیرەکانی Testnet لەسەر کارتەکانی بڕوانامە پیشان بدە. بە بنەڕەت کوژاوەتەوە؛ خودی بڕوانامەکە هەمیشە پیشان دەدرێت."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Auf Nachweiskarten On-chain-Anker-Abzeichen für Testnet-Chains (Sepolia, Base Sepolia) anzeigen. Standardmäßig aus; der Nachweis selbst wird immer angezeigt."
+            "value": "Auf Nachweiskarten On-chain-Anker-Abzeichen für Testnet-Chains anzeigen. Standardmäßig aus; der Nachweis selbst wird immer angezeigt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Muestra distintivos de anclaje on-chain para las cadenas Testnet (Sepolia, Base Sepolia) en las tarjetas de credencial. Desactivado por defecto; la credencial siempre se muestra."
+            "value": "Muestra distintivos de anclaje on-chain para las cadenas Testnet en las tarjetas de credencial. Desactivado por defecto; la credencial siempre se muestra."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "نشان‌های لنگر روی زنجیره برای زنجیره‌های Testnet (Sepolia، Base Sepolia) روی کارت‌های گواهی نمایش داده می‌شوند. به‌طور پیش‌فرض خاموش؛ خود گواهی همیشه نمایش داده می‌شود."
+            "value": "نشان‌های لنگر روی زنجیره برای زنجیره‌های Testnet روی کارت‌های گواهی نمایش داده می‌شوند. به‌طور پیش‌فرض خاموش؛ خود گواهی همیشه نمایش داده می‌شود."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ipakita ang mga on-chain anchor badge para sa mga Testnet chain (Sepolia, Base Sepolia) sa mga card ng kredensyal. Naka-off bilang default; palaging lumilitaw ang kredensyal mismo."
+            "value": "Ipakita ang mga on-chain anchor badge para sa mga Testnet chain sa mga card ng kredensyal. Naka-off bilang default; palaging lumilitaw ang kredensyal mismo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Afficher les badges d'ancrage on-chain des chaînes Testnet (Sepolia, Base Sepolia) sur les cartes d'attestation. Désactivé par défaut ; l'attestation elle-même est toujours affichée."
+            "value": "Afficher les badges d'ancrage on-chain des chaînes Testnet sur les cartes d'attestation. Désactivé par défaut ; l'attestation elle-même est toujours affichée."
           }
         },
         "he": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "הצגת תגי עוגן בשרשרת עבור שרשראות Testnet (Sepolia, Base Sepolia) בכרטיסי התעודות. כבוי כברירת מחדל; התעודה עצמה תמיד מוצגת."
+            "value": "הצגת תגי עוגן בשרשרת עבור שרשראות Testnet בכרטיסי התעודות. כבוי כברירת מחדל; התעודה עצמה תמיד מוצגת."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "क्रेडेंशियल कार्ड पर Testnet चेन (Sepolia, Base Sepolia) के लिए ऑन-चेन एंकर बैज दिखाएँ। डिफ़ॉल्ट रूप से बंद; क्रेडेंशियल खुद हमेशा दिखता है।"
+            "value": "क्रेडेंशियल कार्ड पर Testnet चेन के लिए ऑन-चेन एंकर बैज दिखाएँ। डिफ़ॉल्ट रूप से बंद; क्रेडेंशियल खुद हमेशा दिखता है।"
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Mostra i badge di ancoraggio on-chain per le chain Testnet (Sepolia, Base Sepolia) sulle carte delle credenziali. Disattivato per impostazione predefinita; la credenziale stessa è sempre visibile."
+            "value": "Mostra i badge di ancoraggio on-chain per le chain Testnet sulle carte delle credenziali. Disattivato per impostazione predefinita; la credenziale stessa è sempre visibile."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "クレデンシャルカードに、Testnetチェーン（Sepolia、Base Sepolia）のオンチェーンアンカーのバッジを表示します。デフォルトはオフです。クレデンシャル自体は常に表示されます。"
+            "value": "クレデンシャルカードに、Testnetチェーンのオンチェーンアンカーのバッジを表示します。デフォルトはオフです。クレデンシャル自体は常に表示されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "자격증명 카드에 Testnet 체인 (Sepolia, Base Sepolia)의 온체인 앵커 배지를 표시합니다. 기본값은 꺼짐이며, 자격증명 자체는 항상 표시됩니다."
+            "value": "자격증명 카드에 Testnet 체인의 온체인 앵커 배지를 표시합니다. 기본값은 꺼짐이며, 자격증명 자체는 항상 표시됩니다."
           }
         },
         "ku": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Li ser qertên bawernameyan nîşanên lengera li ser Chainê ji bo Chainên Testnet (Sepolia, Base Sepolia) nîşan bide. Bi awayê asayî girtî ye; bawername bi xwe her tim xuya dike."
+            "value": "Li ser qertên bawernameyan nîşanên lengera li ser Chainê ji bo Chainên Testnet nîşan bide. Bi awayê asayî girtî ye; bawername bi xwe her tim xuya dike."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ക്രെഡൻഷ്യൽ കാർഡുകളിൽ Testnet ചെയിനുകൾക്കുള്ള (Sepolia, Base Sepolia) ഓൺ-ചെയിൻ ആങ്കർ ബാഡ്ജുകൾ കാണിക്കുക. ഡിഫോൾട്ടായി ഓഫാണ്; ക്രെഡൻഷ്യൽ എപ്പോഴും കാണിക്കും."
+            "value": "ക്രെഡൻഷ്യൽ കാർഡുകളിൽ Testnet ചെയിനുകൾക്കുള്ള ഓൺ-ചെയിൻ ആങ്കർ ബാഡ്ജുകൾ കാണിക്കുക. ഡിഫോൾട്ടായി ഓഫാണ്; ക്രെഡൻഷ്യൽ എപ്പോഴും കാണിക്കും."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Toon on-chain ankerbadges voor Testnet-chains (Sepolia, Base Sepolia) op bewijskaarten. Standaard uit; het bewijs zelf wordt altijd getoond."
+            "value": "Toon on-chain ankerbadges voor Testnet-chains op bewijskaarten. Standaard uit; het bewijs zelf wordt altijd getoond."
           }
         },
         "om": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaardii waabii irratti, chainoota Testnet (Sepolia, Base Sepolia) kanaaf beekkamtii hundee chain irraa agarsiisi. Durtiidhaan cufaadha; waabiin mataan isaa yeroo hunda ni mul'ata."
+            "value": "Kaardii waabii irratti, chainoota Testnet kanaaf beekkamtii hundee chain irraa agarsiisi. Durtiidhaan cufaadha; waabiin mataan isaa yeroo hunda ni mul'ata."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Mostrar selos de ancoragem on-chain das cadeias Testnet (Sepolia, Base Sepolia) nos cartões de credencial. Desativado por predefinição; a credencial em si é sempre apresentada."
+            "value": "Mostrar selos de ancoragem on-chain das cadeias Testnet nos cartões de credencial. Desativado por predefinição; a credencial em si é sempre apresentada."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Показывать значки привязки в блокчейне для блокчейнов Testnet (Sepolia, Base Sepolia) на карточках удостоверений. По умолчанию выключено; само удостоверение показывается всегда."
+            "value": "Показывать значки привязки в блокчейне для блокчейнов Testnet на карточках удостоверений. По умолчанию выключено; само удостоверение показывается всегда."
           }
         },
         "so": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kaararka shahaadada ku muuji biladaha duubista silsiladda ee silsilooyinka Testnet (Sepolia, Base Sepolia). Si caadi ah way damisan tahay; shahaadada laftigeeda had iyo jeer way muuqataa."
+            "value": "Kaararka shahaadada ku muuji biladaha duubista silsiladda ee silsilooyinka Testnet. Si caadi ah way damisan tahay; shahaadada laftigeeda had iyo jeer way muuqataa."
           }
         },
         "sw": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Onyesha beji za nanga za on-chain kwa chain za Testnet (Sepolia, Base Sepolia) kwenye kadi za hati. Imezimwa kwa chaguomsingi; hati yenyewe huonyeshwa kila wakati."
+            "value": "Onyesha beji za nanga za on-chain kwa chain za Testnet kwenye kadi za hati. Imezimwa kwa chaguomsingi; hati yenyewe huonyeshwa kila wakati."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "அத்தாட்சி அட்டைகளில் Testnet செயின்களுக்கான (Sepolia, Base Sepolia) செயினில் உள்ள நங்கூரப் பேட்ஜ்களைக் காட்டு. இயல்பாக முடக்கப்பட்டுள்ளது; அத்தாட்சி எப்போதும் காட்டப்படும்."
+            "value": "அத்தாட்சி அட்டைகளில் Testnet செயின்களுக்கான செயினில் உள்ள நங்கூரப் பேட்ஜ்களைக் காட்டு. இயல்பாக முடக்கப்பட்டுள்ளது; அத்தாட்சி எப்போதும் காட்டப்படும்."
           }
         },
         "ti": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ኣብ ካርድታት ክረደንሻል ንTestnet ሰንሰለታት (Sepolia, Base Sepolia) ኣብ ሰንሰለት ዘለዉ መለለዪታት መልህቕ ኣርኢ. ብነባሪ ጠፊኡ ኣሎ; እቲ ክረደንሻል ባዕሉ ግና ወትሩ ይረአ."
+            "value": "ኣብ ካርድታት ክረደንሻል ንTestnet ሰንሰለታት ኣብ ሰንሰለት ዘለዉ መለለዪታት መልህቕ ኣርኢ. ብነባሪ ጠፊኡ ኣሎ; እቲ ክረደንሻል ባዕሉ ግና ወትሩ ይረአ."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kimlik bilgisi kartlarında Testnet zincirleri (Sepolia, Base Sepolia) için zincir üstü sabitleme rozetlerini göster. Varsayılan olarak kapalıdır; kimlik bilgisinin kendisi her zaman görünür."
+            "value": "Kimlik bilgisi kartlarında Testnet zincirleri için zincir üstü sabitleme rozetlerini göster. Varsayılan olarak kapalıdır; kimlik bilgisinin kendisi her zaman görünür."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "سند کارڈز پر Testnet چینز (Sepolia، Base Sepolia) کے آن چین اینکر نشان دکھائیں۔ ڈیفالٹ طور پر بند؛ سند خود ہمیشہ دکھائی دیتی ہے۔"
+            "value": "سند کارڈز پر Testnet چینز کے آن چین اینکر نشان دکھائیں۔ ڈیفالٹ طور پر بند؛ سند خود ہمیشہ دکھائی دیتی ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Hiện huy hiệu neo trên chuỗi cho các chuỗi Testnet (Sepolia, Base Sepolia) trên thẻ chứng chỉ. Mặc định tắt; bản thân chứng chỉ luôn hiển thị."
+            "value": "Hiện huy hiệu neo trên chuỗi cho các chuỗi Testnet trên thẻ chứng chỉ. Mặc định tắt; bản thân chứng chỉ luôn hiển thị."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在凭证卡片上显示测试网（Testnet）链（Sepolia、Base Sepolia）的链上锚点徽章。默认关闭；凭证本身始终显示。"
+            "value": "在凭证卡片上显示测试网（Testnet）链的链上锚点徽章。默认关闭；凭证本身始终显示。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "在憑證卡片上顯示 Testnet 鏈（Sepolia、Base Sepolia）的鏈上錨定標章。預設為關閉；憑證本身一律會顯示。"
+            "value": "在憑證卡片上顯示 Testnet 鏈的鏈上錨定標章。預設為關閉；憑證本身一律會顯示。"
           }
         }
       }
@@ -295449,6 +295265,192 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "點按 + 貼上合約地址。應用程式會從鏈上讀取符號與小數位數。"
+          }
+        }
+      }
+    },
+    "Tap ID document": {
+      "comment": "NFC. The user holds the document against the phone until the chip is read; this is NOT a touchscreen tap. English says \"Tap\" because that is the verb people know from contactless payments, but translate it as HOLD AGAINST / PRESS TO THE PHONE. Two translators independently reported that rendering the touchscreen sense here tells someone to press their passport on the screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hawiyya warkat telefonal hay"
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "መታወቂያ ሰነዱን በስልኩ ላይ ያዝ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "قرّب وثيقة الهوية من الهاتف"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "আইডি নথি ফোনের কাছে ধরুন"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بەڵگەنامەی ناسنامە لە مۆبایل نزیک بکەرەوە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ausweis an das Telefon halten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Acerca el documento de identidad al teléfono"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مدرک شناسایی را روی گوشی نگه دارید"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ilapit ang dokumentong ID sa telepono"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Approchez le document d'identité du téléphone"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "יש להצמיד את מסמך הזהות לטלפון"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "पहचान दस्तावेज़ को फ़ोन से सटाएँ"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Appoggia il documento d'identità al telefono"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "身分証明書を端末にかざす"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "신분증을 휴대폰에 대십시오"
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Belgeya nasnameyê li telefonê bigire"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഐഡി രേഖ ഫോണിനോട് ചേർത്ത് പിടിക്കുക"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Houd ID-document tegen telefoon"
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sanada eenyummaa bilbilatti qabi"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Encoste o documento de identidade ao telefone"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Приложите ID-документ к телефону"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dukumeentiga aqoonsiga saar telefoonka"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Shikilia hati ya utambulisho kwenye simu"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "அடையாள ஆவணத்தைத் தொலைபேசியில் வைத்திரு"
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ሰነድ መንነት ናብ ሞባይል ኣጸግዕ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kimlik belgesini telefona tutun"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "شناختی دستاویز فون سے لگائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Giữ giấy tờ tùy thân sát điện thoại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "将身份证件贴近手机"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "將身分證件靠近手機"
           }
         }
       }

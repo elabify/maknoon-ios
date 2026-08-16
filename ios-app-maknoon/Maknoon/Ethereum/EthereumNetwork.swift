@@ -36,6 +36,15 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
     /// ADI Foundation and slated to host the regulated AED "LARA"
     /// stablecoin. Mainnet not public yet.
     case adiTestnet
+    /// Pharos Atlantic testnet. Parallel-EVM L1; PHRS is the testnet gas token
+    /// (mainnet's is PROS). Musnad anchors credential batch roots here.
+    /// Note Pharos runs two testnets and only Atlantic (688689) is reachable;
+    /// the older 688688 endpoint is not usable.
+    case pharosAtlanticTestnet
+    /// HashKey Chain testnet. OP-Stack L2; HSK is the gas token on both its
+    /// testnet and its mainnet. Funded by bridging Sepolia ETH plus a
+    /// rate-limited faucet.
+    case hashkeyTestnet
 
     /// Display ordering used by every Picker / list in the app.
     /// Ethereum mainnet is always first; everything else is sorted
@@ -73,6 +82,8 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
         case .baseSepolia:       return 84532
         case .optimismSepolia:   return 11155420
         case .adiTestnet:        return 99999
+        case .hashkeyTestnet:    return 133
+        case .pharosAtlanticTestnet: return 688689
         }
     }
 
@@ -96,6 +107,8 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
         case .baseSepolia:       return "Base Sepolia"
         case .optimismSepolia:   return "OP Sepolia"
         case .adiTestnet:        return "ADI Testnet"
+        case .hashkeyTestnet:    return "HashKey Testnet"
+        case .pharosAtlanticTestnet: return "Pharos Atlantic Testnet"
         }
     }
 
@@ -112,6 +125,8 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
         case .mantle:            return "MNT"
         case .hyperliquid:       return "HYPE"
         case .adiTestnet:        return "ADI"
+        case .hashkeyTestnet:    return "HSK"
+        case .pharosAtlanticTestnet: return "PHRS"
         }
     }
 
@@ -138,7 +153,8 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
         case .polygonZkEvm:      return "polygonzkevm"
         case .hyperliquid:       return nil
         case .sepolia, .arbitrumSepolia, .baseSepolia, .optimismSepolia,
-             .adiTestnet:        return nil
+             .adiTestnet, .pharosAtlanticTestnet,
+             .hashkeyTestnet:    return nil
         }
     }
 
@@ -159,7 +175,7 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
         case .mantle:      return "mantle"
         case .hyperliquid: return "hyperliquid"
         case .sepolia, .arbitrumSepolia, .baseSepolia, .optimismSepolia,
-             .adiTestnet:
+             .adiTestnet, .pharosAtlanticTestnet, .hashkeyTestnet:
             return nil
         }
     }
@@ -169,7 +185,7 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
     var isTestnet: Bool {
         switch self {
         case .sepolia, .arbitrumSepolia, .baseSepolia, .optimismSepolia,
-             .adiTestnet:
+             .adiTestnet, .pharosAtlanticTestnet, .hashkeyTestnet:
             return true
         default: return false
         }
@@ -185,7 +201,8 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
         case .polygon:                                  return .sidechain
         case .sepolia, .arbitrumSepolia,
              .baseSepolia, .optimismSepolia,
-             .adiTestnet:                               return .testnet
+             .adiTestnet, .pharosAtlanticTestnet,
+             .hashkeyTestnet:                           return .testnet
         }
     }
 
@@ -223,6 +240,11 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
         case .baseSepolia:       return "https://sepolia.base.org"
         case .optimismSepolia:   return "https://sepolia.optimism.io"
         case .adiTestnet:        return "https://rpc.ab.testnet.adifoundation.ai/"
+        case .hashkeyTestnet:    return "https://testnet.hsk.xyz"
+        // Atlantic (688689). NOT testnet.dplabs-internal.com (688688): that host
+        // serves a certificate for a different name and returns 503, so URLSession
+        // rejects it before the RPC is even reached.
+        case .pharosAtlanticTestnet: return "https://atlantic.dplabs-internal.com"
         }
     }
 
@@ -248,6 +270,12 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
         case .baseSepolia:       return "https://sepolia.basescan.org"
         case .optimismSepolia:   return "https://sepolia-optimism.etherscan.io"
         case .adiTestnet:        return "https://explorer.ab.testnet.adifoundation.ai"
+        // The redirect target, not the documented host: testnet-explorer.hsk.xyz
+        // answers 301. Harmless for these GETs (URLSession follows it) but it
+        // costs a round trip, and the same stale host silently broke contract
+        // verification server-side, where a 301 drops the POST body.
+        case .hashkeyTestnet:    return "https://testnet-explorer.hskchain.net"
+        case .pharosAtlanticTestnet: return "https://atlantic.pharosscan.xyz"
         }
     }
 
@@ -285,6 +313,14 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
         // explorer.ab.testnet.adifoundation.ai serves only HTML;
         // its Etherscan-compatible API is on a sibling subdomain.
         case .adiTestnet:        return "https://explorer-api.ab.testnet.adifoundation.ai/api"
+        case .hashkeyTestnet:    return "https://testnet-explorer.hskchain.net/api"
+        // Pharos Atlantic has no Etherscan-style read API. Probed 2026-08-14:
+        // atlantic.pharosscan.xyz/api?module=account&action=txlist returns 404 with
+        // the SPA shell. The socialscan command_api that DOES answer for this chain
+        // is a contract-VERIFICATION endpoint, so pointing history at it would
+        // yield an empty list with no error, which is worse than no API at all.
+        // Nil means the wallet falls back to RPC-only history, as Hyperliquid does.
+        case .pharosAtlanticTestnet: return nil
         case .hyperliquid:       return nil
         }
     }

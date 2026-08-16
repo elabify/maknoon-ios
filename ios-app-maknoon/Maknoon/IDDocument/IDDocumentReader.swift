@@ -299,7 +299,13 @@ final class IDDocumentReader {
     static func nfcDisplayMessage(for message: NFCViewDisplayMessage) -> String? {
         switch message {
         case .requestPresentPassport:
-            return Loc.t("Hold your iPhone near your passport.")
+            // The system NFC sheet covers the app, so this is the ONLY text a
+            // scanning user sees. The placement guidance used to live in
+            // TapIDDocumentSheet.scanningStep, which renders behind that sheet
+            // and is therefore unreachable on iOS. Same string as the sheet, so
+            // it carries its existing 30 locales rather than needing new ones.
+            return Loc.t("Hold your iPhone near your passport.") + "\n\n"
+                + Loc.t("Passports vary. Try to place the phone on the center of the inside back cover of the passport, or on the photo page, or the front cover.")
         case .authenticatingWithPassport(let progress):
             return Loc.t("Reading and checking the passport chip on this phone.") + "\n\n" + nfcProgressBar(progress)
         case .readingDataGroupProgress(_, let progress):

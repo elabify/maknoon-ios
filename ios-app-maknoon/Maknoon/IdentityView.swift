@@ -126,7 +126,7 @@ struct IdentityView: View {
                     Button {
                         showTapIDDocument = true
                     } label: {
-                        Label("Hold ID document to phone", systemImage: "wave.3.right.circle")
+                        Label("Tap ID document", systemImage: "wave.3.right.circle")
                     }
                     #endif
                 } label: {

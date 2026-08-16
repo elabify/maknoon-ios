@@ -7,8 +7,9 @@ with the trust-critical cryptography in shared, audited native cores.
 
 ## Repository layout
 
-The app lives in `ios-app-maknoon/`. Its native cores are **git submodules** checked
-out at the sibling paths the Xcode project expects:
+The app lives in `ios-app-maknoon/`, and the embeddable SDK it shares its
+cryptography with lives in `ios-sdk-musnad/` (see below). The native cores are
+**git submodules** checked out at the sibling paths the Xcode project expects:
 
 | Path | Submodule |
 |------|-----------|
@@ -20,6 +21,27 @@ out at the sibling paths the Xcode project expects:
 | `trezor-core-rs/` | Trezor (THP v2 / BLE) core for all four chains |
 
 These are the same cores a companion Android app builds against.
+
+## The embeddable SDK (`ios-sdk-musnad/`)
+
+`MaknoonSDK` is a Swift Package that vends the identity and wallet surface a host
+application embeds, rather than the whole app. It has **no binary dependencies**,
+so it builds and tests on its own with no Rust toolchain and no simulator:
+
+```sh
+cd ios-sdk-musnad
+swift build && swift test
+```
+
+Read `ios-sdk-musnad/README.md` before integrating. Two things are worth knowing
+up front, because they decide whether it fits a given project:
+
+- The package vends exactly **one** library product, and the engine behind it is
+  not importable. That is what lets the public surface be a promise rather than a
+  convention.
+- Several facades are **present but deferred** in this release and throw an error
+  naming what they wait on, rather than returning a plausible empty value. The
+  README's table says which.
 
 ## Clone (with submodules)
 
