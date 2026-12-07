@@ -23,10 +23,14 @@ struct VerifyOtherSheet: View {
     /// HAVID X.509 cross-endorsement (ADR-0051). Empty = HAVID stays unresolved.
     var knownIssuerBaseURLs: [URL] = []
     /// Effective RPC per CAIP-2 chain from the app's Ethereum network settings
-    /// (honoring per-network overrides). Identity checks use the Sepolia entry;
+    /// (honoring per-network overrides). Identity checks use `identityChain`;
     /// revocation + root use whichever chain the credential is anchored on (e.g.
     /// Base Sepolia), so anchoring is not limited to a single chain.
     var chainRPCs: [String: String] = [:]
+    /// CAIP-2 chain whose IdentityRegistry answers "is this issuer real",
+    /// from Settings. Distinct from the anchor chain, which the credential
+    /// names and which is never substituted.
+    var identityChain: String = VerificationPreferences.defaultIdentityChain
 
     enum Phase {
         case requestingPermission
@@ -407,6 +411,20 @@ struct VerifyOtherSheet: View {
         .padding(.vertical, 1)
     }
 
+    /// Registries for the configured identity chain, or nil when this build
+    /// pins none for it.
+    ///
+    /// Nil rather than a Sepolia fallback. Falling back would read a DIFFERENT
+    /// chain's IdentityRegistry and report whatever it said about this issuer,
+    /// which for an issuer registered only on Polygon is a confident "not
+    /// registered". Saying nothing is the honest answer.
+    private func identityRegistryConfig() -> RegistryConfig? {
+        let rpc = chainRPCs[identityChain]
+            ?? EthereumNetwork.forCAIP2(identityChain)?.defaultRPCURL
+        guard let rpc else { return nil }
+        return RegistryConfig.forCAIP2(identityChain, rpcURL: rpc)
+    }
+
     /// Run the online pass. When `p` is nil (a retry), reuse the current verdict's
     /// presentation captured at display time is not available, so retry only
     /// re-runs when a presentation is in scope; the primary path passes it.
@@ -416,15 +434,24 @@ struct VerifyOtherSheet: View {
         // Passport CSCA cert id, when disclosed, drives the CSCA provenance tier.
         var cscaCertId: String?
         if case .string(let s)? = v.disclosed["cscaCertId"] { cscaCertId = s }
-        // Identity checks run on Sepolia (the issuer's identity chain); registry
-        // addresses are the bundled Sepolia deployment, RPC from the app settings.
-        let identityRPC = chainRPCs["eip155:11155111"] ?? EthereumNetwork.sepolia.defaultRPCURL
-        let config = RegistryConfig.sepolia(rpcURL: identityRPC)
+        // Identity checks run on the configured identity chain, whose registry
+        // addresses this build pins; RPC comes from the app's network settings.
+        guard let config = identityRegistryConfig() else {
+            // Not localized, matching OnChainVerifier's own "No RPC configured":
+            // this branch is a programming error, not a user state. The picker
+            // is populated FROM RegistryConfig.pinnedChains and the store
+            // rejects anything outside it, so reaching here means pinnedChains
+            // and forCAIP2 have drifted apart. A translated string would imply
+            // it is something the user can be in and act on.
+            onChain = .unreachable("No pinned registry for \(identityChain)")
+            return
+        }
         // Revocation + root run on the chain the credential is ACTUALLY anchored
-        // on. Pick the first anchor whose chain the app can reach (has an RPC),
-        // preferring Sepolia; use the RevocationRegistry address the anchor names.
+        // on. Prefer an anchor on the identity chain so both halves agree when
+        // they can, then any anchor the app has an RPC for; use the
+        // RevocationRegistry address the anchor itself names.
         let anchors = p.anchor?.anchors ?? []
-        let anchor = anchors.first(where: { $0.chain == "eip155:11155111" && chainRPCs[$0.chain] != nil })
+        let anchor = anchors.first(where: { $0.chain == identityChain && chainRPCs[$0.chain] != nil })
             ?? anchors.first(where: { chainRPCs[$0.chain] != nil })
         onChain = await OnChainVerifier(config: config)
             .verify(header: p.header, headerSig: p.headerSig, cscaCertIdHex: cscaCertId,
@@ -488,10 +515,18 @@ struct VerifyOtherSheet: View {
     private func runBadgeChecks(_ b: BadgePayload) async {
         onChainRunning = true
         defer { onChainRunning = false }
-        let identityRPC = chainRPCs["eip155:11155111"] ?? EthereumNetwork.sepolia.defaultRPCURL
-        let config = RegistryConfig.sepolia(rpcURL: identityRPC)
+        guard let config = identityRegistryConfig() else {
+            // Not localized, matching OnChainVerifier's own "No RPC configured":
+            // this branch is a programming error, not a user state. The picker
+            // is populated FROM RegistryConfig.pinnedChains and the store
+            // rejects anything outside it, so reaching here means pinnedChains
+            // and forCAIP2 have drifted apart. A translated string would imply
+            // it is something the user can be in and act on.
+            onChain = .unreachable("No pinned registry for \(identityChain)")
+            return
+        }
         let anchors = b.anchors ?? b.anchor.map { [$0] } ?? []
-        let anchor = anchors.first(where: { $0.chain == "eip155:11155111" && chainRPCs[$0.chain] != nil })
+        let anchor = anchors.first(where: { $0.chain == identityChain && chainRPCs[$0.chain] != nil })
             ?? anchors.first(where: { chainRPCs[$0.chain] != nil })
         let ref = await OnChainVerifier(config: config).verifyReference(
             did: b.iss, cid: b.cid, iat: b.iat, cscaCertIdHex: nil,

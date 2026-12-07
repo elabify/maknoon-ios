@@ -82,6 +82,23 @@ struct NetworksDestination: View {
             }
 
             Section {
+                Picker(Loc.t("Identity network"), selection: identityChainBinding) {
+                    ForEach(RegistryConfig.pinnedChains, id: \.self) { caip2 in
+                        Text(RegistryConfig.chainLabel(caip2)).tag(caip2)
+                    }
+                }
+            } header: {
+                Text("Credential verification")
+            } footer: {
+                // Says what it does NOT control, because the obvious reading is
+                // that this picks "the network credentials are checked on", and
+                // it does not. An anchor names its own chain and is always read
+                // there; substituting another chain would turn "I cannot see
+                // that chain" into a confident "not anchored".
+                Text("Which network is asked whether a credential's issuer is registered and still active. Revocation and anchor checks always run on the network the credential itself names, whatever is selected here.")
+            }
+
+            Section {
                 DisclosureGroup("Advanced", isExpanded: $advancedExpanded) {
                     Text("WalletConnect Relay")
                         .font(.footnote.weight(.semibold))
@@ -102,6 +119,15 @@ struct NetworksDestination: View {
         .navigationTitle("Networks")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { wcRelayHost = store.ethereumSettings.walletConnectRelayHost }
+    }
+
+    /// The picker writes through the @Observable store, which validates the
+    /// value against the chains this build actually pins registries for.
+    private var identityChainBinding: Binding<String> {
+        Binding(
+            get: { store.verificationPreferences.identityChain },
+            set: { store.verificationPreferences.identityChain = $0 }
+        )
     }
 
     /// Normalize (strip scheme + trailing slashes) and persist the relay host.

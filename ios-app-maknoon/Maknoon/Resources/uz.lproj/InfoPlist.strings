@@ -1,0 +1,6 @@
+/* Uzbek (uz). Generated from the translation memory; the source of truth is
+   tm/uz.json, not this file. */
+"NFCReaderUsageDescription" = "Maknoon NFC orqali YubiKeyni iPhonening yuqori qismiga tekkizganingizda oʻqiydi, shuningdek telefonni suratli sahifaga tekkizganingizda ID hujjatlarni oʻqiydi.";
+"NSBluetoothAlwaysUsageDescription" = "Maknoon imzolash uchun Ledger uskuna hamyoniga ulanishda Bluetooth-dan foydalanadi. Serverga hech qanday maʼlumot yuborilmaydi.";
+"NSCameraUsageDescription" = "Guvohnoma qabul qilganingizda beruvchilarning QR kodlarini skanerlash uchun Maknoonga kamera ruxsati kerak.";
+"NSFaceIDUsageDescription" = "Maknoon ilovani qulfdan chiqarish va hamyon hamda guvohnoma kalitlaringiz bilan imzolashga ruxsat berish uchun Face ID-dan foydalanadi.";

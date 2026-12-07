@@ -25,7 +25,7 @@ public final class MaknoonSDK: Sendable {
     /// so a constant that disagrees with the artifact a host resolved names a
     /// release that never existed. A version only a human keeps in step does not
     /// stay in step.
-    public static let version = "0.7.2"
+    public static let version = "0.7.3"
 
     public let identity: any MusnadIdentity
     public let credentials: any MusnadCredentials

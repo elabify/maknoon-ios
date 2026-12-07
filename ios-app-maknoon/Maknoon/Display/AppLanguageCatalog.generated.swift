@@ -23,43 +23,44 @@ enum AppLanguageCatalog {
     /// Ordered by English name so the picker's order does not shift when the UI
     /// language changes.
     static let all: [Entry] = [
-        Entry(code: "en", englishName: "English", selfName: "English", isRTL: false),
-        Entry(code: "ar", englishName: "Arabic", selfName: "العربية", isRTL: true),
-        Entry(code: "zh-Hans", englishName: "Chinese (Simplified)", selfName: "简体中文", isRTL: false),
-        Entry(code: "zh-Hant", englishName: "Chinese (Traditional)", selfName: "繁體中文", isRTL: false),
-        Entry(code: "es", englishName: "Spanish", selfName: "Español", isRTL: false),
-        Entry(code: "hi", englishName: "Hindi", selfName: "हिन्दी", isRTL: false),
-        Entry(code: "fil", englishName: "Filipino", selfName: "Filipino", isRTL: false),
-        Entry(code: "pt", englishName: "Portuguese", selfName: "Português", isRTL: false),
-        Entry(code: "ja", englishName: "Japanese", selfName: "日本語", isRTL: false),
-        Entry(code: "ru", englishName: "Russian", selfName: "Русский", isRTL: false),
-        Entry(code: "ur", englishName: "Urdu", selfName: "اردو", isRTL: true),
-        Entry(code: "fr", englishName: "French", selfName: "Français", isRTL: false),
-        Entry(code: "de", englishName: "German", selfName: "Deutsch", isRTL: false),
-        Entry(code: "ku", englishName: "Kurdish (Kurmanji)", selfName: "Kurmancî", isRTL: false),
-        Entry(code: "ckb", englishName: "Kurdish (Sorani)", selfName: "کوردیی ناوەندی", isRTL: true),
-        Entry(code: "bn", englishName: "Bengali", selfName: "বাংলা", isRTL: false),
-        Entry(code: "ml", englishName: "Malayalam", selfName: "മലയാളം", isRTL: false),
-        Entry(code: "ta", englishName: "Tamil", selfName: "தமிழ்", isRTL: false),
-        Entry(code: "he", englishName: "Hebrew", selfName: "עברית", isRTL: true),
-        Entry(code: "fa", englishName: "Persian", selfName: "فارسی", isRTL: true),
-        Entry(code: "ko", englishName: "Korean", selfName: "한국어", isRTL: false),
-        Entry(code: "it", englishName: "Italian", selfName: "Italiano", isRTL: false),
-        Entry(code: "nl", englishName: "Dutch", selfName: "Nederlands", isRTL: false),
-        Entry(code: "tr", englishName: "Turkish", selfName: "Türkçe", isRTL: false),
-        Entry(code: "sw", englishName: "Swahili", selfName: "Kiswahili", isRTL: false),
         Entry(code: "aa", englishName: "Afar", selfName: "Qafar af", isRTL: false),
         Entry(code: "am", englishName: "Amharic", selfName: "አማርኛ", isRTL: false),
+        Entry(code: "ar", englishName: "Arabic", selfName: "العربية", isRTL: true),
+        Entry(code: "bn", englishName: "Bengali", selfName: "বাংলা", isRTL: false),
+        Entry(code: "zh-Hans", englishName: "Chinese (Simplified)", selfName: "简体中文", isRTL: false),
+        Entry(code: "zh-Hant", englishName: "Chinese (Traditional)", selfName: "繁體中文", isRTL: false),
+        Entry(code: "nl", englishName: "Dutch", selfName: "Nederlands", isRTL: false),
+        Entry(code: "en", englishName: "English", selfName: "English", isRTL: false),
+        Entry(code: "fil", englishName: "Filipino", selfName: "Filipino", isRTL: false),
+        Entry(code: "fr", englishName: "French", selfName: "Français", isRTL: false),
+        Entry(code: "de", englishName: "German", selfName: "Deutsch", isRTL: false),
+        Entry(code: "he", englishName: "Hebrew", selfName: "עברית", isRTL: true),
+        Entry(code: "hi", englishName: "Hindi", selfName: "हिन्दी", isRTL: false),
+        Entry(code: "it", englishName: "Italian", selfName: "Italiano", isRTL: false),
+        Entry(code: "ja", englishName: "Japanese", selfName: "日本語", isRTL: false),
+        Entry(code: "ko", englishName: "Korean", selfName: "한국어", isRTL: false),
+        Entry(code: "ku", englishName: "Kurdish (Kurmanji)", selfName: "Kurmancî", isRTL: false),
+        Entry(code: "ckb", englishName: "Kurdish (Sorani)", selfName: "کوردیی ناوەندی", isRTL: true),
+        Entry(code: "ml", englishName: "Malayalam", selfName: "മലയാളം", isRTL: false),
         Entry(code: "om", englishName: "Oromo", selfName: "Oromoo", isRTL: false),
+        Entry(code: "fa", englishName: "Persian", selfName: "فارسی", isRTL: true),
+        Entry(code: "pt", englishName: "Portuguese", selfName: "Português", isRTL: false),
+        Entry(code: "ru", englishName: "Russian", selfName: "Русский", isRTL: false),
         Entry(code: "so", englishName: "Somali", selfName: "Soomaali", isRTL: false),
+        Entry(code: "es", englishName: "Spanish", selfName: "Español", isRTL: false),
+        Entry(code: "sw", englishName: "Swahili", selfName: "Kiswahili", isRTL: false),
+        Entry(code: "ta", englishName: "Tamil", selfName: "தமிழ்", isRTL: false),
         Entry(code: "ti", englishName: "Tigrinya", selfName: "ትግርኛ", isRTL: false),
+        Entry(code: "tr", englishName: "Turkish", selfName: "Türkçe", isRTL: false),
+        Entry(code: "ur", englishName: "Urdu", selfName: "اردو", isRTL: true),
+        Entry(code: "uz", englishName: "Uzbek", selfName: "Oʻzbekcha", isRTL: false),
         Entry(code: "vi", englishName: "Vietnamese", selfName: "Tiếng Việt", isRTL: false),
     ]
 
     /// The single source of the RTL set. Five locales, derived from ICU
     /// character direction rather than guessed from the script name: `ku`
     /// (Kurmanji) is Latin and therefore LTR, unlike `ckb` (Sorani).
-    static let rtlCodes: Set<String> = ["ar", "ur", "ckb", "he", "fa"]
+    static let rtlCodes: Set<String> = ["ar", "he", "ckb", "fa", "ur"]
 
     static func entry(for code: String) -> Entry? {
         all.first { $0.code == code }

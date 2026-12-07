@@ -62,6 +62,20 @@ enum EthereumNetwork: String, Codable, CaseIterable, Sendable {
 
     /// EIP-155 chain id. Used in transaction signing and shown on
     /// the per-network settings page.
+    /// The network a CAIP-2 `eip155:<id>` names, or nil for a non-EVM
+    /// namespace or a chain this wallet does not know.
+    ///
+    /// Mirrors Android's `EthereumNetwork.fromChainId`. iOS had no reverse
+    /// lookup, so every caller needing one wrote its own literal map. The
+    /// holder's on-chain verification shipped a two-entry dictionary as a
+    /// result, which silently made every other anchor chain unverifiable:
+    /// not reported as unsupported, just absent, so the anchor was skipped.
+    static func forCAIP2(_ caip2: String) -> EthereumNetwork? {
+        let parts = caip2.lowercased().split(separator: ":", maxSplits: 1)
+        guard parts.count == 2, parts[0] == "eip155", let id = UInt64(parts[1]) else { return nil }
+        return allCases.first { $0.chainId == id }
+    }
+
     var chainId: UInt64 {
         switch self {
         case .mainnet:           return 1

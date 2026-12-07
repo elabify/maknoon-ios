@@ -22,7 +22,7 @@ struct ChainMark {
     /// in the clients — they are admin-only in the issuer console (ADR-0040).
     /// An explicit production allowlist, not a testnet heuristic (CAIP-2 84532
     /// has no "sepolia" substring to match on).
-    static let productionChains: Set<String> = ["eip155:1", "eip155:8453"]
+    static let productionChains: Set<String> = ["eip155:1", "eip155:8453", "eip155:137"]
 
     /// True for chains the clients display by default. Drives the anchor filter
     /// so testnet pins are hidden unless the holder opts in (Settings, Identity,
@@ -53,7 +53,11 @@ struct ChainMark {
             return ChainMark(name: "Polygon", assetName: nil, glyph: "P", color: Color(hex: 0x8247e5), isTestnet: false)
         // ADR-0078. Named so these read as themselves; NOT added to
         // productionChains, which stays the deliberate gate on what a holder
-        // sees by default.
+        // sees by default. Polygon above IS in that set, as of the eip155:137
+        // rollout: it is a live anchor chain carrying real credentials, so an
+        // anchor there has to be visible without the testnet opt-in. Android's
+        // PRODUCTION_CHAINS must carry the same entry; the two sets are one
+        // decision expressed twice.
         case id == "eip155:1672":
             return ChainMark(name: "Pharos", assetName: nil, glyph: "P", color: Color(hex: 0x00b3a4), isTestnet: false)
         case id == "eip155:688689":

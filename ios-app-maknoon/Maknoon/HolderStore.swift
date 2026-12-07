@@ -137,6 +137,10 @@ final class HolderStore {
     /// can pattern-match.
     let ethereumWalletStore = EthereumWalletStore()
     let ethereumSettings = EthereumSettings()
+
+    /// Which chain the verifier asks about an issuer's identity. Distinct from
+    /// ethereumSettings, which is about the holder's own wallets.
+    let verificationPreferences = VerificationPreferences()
     /// User-defined EVM networks. Picked from the wallet's network
     /// dropdown alongside built-in cases (mainnet, Sepolia, …).
     let ethereumCustomNetworks = CustomNetworkStore()
@@ -362,6 +366,7 @@ final class HolderStore {
         bitcoinLabels.reload()
         ethereumWalletStore.reload()
         ethereumSettings.reload()
+        verificationPreferences.reload()
         ethereumCustomNetworks.reload()
         ethereumTokenStore.reload()
         ethereumTokenRegistry.reload()
@@ -503,12 +508,18 @@ final class HolderStore {
         // stale copy (e.g. restore-time reissuance hands back a fresh
         // credential with a new cid but the same iss/sub/schema). The
         // user's nickname is carried over to the replacement.
+        // Same (iss, sub, schema) is NOT enough on its own: some schemas
+        // describe one of many things rather than one fixed thing. Two wallet
+        // attestations for two different wallets match on all three, so
+        // superseding on that alone silently destroyed the first binding.
+        // CredentialInstanceKey says which claims identify the instance.
         let superseded = credentials.filter {
             $0.header.iss == cred.header.iss
             && $0.header.sub == cred.header.sub
             && $0.header.schema == cred.header.schema
             && $0.id != cred.id
             && $0.header.iat <= cred.header.iat
+            && CredentialInstanceKey.sameInstance($0, cred, schema: cred.header.schema)
         }
         if let inherited = superseded.compactMap({ nickname(for: $0.id) }).first,
            nickname(for: cred.id) == nil {

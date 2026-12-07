@@ -38,6 +38,7 @@
 		12A629BB9600B7E661ADCEFE /* BitcoinWalletStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92900A319F58CD7FCFE1127 /* BitcoinWalletStore.swift */; };
 		14E6E252913C2A345A40098E /* MockHardwareWallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 448C77471A8896830BAA6871 /* MockHardwareWallet.swift */; };
 		15B293C812C935560222CC1E /* EthereumMessageSign.swift in Sources */ = {isa = PBXBuildFile; fileRef = D88B7459DF5757204D554460 /* EthereumMessageSign.swift */; };
+		17594E9D01A436DA49632BA7 /* EthereumNetworkCAIP2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FFB34940DF827601A0ED2C /* EthereumNetworkCAIP2Tests.swift */; };
 		1B44F8758505FDEB27970BD1 /* AppAttestVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7731704DB7EF3249B51DAC3 /* AppAttestVerifier.swift */; };
 		1BC662600CC4C011B909BE60 /* IDDocumentCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD727F20C7D3E99123272BA8 /* IDDocumentCard.swift */; };
 		1D62C327CF2D60AE5DAC8598 /* LocalPassportCredentialTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05C1D115C59094CAEA05FDA1 /* LocalPassportCredentialTests.swift */; };
@@ -183,6 +184,7 @@
 		79221EC0C777168F23833C05 /* SecondFactorWrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F104DB45B0857837DC368132 /* SecondFactorWrap.swift */; };
 		79D756B845E80C0A041DFF0F /* HelpChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 490F29C3C1F1D3C5CC956CEB /* HelpChip.swift */; };
 		7A299A6C6307AF29B250F3EE /* EthereumSendEncodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746A0308D5A096F0C7DAAC20 /* EthereumSendEncodingTests.swift */; };
+		7A3CA52A610CFAC8D9CA9140 /* VerificationPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C73935CFA07CFD1E84350E6 /* VerificationPreferences.swift */; };
 		7AC6CD6E0E6DE175AC1D4B40 /* ElabifyCore in Frameworks */ = {isa = PBXBuildFile; productRef = F66600E21BBDD0914E86A2EB /* ElabifyCore */; };
 		7AD8DDBB23570F67A0880836 /* FiatPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24AF6BC078BE81D91DE8DDF3 /* FiatPreferences.swift */; };
 		7B0B96AB26B39427F0CED94A /* IDDocumentReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F78685D41442087FA588F8FD /* IDDocumentReader.swift */; };
@@ -271,6 +273,7 @@
 		B5BBBFB3CA8739848F8066B9 /* AddressBookEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3815B7C83F9E66BE08B5B726 /* AddressBookEntry.swift */; };
 		B5C4574F7B0BD16040965E40 /* CommerceBitcoinPayment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3ACE776EC49BEED5ECE3E7E /* CommerceBitcoinPayment.swift */; };
 		B6166C906C45B6C65B6DAA66 /* DeviceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF949F2A61EA01E1CE577AF9 /* DeviceDetailView.swift */; };
+		B68F96682DB08B72CB063C66 /* CredentialInstanceKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16CDE1ED38C3D807CEE647C0 /* CredentialInstanceKey.swift */; };
 		B6D765168955AC7BE03FE1B9 /* IssuerIdentityResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82B93E5736DDBD081D26D8D1 /* IssuerIdentityResolver.swift */; };
 		B947EA979F48EB35D86538D0 /* BitcoinSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7AC3A17F5D0CDFEF504C45 /* BitcoinSettings.swift */; };
 		B95F0E3C8B80B38158639F32 /* MiniAppInfoBridgeHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40A95AB5B1ECA5BC102B967C /* MiniAppInfoBridgeHandlers.swift */; };
@@ -303,6 +306,7 @@
 		CB162465B2DE29BC8A1E245A /* BLEPeripheralHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AD7F4252B89F731D10AB150 /* BLEPeripheralHost.swift */; };
 		CB75C8635714BFCDDABDB1FF /* MiniAppSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7DB395E42EAC7DCBF824445 /* MiniAppSettingsStore.swift */; };
 		CBA5035F951E7DAF3D490EB1 /* MiniAppBundleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3825904FDD9E6A2F0D92922 /* MiniAppBundleStore.swift */; };
+		CBDED356771DC5E7676145D0 /* ChainMarkProductionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E85884F6F19F7CB9D642626 /* ChainMarkProductionTests.swift */; };
 		CD003F3A2BE7AD0CE3622066 /* EthereumTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 124806FAB9D690153B7747C9 /* EthereumTokenStore.swift */; };
 		CDA77ABFF232ADE9224ED3F5 /* PassphraseCharset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CFDE93004B63A1D8E2EC334 /* PassphraseCharset.swift */; };
 		CDD16022D7ADF72080AA9335 /* AddNetworkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2AE6C9A8A6ABD1818C0B7F8 /* AddNetworkSheet.swift */; };
@@ -338,6 +342,7 @@
 		E371093457CDF442E955FB10 /* WalletConnectUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71134F1CD4D34BD35304C6C /* WalletConnectUI.swift */; };
 		E426F7906BBC09A2C479C754 /* TrezorCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2F97C3E9D2E012D741846122 /* TrezorCore.xcframework */; };
 		E42708847A12F989B68BF58D /* BLECentralClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D29AFE40A34755117F5FACB /* BLECentralClient.swift */; };
+		E4F9D2C0081C3DED424A3DA5 /* CredentialInstanceKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05BD30A9F5308342D8A18CE3 /* CredentialInstanceKeyTests.swift */; };
 		E5680DD260B27D452FF4EF5D /* CommerceTronPayment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F96462E0191F0AB246B4124 /* CommerceTronPayment.swift */; };
 		E5C9437E7969F4021A5DAEE1 /* LocalShareQrSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4B3E724F86807A19B2BE982 /* LocalShareQrSheet.swift */; };
 		E5FE78FD036853BCF5785575 /* MiniAppHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6388E309980045951A74497 /* MiniAppHostView.swift */; };
@@ -395,6 +400,7 @@
 		02BB7C9D606100AECCBAFF2D /* PaymentURIStripTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentURIStripTests.swift; sourceTree = "<group>"; };
 		0429CAD2D40DEF6452BB4348 /* LedgerBtcCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = LedgerBtcCore.xcframework; path = "../ledger-btc-rs/ios/LedgerBtcCore.xcframework"; sourceTree = "<group>"; };
 		05219ABAE32B08FC2266F36E /* ledger_sol_core.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ledger_sol_core.swift; sourceTree = "<group>"; };
+		05BD30A9F5308342D8A18CE3 /* CredentialInstanceKeyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialInstanceKeyTests.swift; sourceTree = "<group>"; };
 		05C1D115C59094CAEA05FDA1 /* LocalPassportCredentialTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPassportCredentialTests.swift; sourceTree = "<group>"; };
 		0605CB85F1B6360F0FF91A77 /* MerchantBridgeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MerchantBridgeHandler.swift; sourceTree = "<group>"; };
 		061E082EC1D13839A7BE313D /* StorageBridgeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageBridgeHandler.swift; sourceTree = "<group>"; };
@@ -425,6 +431,7 @@
 		15A43F243522A8B067958776 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		15EABD99913B0357DB4834AA /* EthereumNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EthereumNetwork.swift; sourceTree = "<group>"; };
 		164693AAD8138C3B0EA818ED /* URPSBTCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URPSBTCodec.swift; sourceTree = "<group>"; };
+		16CDE1ED38C3D807CEE647C0 /* CredentialInstanceKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialInstanceKey.swift; sourceTree = "<group>"; };
 		1711296BC2B99CC6229CAD6F /* AddressBookPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressBookPicker.swift; sourceTree = "<group>"; };
 		18516F31B3939D3CE4127D38 /* SolanaWalletDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolanaWalletDiscovery.swift; sourceTree = "<group>"; };
 		18525844CC3667A6E126E365 /* BackupBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupBanner.swift; sourceTree = "<group>"; };
@@ -437,6 +444,7 @@
 		1B83D5DAF1D32F913EC37BBD /* AppStoreRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreRegistry.swift; sourceTree = "<group>"; };
 		1C76CFE8EE6220131C941A5F /* EthereumCallDataDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EthereumCallDataDecoder.swift; sourceTree = "<group>"; };
 		1D1624564C656E0D2A352471 /* MiniAppBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniAppBridge.swift; sourceTree = "<group>"; };
+		1D65C5432B19A3A8299D4B02 /* uz */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uz; path = uz.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		1D7A6AEF293896F5027C58D4 /* ExtendedKeyNormalize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtendedKeyNormalize.swift; sourceTree = "<group>"; };
 		1E0116B61BC25BACA646BDE2 /* AmountInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountInput.swift; sourceTree = "<group>"; };
 		1E55D7002BC841D55A4646A1 /* BitcoinDescriptors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BitcoinDescriptors.swift; sourceTree = "<group>"; };
@@ -588,6 +596,7 @@
 		7D9B30C450B3852D0146221C /* ledger_tron_core.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ledger_tron_core.swift; sourceTree = "<group>"; };
 		7DFE53D851F965059054F226 /* SandwichLockedBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SandwichLockedBanner.swift; sourceTree = "<group>"; };
 		7E80C8572CBF8B911614E7BB /* RegisteredDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisteredDevice.swift; sourceTree = "<group>"; };
+		7E85884F6F19F7CB9D642626 /* ChainMarkProductionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChainMarkProductionTests.swift; sourceTree = "<group>"; };
 		7EF4CA068672BC2BDE0E7324 /* MiniAppCommerceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniAppCommerceSheet.swift; sourceTree = "<group>"; };
 		80CBFB2EA0855F1F1B433826 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		81F84BEE5D4F1232A2ECBF79 /* so */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = so; path = so.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -633,6 +642,7 @@
 		98E681B727D330E2D7954129 /* MLDSAClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLDSAClient.swift; sourceTree = "<group>"; };
 		9A0C90CAE9F932D25906DB17 /* AppLanguageCatalog.generated.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguageCatalog.generated.swift; sourceTree = "<group>"; };
 		9BDCDB28E5B98987CBB3F047 /* AccountAddressBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountAddressBadge.swift; sourceTree = "<group>"; };
+		9C73935CFA07CFD1E84350E6 /* VerificationPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationPreferences.swift; sourceTree = "<group>"; };
 		9CFDE93004B63A1D8E2EC334 /* PassphraseCharset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassphraseCharset.swift; sourceTree = "<group>"; };
 		9D0B519230DB406EC3722097 /* BitcoinWalletsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BitcoinWalletsView.swift; sourceTree = "<group>"; };
 		9D8BD2DF7A6B9B51B09BBFB1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -684,6 +694,7 @@
 		B850355D2C321E700E2F7503 /* WalletThumbprint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletThumbprint.swift; sourceTree = "<group>"; };
 		B8C270E14088A35C6933E437 /* CommerceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommerceTests.swift; sourceTree = "<group>"; };
 		B8E2A4D8F22B59D7DC125302 /* BIP39.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BIP39.swift; sourceTree = "<group>"; };
+		B8FFB34940DF827601A0ED2C /* EthereumNetworkCAIP2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EthereumNetworkCAIP2Tests.swift; sourceTree = "<group>"; };
 		B910864655CBB0A9A7E48EA4 /* YubiKeyClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YubiKeyClient.swift; sourceTree = "<group>"; };
 		B989C40CC0EB286EEE5FC202 /* CBOR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CBOR.swift; sourceTree = "<group>"; };
 		B9AED9FB2A66F694919549CD /* SettingsImportReportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsImportReportSheet.swift; sourceTree = "<group>"; };
@@ -970,9 +981,12 @@
 				FD42A4B7BF0A8A1B2374D882 /* AppAttestVerifierTests.swift */,
 				AF616A4C2ABD31CFD188D5A1 /* BidiIsolationTests.swift */,
 				8692080106222E14ED956DC0 /* ChainABIEncodingTests.swift */,
+				7E85884F6F19F7CB9D642626 /* ChainMarkProductionTests.swift */,
 				B8C270E14088A35C6933E437 /* CommerceTests.swift */,
 				1FABCDBBB1F4D74D0589289A /* CompactCodecTests.swift */,
+				05BD30A9F5308342D8A18CE3 /* CredentialInstanceKeyTests.swift */,
 				700031BEF78AFEA4AE29F87A /* EthereumCallDataGuardTests.swift */,
+				B8FFB34940DF827601A0ED2C /* EthereumNetworkCAIP2Tests.swift */,
 				E8C70B5B62551A746D6A9567 /* EthereumNetworkCatalogTests.swift */,
 				0DD747A684573A1CCDDEB87D /* EthereumScannedTokenTests.swift */,
 				746A0308D5A096F0C7DAAC20 /* EthereumSendEncodingTests.swift */,
@@ -1272,6 +1286,7 @@
 				9D8BD2DF7A6B9B51B09BBFB1 /* ContentView.swift */,
 				36F23F53DC1BBEC026D3492D /* CredentialCard.swift */,
 				791950425261053C9DC4EB29 /* CredentialFolderStore.swift */,
+				16CDE1ED38C3D807CEE647C0 /* CredentialInstanceKey.swift */,
 				53BF39B86EDFE895E7DE1CEC /* CredentialPresentView.swift */,
 				A26492F32B298FD4FC287C13 /* CurrencySettingsView.swift */,
 				8A9694FEFCA6CAF655B1D00A /* FiatCurrencyCatalog.swift */,
@@ -1321,6 +1336,7 @@
 				845B82CEF80A601CF7358F01 /* SettingsBackup.swift */,
 				B9AED9FB2A66F694919549CD /* SettingsImportReportSheet.swift */,
 				E950755BB3F4E27713ADAEA0 /* SettingsView.swift */,
+				9C73935CFA07CFD1E84350E6 /* VerificationPreferences.swift */,
 				7339C03CE5A9DAAAA502341D /* VerifierHistory.swift */,
 				BC2CEDD2C8FEB628E3A0A18C /* VerifierRequestValidator.swift */,
 				F8679062258E0DA8EC3FA2E6 /* VerifyBackupSheet.swift */,
@@ -1572,6 +1588,7 @@
 				ti,
 				tr,
 				ur,
+				uz,
 				vi,
 				"zh-Hans",
 				"zh-Hant",
@@ -1648,9 +1665,12 @@
 				E307E11AB83D74DC69309D28 /* AppAttestVerifierTests.swift in Sources */,
 				BD5E9E142F978A107BCD4FB6 /* BidiIsolationTests.swift in Sources */,
 				D37C6763667400605F2871C2 /* ChainABIEncodingTests.swift in Sources */,
+				CBDED356771DC5E7676145D0 /* ChainMarkProductionTests.swift in Sources */,
 				A7EE30FAF40E75A108A9E9F0 /* CommerceTests.swift in Sources */,
 				768D4236875BC2037190F5F9 /* CompactCodecTests.swift in Sources */,
+				E4F9D2C0081C3DED424A3DA5 /* CredentialInstanceKeyTests.swift in Sources */,
 				9B51D965DD908272EFF2C13E /* EthereumCallDataGuardTests.swift in Sources */,
+				17594E9D01A436DA49632BA7 /* EthereumNetworkCAIP2Tests.swift in Sources */,
 				6AA1B0204638BE72CC9CAE5A /* EthereumNetworkCatalogTests.swift in Sources */,
 				568D9495BB54D69681A241F6 /* EthereumScannedTokenTests.swift in Sources */,
 				7A299A6C6307AF29B250F3EE /* EthereumSendEncodingTests.swift in Sources */,
@@ -1754,6 +1774,7 @@
 				62D2E2966B6AC14D843AF5C5 /* ContentView.swift in Sources */,
 				6194ADE2FDFA10706FB14182 /* CredentialCard.swift in Sources */,
 				35A348725E80A765F4FF5006 /* CredentialFolderStore.swift in Sources */,
+				B68F96682DB08B72CB063C66 /* CredentialInstanceKey.swift in Sources */,
 				C63EFA8815F3CF464289D764 /* CredentialPresentView.swift in Sources */,
 				883E8715D9728F781111DFDD /* CurrencySettingsView.swift in Sources */,
 				B99D7FB388E38F9C6698C9C7 /* CustomEthereumNetwork.swift in Sources */,
@@ -1976,6 +1997,7 @@
 				F38A61428FEC103ACFEC1EF6 /* URPSBTCodec.swift in Sources */,
 				AC6B30D7F72EF66884F67A06 /* URPSBTScannerView.swift in Sources */,
 				60D9DCCF5EA7961C9CCC0214 /* UTXOPickerView.swift in Sources */,
+				7A3CA52A610CFAC8D9CA9140 /* VerificationPreferences.swift in Sources */,
 				5A9A8D6E5F53C0AA2AF02386 /* VerifierHistory.swift in Sources */,
 				E6B1795AA723BF4346953D0D /* VerifierRequestValidator.swift in Sources */,
 				439606C4F0428DC85855C80A /* VerifyBackupSheet.swift in Sources */,
@@ -2042,6 +2064,7 @@
 				26B9F6F2E0A6595BB6B9A7B8 /* ti */,
 				C3FB7C9FD1BE763F2076F7B2 /* tr */,
 				936D0AB43D13C8A31E263FF2 /* ur */,
+				1D65C5432B19A3A8299D4B02 /* uz */,
 				F118FE19B75CF7489D99A3F1 /* vi */,
 				BC99356AE7A3A02CF739D965 /* zh-Hans */,
 				CB1B875F6F43322D2188BE8A /* zh-Hant */,
@@ -2102,7 +2125,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.7.2;
+				MARKETING_VERSION = 0.7.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2189,7 +2212,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.7.2;
+				MARKETING_VERSION = 0.7.3;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

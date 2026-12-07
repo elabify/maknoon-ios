@@ -156,10 +156,21 @@ struct IdentityView: View {
                 knownIssuerBaseURLs: store.knownIssuers.hosts.compactMap {
                     store.knownIssuers.outboundBaseURL(forEntry: $0)
                 },
-                chainRPCs: [
-                    "eip155:11155111": store.ethereumSettings.rpcURL(for: .sepolia),
-                    "eip155:84532": store.ethereumSettings.rpcURL(for: .baseSepolia),
-                ]
+                // Every EVM chain the wallet knows, keyed by CAIP-2, each with
+                // whatever RPC the holder has configured for it.
+                //
+                // This was a two-entry literal (Sepolia + Base Sepolia). A
+                // credential anchored anywhere else had its anchor skipped by
+                // `chainRPCs[$0.chain] != nil`, so rootCurrent and notRevoked
+                // came back UNKNOWN with no indication that the chain was simply
+                // missing from a hardcoded map. Android resolves this generically
+                // via EthereumNetwork.fromChainId and was already correct.
+                chainRPCs: Dictionary(
+                    uniqueKeysWithValues: EthereumNetwork.allCases.map {
+                        ("eip155:\($0.chainId)", store.ethereumSettings.rpcURL(for: $0))
+                    }
+                ),
+                identityChain: store.verificationPreferences.identityChain
             )
         }
         #if MAKNOON_NFC
