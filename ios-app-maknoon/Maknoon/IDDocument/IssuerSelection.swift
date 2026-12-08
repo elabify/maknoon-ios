@@ -143,11 +143,48 @@ enum IDDocumentIssuance {
         store: HolderStore,
         baseURL: URL
     ) async throws -> Outcome {
-        let ack = try await IDDocumentIssuanceClient.submit(
-            document: doc,
-            store: store,
-            issuerBaseURL: baseURL.absoluteString
-        )
+        // Write the submission down BEFORE it leaves the device.
+        //
+        // Everything that can go wrong from here on used to erase the fact
+        // that a submission happened: a dismissed sheet, a backgrounded app,
+        // a timeout, or an issuer that answered `pending_review` instead of
+        // `approved`. The durable record started only at the ack, so any of
+        // those left the holder with no row, no notification and no retry,
+        // while the issuer sat holding (or later minting) their credential.
+        //
+        // The row is keyed by the holder-generated packetId, which exists
+        // before the POST, so the issuer can be asked about it afterwards no
+        // matter what happened to the reply.
+        var reservedPacketId: String?
+        let ack: AttestationSubmitAck
+        do {
+            ack = try await IDDocumentIssuanceClient.submit(
+                document: doc,
+                store: store,
+                issuerBaseURL: baseURL.absoluteString,
+                onPacketId: { packetId in
+                    reservedPacketId = packetId
+                    store.pendingPickups.add(
+                        PendingPickup(
+                            id: packetId,
+                            credentialId: "",
+                            pickupURL: "",
+                            schemaURI: "elabify://schema/global/passport/v1",
+                            humanLabel: "Verified Identity",
+                            startedAt: Date(),
+                            packetId: packetId,
+                            issuerBaseURL: baseURL.absoluteString
+                        )
+                    )
+                }
+            )
+        } catch {
+            // The POST failed, but we do not know whether the issuer got it:
+            // a timeout can follow a packet the server accepted. Leave the
+            // reserved row in place so the poller asks, and either promotes
+            // it or reports that the issuer never saw it.
+            throw error
+        }
         // Auto-mint branch: server pre-verified + auto-approved. Queue
         // the pickup with the holder-store background poller so the user
         // can close this screen and continue while the credential
@@ -157,20 +194,33 @@ enum IDDocumentIssuance {
            let pickup = ack.pickupUrl,
            let credentialId = ack.credentialId {
             let resolvedPickup = rewritePickupURLForLAN(pickup, fallbackBase: baseURL)
-            store.pendingPickups.add(
-                PendingPickup(
-                    id: credentialId,
+            // Promote the reserved row in place rather than adding a second
+            // one: it is the same submission, and `add` ignores a duplicate
+            // id, which would otherwise strand the reserved row forever.
+            if let reservedPacketId {
+                store.pendingPickups.promote(
+                    id: reservedPacketId,
                     credentialId: credentialId,
-                    pickupURL: resolvedPickup,
-                    schemaURI: "elabify://schema/global/passport/v1",
-                    humanLabel: "Verified Identity",
-                    startedAt: Date()
+                    pickupURL: resolvedPickup
                 )
-            )
+            } else {
+                store.pendingPickups.add(
+                    PendingPickup(
+                        id: credentialId,
+                        credentialId: credentialId,
+                        pickupURL: resolvedPickup,
+                        schemaURI: "elabify://schema/global/passport/v1",
+                        humanLabel: "Verified Identity",
+                        startedAt: Date()
+                    )
+                )
+            }
             return .submittedForAnchor(credentialId: credentialId)
         }
         // Pending-review branch: operator approves later (or
-        // pre-verification failed and the operator is the backstop).
+        // pre-verification failed and the operator is the backstop). The
+        // reserved row stays queued and the poller watches it, so an
+        // approval that lands tomorrow still reaches the holder.
         return .pendingReview(
             pendingId: ack.pendingId,
             proofPreVerified: ack.proofPreVerified,

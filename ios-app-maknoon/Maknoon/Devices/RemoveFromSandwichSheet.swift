@@ -236,6 +236,10 @@ struct RemoveFromSandwichSheet: View {
             // Clear the removed device's identity promotion record (drops
             // its deviceSaltHex / wrappedCekHex along with the rest).
             store.devices.setIdentityPromotion(deviceId: deviceToRemove.id, promotion: nil)
+            // The registry and Keychain are now correct, but the store's
+            // lock state was computed before the demote. Reconcile it here
+            // rather than in the caller so no future entry point can drop it.
+            store.reconcileSecondFactor(secondFactorOff: result.wasLastDevice)
             onCompletion(result)
             dismiss()
         } catch {

@@ -299,12 +299,21 @@ struct IdentityView: View {
                 } else {
                     HStack(spacing: 6) {
                         ProgressView().controlSize(.mini)
-                        Text("Anchoring…")
+                        // Two genuinely different waits, so say which one.
+                        // "Anchoring" on a row that is actually sitting in an
+                        // operator queue tells the holder their credential is
+                        // nearly ready when nobody has looked at it yet.
+                        Text(entry.isAwaitingIssuerDecision
+                             ? Loc.t("Waiting for the issuer to review…")
+                             : Loc.t("Anchoring…"))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
                 }
-                Text(entry.credentialId)
+                // Before a credential exists there is no credentialId; show
+                // the packet id so the row still identifies itself and the
+                // holder has something to quote to an operator.
+                Text(entry.credentialId.isEmpty ? (entry.packetId ?? "") : entry.credentialId)
                     .font(.system(.caption2, design: .monospaced))
                     .foregroundStyle(.tertiary)
                     .lineLimit(1)

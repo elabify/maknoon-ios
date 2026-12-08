@@ -36,6 +36,56 @@ struct ChainMark {
         forCAIP2(caip2).isTestnet
     }
 
+    // MARK: -- canonical display order
+
+    /// Every chain we know, in the order a holder should see them: production
+    /// first, then testnets, each group in a deliberate precedence rather than
+    /// alphabetically.
+    ///
+    /// The issuer anchors in whatever order the batches land, which is a race
+    /// between nine chains and differs run to run. Rendering that order put the
+    /// gold "primary" ring on whichever chain happened to confirm first, so the
+    /// same credential looked different on two devices. This list is the single
+    /// place that decision lives.
+    ///
+    /// Android's CANONICAL_CHAIN_ORDER must carry the same entries in the same
+    /// order; the two lists are one decision expressed twice.
+    static let canonicalOrder: [String] = [
+        // Production.
+        "eip155:1",          // Ethereum
+        "eip155:8453",       // Base
+        "eip155:137",        // Polygon
+        "eip155:177",        // HashKey Chain
+        "eip155:1672",       // Pharos
+        "eip155:42161",      // Arbitrum
+        // Testnets.
+        "eip155:11155111",   // Sepolia
+        "eip155:84532",      // Base Sepolia
+        "eip155:133",        // HashKey Testnet
+        "eip155:688689",     // Pharos Atlantic
+    ]
+
+    /// Rank for sorting. Known chains sort by their position in
+    /// `canonicalOrder`; anything else sorts after all of them, so a chain we
+    /// have never heard of can never displace a chain we have.
+    static func displayRank(_ caip2: String) -> Int {
+        canonicalOrder.firstIndex(of: caip2.lowercased()) ?? Int.max
+    }
+
+    /// Anchors in canonical display order.
+    ///
+    /// The comparison is total and depends on nothing but the chain ids, so two
+    /// devices holding the same credential always draw the same strip: rank
+    /// first, then CAIP-2 id to break ties among the unranked. Deliberately NOT
+    /// keyed on the holder's Identity-network preference, which would make a
+    /// document card reshuffle itself when an unrelated setting changed.
+    static func sortedForDisplay(_ anchors: [AnchorEntry]) -> [AnchorEntry] {
+        anchors.sorted {
+            let (l, r) = (displayRank($0.chain), displayRank($1.chain))
+            return l == r ? $0.chain.lowercased() < $1.chain.lowercased() : l < r
+        }
+    }
+
     static func forCAIP2(_ caip2: String) -> ChainMark {
         let id = caip2.lowercased()
         switch true {
@@ -94,6 +144,30 @@ struct ChainMark {
             // toggle, never imply it is production.
             return ChainMark(name: caip2, assetName: nil, glyph: "⛓", color: Color(hex: 0x64748b), isTestnet: true, testnetLabel: "Unverified")
         }
+    }
+
+    /// Block-explorer URL for a batch anchor TRANSACTION on a given CAIP-2
+    /// chain. nil when the chain has no transaction explorer we know of. This
+    /// is the link that lets a holder check an anchor claim against the chain
+    /// itself rather than taking the card's word for it.
+    static func explorerTxURL(chain caip2: String, txHash: String) -> URL? {
+        let id = caip2.lowercased()
+        let base: String?
+        switch true {
+        case id == "eip155:1":         base = "https://etherscan.io/tx/"
+        case id == "eip155:11155111":  base = "https://sepolia.etherscan.io/tx/"
+        case id == "eip155:8453":      base = "https://basescan.org/tx/"
+        case id == "eip155:84532":     base = "https://sepolia.basescan.org/tx/"
+        case id == "eip155:42161":     base = "https://arbiscan.io/tx/"
+        case id == "eip155:137":       base = "https://polygonscan.com/tx/"
+        case id.hasPrefix("solana:"):  base = "https://explorer.solana.com/tx/"
+        case id.hasPrefix("tron:"), id.contains("tron"): base = "https://tronscan.org/#/transaction/"
+        default:                       base = nil
+        }
+        guard let base else { return nil }
+        var s = base + txHash
+        if id.hasPrefix("solana:") && (id.contains("devnet") || id.contains("testnet")) { s += "?cluster=devnet" }
+        return URL(string: s)
     }
 
     /// Block-explorer URL for a contract/registry ADDRESS on a given CAIP-2 chain.

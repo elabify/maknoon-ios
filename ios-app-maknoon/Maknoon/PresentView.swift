@@ -124,11 +124,77 @@ struct PresentAttributesView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            networkRow(for: r)
         } header: {
             Text("Sharing with a verifier")
         } footer: {
             Text("The verifier's required fields are pre-selected below. Toggle others if you want to share more.")
                 .font(.caption)
+        }
+    }
+
+    /// CAIP-2 chains this build can actually read a credential on: it needs
+    /// both pinned registries and an RPC. Offering a chain we have one but not
+    /// the other for is how a verification ends up "unknown" with nothing to
+    /// tell the holder.
+    private var reachableChains: [String] {
+        RegistryConfig.pinnedChains.filter { caip2 in
+            guard let net = EthereumNetwork.allCases.first(where: { "eip155:\($0.chainId)" == caip2 })
+            else { return false }
+            return !store.ethereumSettings.rpcURL(for: net).isEmpty
+        }
+    }
+
+    /// Which network this credential will actually be checked on, resolving the
+    /// verifier's request against the credential's anchors, what this build can
+    /// read, and the holder's configured preference.
+    private func networkSelection(for r: VerifierRequest?) -> NetworkSelection {
+        NetworkSelector.select(
+            requested: r?.filter.networks,
+            anchors: (credential.anchor?.anchors ?? []).map(\.chain),
+            reachable: reachableChains,
+            preferred: store.verificationPreferences.identityChain
+        )
+    }
+
+    /// Says which ledger this will be checked on, and when none works, says why
+    /// in a sentence the holder can act on. A silent failure here is the bug
+    /// this row exists to prevent: the share would simply not verify and the
+    /// holder would have no idea the verifier and the credential disagreed
+    /// about where to look.
+    @ViewBuilder
+    private func networkRow(for r: VerifierRequest?) -> some View {
+        let sel = networkSelection(for: r)
+        if let chain = sel.chain {
+            HStack(spacing: 6) {
+                Image(systemName: "link")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(String(
+                    format: Loc.t("Checked on %@"),
+                    RegistryConfig.chainLabel(chain)
+                ))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                if sel.reason == .requested {
+                    Text(Loc.t("(verifier's choice)"))
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                }
+            }
+        } else if let why = NetworkSelector.explain(
+            sel,
+            label: { RegistryConfig.chainLabel($0) },
+            requested: r?.filter.networks
+        ) {
+            HStack(alignment: .top, spacing: 6) {
+                Image(systemName: "exclamationmark.triangle")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                Text(why)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 

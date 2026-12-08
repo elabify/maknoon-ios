@@ -22,6 +22,7 @@
 
 #if canImport(YubiKit)
 import Foundation
+import CoreNFC
 import CryptoKit
 import YubiKit
 
@@ -434,7 +435,45 @@ func userFacingYubiKeyMessage(for error: Error) -> String {
             return friendly
         }
     }
+    // Transport errors are NOT CTAP status codes, and mapping only the latter
+    // meant a dropped tag surfaced as the raw Swift description: an opaque
+    // pointer and a numeric code, e.g. "error=0x14936b1b0 code=29". That tells
+    // a holder nothing, and it hides the fact that the remedy is in their hand
+    // (hold the key still) rather than in the app.
+    if let nfc = friendlyNFCError(error) {
+        return nfc
+    }
     return (error as? LocalizedError)?.errorDescription ?? "\(error)"
+}
+
+/// Human-readable text for a CoreNFC transport failure. Returns nil for
+/// anything that is not an NFC reader error, so the caller can fall through.
+private func friendlyNFCError(_ error: Error) -> String? {
+    let ns = error as NSError
+    guard ns.domain == NFCReaderError.errorDomain else { return nil }
+    switch ns.code {
+    case NFCReaderError.readerTransceiveErrorTagConnectionLost.rawValue,
+         NFCReaderError.readerTransceiveErrorTagResponseError.rawValue,
+         NFCReaderError.readerTransceiveErrorTagNotConnected.rawValue:
+        return Loc.t("Lost contact with the YubiKey mid-operation. Hold it flat against the top of the iPhone and keep it there until the NFC sheet closes, then try again.")
+    case NFCReaderError.readerSessionInvalidationErrorSessionTimeout.rawValue:
+        return Loc.t("The NFC session timed out before the YubiKey answered. Try again and hold the key steady.")
+    case NFCReaderError.readerSessionInvalidationErrorUserCanceled.rawValue:
+        return Loc.t("NFC scan cancelled.")
+    case NFCReaderError.readerSessionInvalidationErrorSystemIsBusy.rawValue:
+        return Loc.t("The NFC reader is busy. Wait a moment and try again.")
+    default:
+        // Format, never interpolate, into Loc.t: an interpolated literal is a
+        // runtime key that matches no catalog entry, so it ships untranslated
+        // in all 31 locales and the i18n gate cannot see it. The code is
+        // pre-formatted into a String and substituted with %@, per ADR-0074:
+        // a numeric specifier is formatted by the RESOURCE locale, so %d would
+        // render this diagnostic code in non-Latin digits under fa and ar.
+        return String(
+            format: Loc.t("The YubiKey NFC scan failed (code %@). Hold the key against the top of the iPhone and try again."),
+            String(ns.code)
+        )
+    }
 }
 
 private func friendlyCTAPStatus(_ code: UInt8) -> String? {

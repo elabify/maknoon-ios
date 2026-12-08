@@ -178,28 +178,25 @@ struct DeviceDetailView: View {
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
-                    // A YubiKey is identity-only, so its removal is the single
-                    // "Remove device" action below (demote + forget). Only the
-                    // wallet-capable Ledger/Trezor offer a demote-but-keep here.
-                    if dev.kind != .yubikey {
-                        Button(role: .destructive) {
-                            // Show the step-up auth sheet. Any enrolled
-                            // device must tap to authorize the removal,
-                            // preventing a drive-by attacker on an
-                            // unlocked phone from silently stripping
-                            // enrolled devices.
-                            removeAuthForDeviceId = dev.id
-                        } label: {
-                            Label("Remove second factor", systemImage: "minus.circle")
-                        }
-                        .disabled(promotingIdentity)
+                    // Every identity-capable kind offers demote-but-keep,
+                    // YubiKey included. Withholding it there left "Remove
+                    // device" as a YubiKey's only exit, so standing the second
+                    // factor down meant forgetting the key entirely, and
+                    // getting it back meant re-registering it. The crypto never
+                    // required that: removeSecondFactor is kind-agnostic and
+                    // already restores plain biometric material when the last
+                    // enrolled device goes.
+                    Button(role: .destructive) {
+                        // Show the step-up auth sheet. Any enrolled
+                        // device must tap to authorize the removal,
+                        // preventing a drive-by attacker on an
+                        // unlocked phone from silently stripping
+                        // enrolled devices.
+                        removeAuthForDeviceId = dev.id
+                    } label: {
+                        Label("Remove second factor", systemImage: "minus.circle")
                     }
-                } else if dev.kind == .yubikey {
-                    // YubiKeys enroll automatically at registration (#79); there
-                    // is no manual "add" step. A bare YubiKey only appears if a
-                    // registration was interrupted -- re-register it.
-                    Text("A YubiKey becomes a second factor automatically when you register it. Re-register this key to enroll it.")
-                        .font(.callout).foregroundStyle(.secondary)
+                    .disabled(promotingIdentity)
                 } else {
                     Text(promotionPrompt(for: dev.kind))
                         .font(.callout).foregroundStyle(.secondary)

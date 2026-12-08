@@ -41,6 +41,10 @@ struct PassportCardDetailView: View {
     /// True while a screen recording or mirror is active. Forces the mask on
     /// (overriding the reveal) so passport values don't leak into a capture.
     @State private var screenCaptured = false
+    /// Drives the full anchor list. The strip can only fit three chips, so
+    /// beyond that the card showed "+6" and the holder had no way to find out
+    /// which six.
+    @State private var showAllAnchors = false
 
     private var doc: IDDocument? { store.idDocuments.documents.first { $0.id == documentId } }
 
@@ -62,8 +66,14 @@ struct PassportCardDetailView: View {
     /// modes: Pharos and HashKey anchors landed on chain and never appeared,
     /// with no way for a holder to see them. Any chain we add from now on shows
     /// up under the toggle without needing an app release first.
+    /// Sorted, so the strip is identical on every device holding this
+    /// credential. The issuer returns anchors in batch-landing order, which is
+    /// a race between chains; without this the gold primary ring landed on
+    /// whichever chain confirmed first.
     private var shownAnchors: [AnchorEntry] {
-        anchors.filter { ChainMark.isProduction($0.chain) || showTestnetAnchors }
+        ChainMark.sortedForDisplay(
+            anchors.filter { ChainMark.isProduction($0.chain) || showTestnetAnchors }
+        )
     }
 
     var body: some View {
@@ -88,6 +98,9 @@ struct PassportCardDetailView: View {
                 }
                 .sheet(item: $shareImage) { wrap in
                     ActivityView(items: [wrap.image] + (wrap.link.map { [$0 as Any] } ?? []))
+                }
+                .sheet(isPresented: $showAllAnchors) {
+                    AnchorListSheet(anchors: shownAnchors)
                 }
                 // Resolve the chip-authenticity badge on first appear (a safety
                 // net in case the post-import run hasn't finished or the app was
@@ -314,15 +327,27 @@ struct PassportCardDetailView: View {
                 Text("Musnad Registry").font(.caption.weight(.semibold)).foregroundStyle(fg)
             }
             Spacer(minLength: 6)
-            HStack(spacing: 6) {
-                ForEach(Array(shown.prefix(3).enumerated()), id: \.offset) { idx, a in
-                    ChainMarkChip(mark: ChainMark.forCAIP2(a.chain), pinned: idx == 0, size: 22)
-                }
-                if shown.count > 3 {
-                    Text("+\(shown.count - 3)").font(.caption2.weight(.bold)).foregroundStyle(fg)
-                        .frame(width: 22, height: 22).background(fg.opacity(0.14), in: Circle())
+            // The whole cluster is the tap target, not just the "+N" bubble:
+            // the holder's question is "which networks?", and that question is
+            // just as reasonable when all of them happen to fit.
+            Button { showAllAnchors = true } label: {
+                HStack(spacing: 6) {
+                    ForEach(Array(shown.prefix(3).enumerated()), id: \.offset) { idx, a in
+                        ChainMarkChip(mark: ChainMark.forCAIP2(a.chain), pinned: idx == 0, size: 22)
+                    }
+                    if shown.count > 3 {
+                        Text("+\(shown.count - 3)").font(.caption2.weight(.bold)).foregroundStyle(fg)
+                            .frame(width: 22, height: 22).background(fg.opacity(0.14), in: Circle())
+                    }
                 }
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(
+                String(
+                    format: Loc.t("Anchored on %@ networks. Show all."),
+                    String(shown.count)
+                )
+            )
         }
         .padding(.horizontal, 11).padding(.vertical, 9)
         .background(fg.opacity(0.07), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -334,12 +359,22 @@ struct PassportCardDetailView: View {
     @ViewBuilder
     private func actions(_ doc: IDDocument) -> some View {
         VStack(spacing: 12) {
+            // A locked sandwich is a state the holder can DO something about,
+            // so say so and offer the unlock. Previously this screen only
+            // disabled the button below, which rendered a dead control with no
+            // explanation: `presentError` only draws after a tap, and a
+            // disabled button cannot be tapped.
+            SandwichLockedBanner(visible: store.isIdentityLocked)
+
             Button { showQR(doc) } label: {
                 Label("Share QR", systemImage: "qrcode").frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .disabled(store.sandwich == nil && matchedCredential == nil)
+            // Stay tappable while locked so the tap can route to the unlock
+            // sheet. Only a passport with nothing to present AND no unlock to
+            // offer is genuinely inert.
+            .disabled(store.sandwich == nil && matchedCredential == nil && !store.isIdentityLocked)
 
             HStack(spacing: 12) {
                 Button { share(doc) } label: {
@@ -371,6 +406,18 @@ struct PassportCardDetailView: View {
             guard await authorize("Show your passport QR") else { return }
             await MainActor.run {
                 presentError = nil
+                // Lock check FIRST, ahead of the matched-credential path.
+                // A matched credential used to skip this entirely, so the
+                // holder reached the QR builder and only discovered the lock
+                // when signing failed deep inside the sandwich, reported as
+                // "Master seed is not in Keychain (biometric or passcode
+                // prompt was denied, or wallet not provisioned)". That names
+                // neither cause: the seed is sealed pending a hardware
+                // unlock, and no amount of retrying Face ID resolves it.
+                if store.isIdentityLocked {
+                    store.showHardwareUnlock = true
+                    return
+                }
                 if let matched = matchedCredential {
                     presentCredential = matched
                     return
@@ -723,4 +770,87 @@ private struct ActivityView: UIViewControllerRepresentable {
         UIActivityViewController(activityItems: items, applicationActivities: nil)
     }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
+}
+
+/// Every network a credential is anchored on, in canonical order.
+///
+/// The card's strip fits three chips and then says "+6", which names nothing.
+/// This is where the holder finds out which six, and can follow each one to
+/// the chain to check the claim rather than trusting the card.
+///
+/// Scrolls, so the list is never truncated however many chains are added.
+/// Android's AnchorListSheet mirrors this.
+struct AnchorListSheet: View {
+    let anchors: [AnchorEntry]
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(Array(anchors.enumerated()), id: \.offset) { _, a in
+                        AnchorRow(anchor: a)
+                    }
+                } footer: {
+                    Text(Loc.t("The issuer writes a batch root to each network. Opening a transaction shows that write on the network's own explorer."))
+                }
+            }
+            .navigationTitle(Loc.t("Anchored networks"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(Loc.t("Done")) { dismiss() }
+                }
+            }
+        }
+    }
+}
+
+private struct AnchorRow: View {
+    let anchor: AnchorEntry
+
+    private var mark: ChainMark { ChainMark.forCAIP2(anchor.chain) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                ChainMarkChip(mark: mark, size: 26)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(mark.name).font(.body.weight(.semibold))
+                    // The raw CAIP-2 id, because the friendly name for an
+                    // unrecognised chain IS the id and a holder checking an
+                    // anchor needs the exact one either way.
+                    Text(anchor.chain)
+                        .font(.caption2.monospaced())
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+            Text(
+                String(
+                    format: Loc.t("Anchored %@"),
+                    Date(timeIntervalSince1970: TimeInterval(anchor.anchoredAt))
+                        .formatted(date: .abbreviated, time: .shortened)
+                )
+            )
+            .font(.caption)
+            .foregroundStyle(.secondary)
+
+            HStack(spacing: 14) {
+                if let tx = ChainMark.explorerTxURL(chain: anchor.chain, txHash: anchor.batchTxHash) {
+                    Link(destination: tx) {
+                        Label(Loc.t("Transaction"), systemImage: "arrow.up.right.square")
+                            .font(.caption.weight(.medium))
+                    }
+                }
+                if let reg = ChainMark.explorerAddressURL(chain: anchor.chain, address: anchor.registry) {
+                    Link(destination: reg) {
+                        Label(Loc.t("Registry"), systemImage: "doc.text.magnifyingglass")
+                            .font(.caption.weight(.medium))
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 4)
+    }
 }

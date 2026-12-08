@@ -252,6 +252,32 @@ struct VerifierFilter: Codable, Sendable {
     let issuers: VerifierFilterClause?
     let schemas: VerifierFilterClause?
     let requiredClaims: [String]
+    /// CAIP-2 chain ids this verifier can check an anchor on. Absent means no
+    /// constraint, which is what every request written before this field
+    /// meant. A selection HINT, resolved by `NetworkSelector`: the holder uses
+    /// it to present an anchor that will actually verify, and the server still
+    /// enforces against its own chain pool.
+    ///
+    /// Optional, and omitted when nil, so the canonical bytes of a request
+    /// that does not set it are unchanged and its signature still verifies.
+    let networks: VerifierFilterClause?
+
+    /// Spelled out rather than synthesized so `networks` can default to nil.
+    /// Most filters are built locally (mini-app bridges, commerce flows) and
+    /// carry no network constraint; without a default every one of those call
+    /// sites, present and future, has to say `networks: nil`. Declaring this
+    /// init does not affect Codable: `init(from:)` is still synthesized.
+    init(
+        issuers: VerifierFilterClause?,
+        schemas: VerifierFilterClause?,
+        requiredClaims: [String],
+        networks: VerifierFilterClause? = nil
+    ) {
+        self.issuers = issuers
+        self.schemas = schemas
+        self.requiredClaims = requiredClaims
+        self.networks = networks
+    }
 }
 
 /// How the verifier wants the holder to deliver the presentation.

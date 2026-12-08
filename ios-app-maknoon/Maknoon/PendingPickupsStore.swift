@@ -23,14 +23,17 @@ import Observation
 /// imported into the wallet yet.
 struct PendingPickup: Codable, Identifiable, Hashable, Sendable {
     /// Stable id: the credentialId returned by the issuer when the
-    /// packet was approved. Unique per credential.
+    /// packet was approved, or the holder-generated packetId for a
+    /// submission that has not been decided yet. Unique either way.
     let id: String
-    /// Same as `id`. Carried separately so the type is self-explanatory
-    /// at call sites that just want the credential identifier.
-    let credentialId: String
+    /// Same as `id` once a credential exists. Carried separately so the
+    /// type is self-explanatory at call sites that just want the
+    /// credential identifier. EMPTY while awaiting an issuer decision.
+    var credentialId: String
     /// Fully-qualified pickup URL the issuer handed back. Already
-    /// LAN-rewritten by the submitter if necessary.
-    let pickupURL: String
+    /// LAN-rewritten by the submitter if necessary. EMPTY while the
+    /// submission is still awaiting an issuer decision.
+    var pickupURL: String
     /// Credential schema URI, used to render the palette icon /
     /// gradient on the pending row. Optional for forward compat with
     /// future issuance flows that don't know the schema up front.
@@ -43,6 +46,63 @@ struct PendingPickup: Codable, Identifiable, Hashable, Sendable {
     /// When the pickup was first queued. Drives the relative-time
     /// caption on the row and helps surface "stuck" entries.
     let startedAt: Date
+    /// Holder-generated packet id, written down BEFORE the attestation
+    /// POST leaves the device. Present only for passport submissions.
+    ///
+    /// This is what makes a submission recoverable. An entry can be queued
+    /// with an empty `pickupURL` and only a packetId: the poller then asks
+    /// the issuer what became of that packet, and promotes the row to a
+    /// real pickup once it is approved. Before this, a submission that did
+    /// not come straight back `approved` left no trace at all once the
+    /// sheet closed.
+    ///
+    /// Optional, and decoded leniently, so rows persisted by an older
+    /// build still load.
+    var packetId: String? = nil
+    /// Issuer base URL this packet was submitted to, needed to ask about
+    /// it later. Only meaningful alongside `packetId`.
+    var issuerBaseURL: String? = nil
+
+    /// True while this row is a submission waiting on the issuer rather
+    /// than a credential waiting to be collected.
+    var isAwaitingIssuerDecision: Bool { pickupURL.isEmpty && packetId != nil }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, credentialId, pickupURL, schemaURI, humanLabel, startedAt
+        case packetId, issuerBaseURL
+    }
+
+    init(
+        id: String,
+        credentialId: String,
+        pickupURL: String,
+        schemaURI: String?,
+        humanLabel: String,
+        startedAt: Date,
+        packetId: String? = nil,
+        issuerBaseURL: String? = nil
+    ) {
+        self.id = id
+        self.credentialId = credentialId
+        self.pickupURL = pickupURL
+        self.schemaURI = schemaURI
+        self.humanLabel = humanLabel
+        self.startedAt = startedAt
+        self.packetId = packetId
+        self.issuerBaseURL = issuerBaseURL
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        credentialId = try c.decode(String.self, forKey: .credentialId)
+        pickupURL = try c.decode(String.self, forKey: .pickupURL)
+        schemaURI = try c.decodeIfPresent(String.self, forKey: .schemaURI)
+        humanLabel = try c.decode(String.self, forKey: .humanLabel)
+        startedAt = try c.decode(Date.self, forKey: .startedAt)
+        packetId = try c.decodeIfPresent(String.self, forKey: .packetId)
+        issuerBaseURL = try c.decodeIfPresent(String.self, forKey: .issuerBaseURL)
+    }
 }
 
 // Not `@MainActor`-isolated, instantiated from HolderStore.init
@@ -82,6 +142,19 @@ final class PendingPickupsStore {
         ensurePollingRunning()
     }
 
+    /// Turn a reserved submission row into a collectable pickup, in place.
+    /// Used when the issuer auto-approves on submit: the row already exists
+    /// (reserved before the POST), so adding a second one would leave the
+    /// first stranded under a different id.
+    func promote(id: String, credentialId: String, pickupURL: String) {
+        guard let i = pending.firstIndex(where: { $0.id == id }) else { return }
+        pending[i].credentialId = credentialId
+        pending[i].pickupURL = pickupURL
+        lastError.removeValue(forKey: id)
+        persist()
+        ensurePollingRunning()
+    }
+
     func cancel(id: String) {
         pending.removeAll { $0.id == id }
         lastError.removeValue(forKey: id)
@@ -107,6 +180,14 @@ final class PendingPickupsStore {
             if snapshot.isEmpty { break }
             for entry in snapshot {
                 if Task.isCancelled { return }
+                // Stage one: the issuer has the packet but has not decided.
+                // Ask about it, and promote the row to a real pickup when it
+                // is approved. This is what lets an approval that happens
+                // hours later, while the app is closed, still land.
+                if entry.isAwaitingIssuerDecision {
+                    await pollIssuerDecision(entry)
+                    continue
+                }
                 guard let url = URL(string: entry.pickupURL) else {
                     lastError[entry.id] = "Bad pickup URL"
                     continue
@@ -139,6 +220,44 @@ final class PendingPickupsStore {
             try? await Task.sleep(nanoseconds: Self.pollIntervalSeconds * 1_000_000_000)
         }
         pollingTask = nil
+    }
+
+    /// Ask the issuer what became of a submitted packet, and act on it.
+    /// Soft-fails like the pickup poll: a transport error leaves the row in
+    /// place with a visible reason, and the next sweep retries.
+    private func pollIssuerDecision(_ entry: PendingPickup) async {
+        guard let packetId = entry.packetId, let base = entry.issuerBaseURL else { return }
+        do {
+            switch try await AttestationStatusClient.status(issuerBaseURL: base, packetId: packetId) {
+            case .pendingReview:
+                lastError.removeValue(forKey: entry.id)
+            case .approved(let credentialId, let pickupUrl):
+                guard let pickupUrl, !pickupUrl.isEmpty else {
+                    // Approved but not collectable (revoked, or the issuance
+                    // row is gone). Say so rather than spinning forever.
+                    lastError[entry.id] = Loc.t("Approved, but the issuer could not hand back a pickup link.")
+                    return
+                }
+                if let i = pending.firstIndex(where: { $0.id == entry.id }) {
+                    pending[i].pickupURL = pickupUrl
+                    if !credentialId.isEmpty { pending[i].credentialId = credentialId }
+                    persist()
+                }
+                lastError.removeValue(forKey: entry.id)
+            case .rejected(let reason):
+                lastError[entry.id] = reason.map {
+                    String(format: Loc.t("The issuer rejected this submission: %@"), $0)
+                } ?? Loc.t("The issuer rejected this submission.")
+            case .unknownPacket:
+                // The POST never landed. Keep the row so the holder can see
+                // it and resubmit, instead of waiting on a packet that does
+                // not exist anywhere.
+                lastError[entry.id] = Loc.t("The issuer never received this submission. Send it again.")
+            }
+        } catch {
+            lastError[entry.id] = (error as? LocalizedError)?.errorDescription
+                ?? error.localizedDescription
+        }
     }
 
     // MARK: -- persistence

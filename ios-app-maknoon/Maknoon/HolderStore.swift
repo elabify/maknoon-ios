@@ -329,6 +329,36 @@ final class HolderStore {
         self.secondFactorNeedsMigration = false
     }
 
+    /// Reconcile the lock state after a second-factor device was demoted
+    /// (ADR-0032). The Keychain is already correct at this point; only the
+    /// in-memory state is stale, and nothing else recomputes it until the
+    /// next cold launch. Without this the holder stays staring at "Maknoon
+    /// is locked / unlock with a hardware device" after removing the very
+    /// device that banner is asking for.
+    ///
+    /// `secondFactorOff` is the demotion's `wasLastDevice`: the plain
+    /// biometric material has been restored, so nothing is pending and the
+    /// sandwich reads straight back. That read costs no Face ID prompt:
+    /// `loadFromKeychain` touches the public key, handle and delegation
+    /// cert, never the biometric-gated seed material.
+    ///
+    /// Otherwise the second factor is still on and other devices still
+    /// carry a wrap, so just drop the demoted device from the pending list
+    /// to stop offering it as an unlock option.
+    func reconcileSecondFactor(secondFactorOff: Bool) {
+        if secondFactorOff {
+            self.pendingHardwareUnlock = []
+            self.secondFactorNeedsMigration = false
+            self.showHardwareUnlock = false
+            try? loadIdentity()
+            return
+        }
+        guard sandwich == nil else { return }
+        self.pendingHardwareUnlock = devices.devices.filter {
+            $0.promotions.identity?.hasSecondFactorWrap == true
+        }
+    }
+
     /// Refresh every owned store from UserDefaults after an encrypted
     /// backup has been applied (`EncryptedBackup.applyWalletState` only
     /// writes UserDefaults; the live @Observable stores cached their

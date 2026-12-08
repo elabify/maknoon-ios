@@ -11352,6 +11352,198 @@
         }
       }
     },
+    "(verifier's choice)": {
+      "comment": "Shown after 'Checked on <network>' when the verifier, not the holder, picked that network. Keep the parentheses.",
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(cakkumsayta doorit)"
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(የአረጋጋጩ ምርጫ)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(اختيار جهة التحقق)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(যাচাইকারীর পছন্দ)"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(هەڵبژاردەی پشتڕاستکەر)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(Wahl des Prüfers)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(elección del verificador)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(انتخاب راستی‌آزما)"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(pinili ng verifier)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(choix du vérificateur)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(בחירת המאמת)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(सत्यापनकर्ता की पसंद)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(scelta del verificatore)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "（検証者の指定）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(검증자 지정)"
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(hilbijartina piştrastker)"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(വെരിഫയറുടെ തിരഞ്ഞെടുപ്പ്)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(keuze van de verificateur)"
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(filannoo mirkaneessaa)"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(escolha do verificador)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(выбор верификатора)"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(doorashada xaqiijiyaha)"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(chaguo la mhakiki)"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(சரிபார்ப்பாளரின் தேர்வு)"
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(ምርጫ እቲ ኣረጋጋጺ)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(doğrulayıcının seçimi)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(تصدیق کنندہ کا انتخاب)"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(tekshiruvchi tanlovi)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "(lựa chọn của bên xác minh)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "（验证方选择）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "（驗證方選擇）"
+          }
+        }
+      }
+    },
     "-": {},
     "0 (any)": {
       "extractionState": "manual",
@@ -34090,6 +34282,579 @@
         }
       }
     },
+    "Anchored %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ sabbitimteh"
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "በ%@ ተመልሕቋል"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تم التثبيت في %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@-এ অ্যাঙ্কর করা হয়েছে"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لە %@ لەنگەر درا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verankert am %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anclada el %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لنگر شده در %@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Na-anchor noong %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ancrée le %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "עוגן ב-%@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ को एंकर किया गया"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ancorata il %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ にアンカー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@에 앵커링됨"
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Di %@ de hate lengerkirin"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@-ന് ആങ്കർ ചെയ്തു"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verankerd op %@"
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ irratti hidhame"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ancorada em %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Привязано %@"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Waxaa la duubay %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imetiwa nanga %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ அன்று நங்கூரமிடப்பட்டது"
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ኣብ %@ ተመልሂቑ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ tarihinde sabitlendi"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ کو اینکر کیا گیا"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ da mahkamlangan"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Đã neo vào %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "锚定于 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "錨定於 %@"
+          }
+        }
+      }
+    },
+    "Anchored networks": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sabbitimte netwerkitte"
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "የተመለሕቁ ኔትወርኮች"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الشبكات المثبَّتة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "অ্যাঙ্কর করা নেটওয়ার্ক"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تۆڕە لەنگەرکراوەکان"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verankerte Netzwerke"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Redes ancladas"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "شبکه‌های لنگرشده"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mga naka-anchor na network"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Réseaux d'ancrage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "רשתות עיגון"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "एंकर किए गए नेटवर्क"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reti di ancoraggio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "アンカー済みネットワーク"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "앵커링된 네트워크"
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Torên lengerkirî"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ആങ്കർ ചെയ്ത നെറ്റ്‌വർക്കുകൾ"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verankerde netwerken"
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toorawwan hidhaman"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Redes ancoradas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сети привязки"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Shabakadaha la duubay"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mitandao yenye nanga"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "நங்கூரமிட்ட நெட்வொர்க்குகள்"
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "እተመልሀቑ መርበባት"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sabitlenen ağlar"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اینکرڈ نیٹ ورکس"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mahkamlangan tarmoqlar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Các mạng đã neo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "锚定网络"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "錨定網路"
+          }
+        }
+      }
+    },
+    "Anchored on %@ networks. Show all.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ netwerkitte bagul sabbitimteh. Inkih uybulluya."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "በ%@ ኔትወርኮች ላይ ተመልሕቋል። ሁሉንም አሳይ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مثبَّت على %@ شبكة. عرض الكل."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@টি নেটওয়ার্কে অ্যাঙ্কর করা। সব দেখুন।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لەسەر %@ تۆڕ لەنگەر دراوە. هەموویان پیشان بدە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Auf %@ Netzwerken verankert. Alle anzeigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anclada en %@ redes. Mostrar todas."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "روی %@ شبکه لنگر شده است. نمایش همه."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Naka-anchor sa %@ network. Ipakita lahat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ancrée sur %@ réseaux. Tout afficher."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "מעוגן ב-%@ רשתות. הצג הכול."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ नेटवर्क पर एंकर्ड। सभी दिखाएँ।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ancorata su %@ reti. Mostra tutte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ 個のネットワークにアンカー済み。すべて表示。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@개 네트워크에 앵커링됨. 모두 표시."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Li ser %@ toran hate lengerkirin. Hemûyan nîşan bide."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ നെറ്റ്‌വർക്കുകളിൽ ആങ്കർ ചെയ്തു. എല്ലാം കാണിക്കുക."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verankerd op %@ netwerken. Alles tonen."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toorawwan %@ irratti hidhameera. Hunda agarsiisi."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ancorada em %@ redes. Mostrar todas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Привязано к %@ сетям. Показать все."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Waxaa lagu duubay %@ shabakadood. Dhammaan tus."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imetiwa nanga kwenye mitandao %@. Onyesha yote."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ நெட்வொர்க்குகளில் நங்கூரமிடப்பட்டுள்ளது. அனைத்தையும் காட்டு."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ኣብ %@ መርበባት ተመልሂቑ። ኩሉ ኣርኢ።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ ağa sabitlendi. Tümünü göster."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ نیٹ ورکس پر اینکرڈ۔ سب دکھائیں۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ ta tarmoqqa mahkamlangan. Hammasini ko'rsatish."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Đã neo trên %@ mạng. Hiển thị tất cả."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已锚定到 %@ 个网络。显示全部。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已錨定至 %@ 個網路。顯示全部。"
+          }
+        }
+      }
+    },
     "Anchoring…": {
       "extractionState": "manual",
       "localizations": {
@@ -37345,6 +38110,197 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "在 %lld 秒內核准"
+          }
+        }
+      }
+    },
+    "Approved, but the issuer could not hand back a pickup link.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oggolimteh, immay yaceeh num orbissa xarig macee."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ጸድቋል፣ ነገር ግን አውጪው የመውሰጃ አገናኝ መመለስ አልቻለም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تمت الموافقة، لكن جهة الإصدار لم تتمكن من إرجاع رابط الاستلام."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "অনুমোদিত হয়েছে, তবে ইস্যুকারী কোনও পিকআপ লিঙ্ক ফেরত দিতে পারেনি।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "پەسەند کرا، بەڵام دەرکەر نەیتوانی بەستەری وەرگرتن بگەڕێنێتەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Genehmigt, aber der Aussteller konnte keinen Abhol-Link zurückgeben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aprobado, pero el emisor no pudo devolver un enlace de recogida."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تأیید شد، اما صادرکننده نتوانست پیوند دریافت را برگرداند."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Naaprubahan, pero hindi makapagbigay ang issuer ng pickup link."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Approuvé, mais l'émetteur n'a pas pu fournir de lien de récupération."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "אושר, אך המנפיק לא הצליח להחזיר קישור איסוף."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "मंज़ूर हो गया, लेकिन जारीकर्ता पिकअप लिंक नहीं दे सका।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Approvato, ma l'emittente non ha potuto restituire un link di ritiro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "承認されましたが、発行者が受け取りリンクを返せませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "승인되었지만 발급자가 수령 링크를 반환하지 못했습니다."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hate pejirandin, lê belavker nekarî girêdana wergirtinê vegerîne."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "അംഗീകരിച്ചു, പക്ഷേ ഇഷ്യൂവർക്ക് പിക്കപ്പ് ലിങ്ക് നൽകാനായില്ല."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Goedgekeurd, maar de uitgever kon geen ophaallink teruggeven."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mirkanaa'eera, garuu kennaan hidhaa fudhannaa deebisuu hin dandeenye."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aprovado, mas o emissor não conseguiu devolver uma ligação de recolha."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Одобрено, но эмитент не смог выдать ссылку для получения."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Waa la ansixiyay, laakiin bixiyuhu ma soo celin karin xiriiriye qaadasho."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imeidhinishwa, lakini mtoaji hakuweza kurudisha kiungo cha kuchukua."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "அங்கீகரிக்கப்பட்டது, ஆனால் வழங்குநரால் பெறுதல் இணைப்பைத் தர முடியவில்லை."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ጸዲቑ፣ ግን ኣውጻኢ መውሰዲ መላግቦ ክመልስ ኣይከኣለን።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Onaylandı, ancak veren kuruluş bir teslim alma bağlantısı döndüremedi."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "منظور ہو گیا، لیکن جاری کنندہ وصولی کا لنک نہیں دے سکا۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tasdiqlandi, lekin chiqaruvchi olish havolasini qaytara olmadi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Đã phê duyệt, nhưng bên phát hành không trả về được liên kết nhận."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已批准，但签发方无法返回领取链接。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已核准，但簽發方無法提供領取連結。"
           }
         }
       }
@@ -63489,6 +64445,198 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "新增前，請將合約與收款人的存款說明比對。"
+          }
+        }
+      }
+    },
+    "Checked on %@": {
+      "comment": "Followed by a network name (Base, Ethereum, Polygon, Ethereum Sepolia). Says which ledger this credential will be verified against.",
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ bagul cakkumsime"
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "በ%@ ላይ ተረጋግጧል"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تم التحقق على %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@-এ যাচাই করা হয়েছে"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لەسەر %@ پشکنرا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Geprüft auf %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Comprobado en %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بررسی‌شده روی %@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sinuri sa %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vérifié sur %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "נבדק ב-%@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ पर जाँचा गया"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verificato su %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ で確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@에서 확인함"
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Li ser %@ hate kontrolkirin"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@-ൽ പരിശോധിച്ചു"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gecontroleerd op %@"
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ irratti mirkaneeffame"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Verificado em %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Проверено в сети %@"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lagu hubiyay %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Imekaguliwa kwenye %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ இல் சரிபார்க்கப்பட்டது"
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ኣብ %@ ተረጋጊጹ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ üzerinde kontrol edildi"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ پر جانچا گیا"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ tarmogʻida tekshirildi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Đã kiểm tra trên %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在 %@ 上核验"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在 %@ 上查核"
           }
         }
       }
@@ -169539,6 +170687,197 @@
         }
       }
     },
+    "Lost contact with the YubiKey mid-operation. Hold it flat against the top of the iPhone and keep it there until the NFC sheet closes, then try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Taamah addat YubiKey luk tan xagar tangaleh. Woo furtó iPhone amol missoysaay NFC daharak rabam fan woh bagul haysit, tohuk lakal gexsiisa."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "በሥራው መካከል ከYubiKey ጋር ያለው ግንኙነት ተቋርጧል። በiPhone የላይኛው ክፍል ላይ አስተካክለው ያድርጉት፣ የNFC መስኮቱ እስኪዘጋ ድረስ እዚያው ይያዙት፣ ከዚያም እንደገና ይሞክሩ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "انقطع الاتصال بـ YubiKey أثناء العملية. ضعه مسطحًا على أعلى iPhone واتركه حتى تُغلق نافذة NFC، ثم حاول مرة أخرى."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "কাজ চলাকালীন YubiKey-এর সঙ্গে সংযোগ বিচ্ছিন্ন হয়েছে। এটি iPhone-এর উপরের অংশে সমতলভাবে ধরে রাখুন এবং NFC উইন্ডো বন্ধ না হওয়া পর্যন্ত সেখানে রাখুন, তারপর আবার চেষ্টা করুন।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لە ناوەڕاستی کردارەکەدا پەیوەندی بە YubiKey پچڕا. ڕێک بیخە سەر سەرەوەی iPhone و لەوێ بیهێڵە تا پەنجەرەی NFC دادەخرێت، پاشان دووبارە هەوڵ بدەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Verbindung zum YubiKey ist während des Vorgangs abgebrochen. Halte ihn flach an die Oberseite des iPhone und lass ihn dort, bis das NFC-Fenster schließt, und versuche es dann erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se perdió el contacto con la YubiKey durante la operación. Apóyala plana en la parte superior del iPhone y mantenla ahí hasta que se cierre la ventana NFC; después, inténtalo de nuevo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ارتباط با YubiKey در میانهٔ کار قطع شد. آن را صاف روی بالای iPhone بگذارید و تا بسته شدن پنجره NFC همان‌جا نگه دارید، سپس دوباره تلاش کنید."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nawalan ng koneksyon sa YubiKey sa gitna ng operasyon. Idikit itong patag sa itaas ng iPhone at huwag igalaw hanggang magsara ang NFC window, pagkatapos ay subukan ulit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contact perdu avec la YubiKey en cours d'opération. Posez-la à plat sur le haut de l'iPhone et maintenez-la jusqu'à la fermeture de la fenêtre NFC, puis réessayez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "החיבור ל-YubiKey נותק באמצע הפעולה. הצמד אותו בשטוח לחלק העליון של iPhone והשאר אותו שם עד שחלון NFC ייסגר, ואז נסה שוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "कार्रवाई के बीच में YubiKey से संपर्क टूट गया। इसे iPhone के ऊपरी हिस्से पर सपाट रखें और NFC विंडो बंद होने तक वहीं रखें, फिर कोशिश करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contatto perso con la YubiKey durante l'operazione. Appoggiala piatta sulla parte superiore dell'iPhone e tienila lì finché la finestra NFC non si chiude, poi riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "操作の途中で YubiKey との接続が切れました。iPhone の上部に平らに当てたまま、NFC の画面が閉じるまで動かさず、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "작업 중에 YubiKey와의 연결이 끊어졌습니다. iPhone 상단에 평평하게 대고 NFC 창이 닫힐 때까지 그대로 유지한 다음 다시 시도하세요."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Di navbera xebatê de girêdana bi YubiKey re qut bû. Wê rast li serê iPhone bigire û heta paceya NFC bigire li wir bihêle, paşê dîsa biceribîne."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "പ്രവർത്തനത്തിനിടെ YubiKey-യുമായുള്ള ബന്ധം നഷ്ടപ്പെട്ടു. അത് iPhone-ന്റെ മുകൾഭാഗത്ത് പരത്തി ചേർത്തുവെച്ച്, NFC വിൻഡോ അടയുന്നതുവരെ അവിടെ പിടിക്കുക, തുടർന്ന് വീണ്ടും ശ്രമിക്കുക."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Het contact met de YubiKey is tijdens de bewerking verbroken. Houd hem plat tegen de bovenkant van de iPhone en houd hem daar tot het NFC-venster sluit, en probeer het dan opnieuw."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hojii gidduutti walqunnamtiin YubiKey waliin citeera. Gubbaa iPhone irratti diriirsii kaa'i, hanga foddaan NFC cufamutti achuma qabi, achiis irra deebi'ii yaali."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A ligação com a YubiKey perdeu-se durante a operação. Encoste-a na parte superior do iPhone e mantenha-a aí até a janela NFC fechar e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Связь с YubiKey прервалась во время операции. Приложите его плашмя к верхней части iPhone и удерживайте, пока не закроется окно NFC, затем повторите попытку."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Xiriirka YubiKey ayaa go'ay hawsha dhexdeeda. Si siman ugu dhig xagga sare ee iPhone oo halkaas ku hay ilaa daaqadda NFC ay xirmayso, kadibna isku day mar kale."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Muunganisho na YubiKey umekatika katikati ya operesheni. Uweke tambarare juu ya iPhone na uushikilie hapo hadi dirisha la NFC lifunge, kisha ujaribu tena."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "செயல்பாட்டின் நடுவே YubiKey உடனான தொடர்பு துண்டிக்கப்பட்டது. அதை iPhone இன் மேற்பகுதியில் தட்டையாக வைத்து, NFC சாளரம் மூடும் வரை அங்கேயே வைத்திருக்கவும், பிறகு மீண்டும் முயற்சிக்கவும்."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ኣብ ማእከል ዕዮ ምስ YubiKey ዝነበረ ርክብ ተቋሪጹ። ኣብ ላዕለዋይ ክፋል iPhone ኣጣጢሕካ ኣቐምጦ፣ መስኮት NFC ክሳብ ዝዕጾ ኣብኡ ሓዞ፣ ድሕሪኡ እንደገና ፈትን።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "İşlem sırasında YubiKey ile bağlantı koptu. Anahtarı iPhone'un üst kısmına düz şekilde dayayın ve NFC penceresi kapanana kadar orada tutun, sonra tekrar deneyin."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "کارروائی کے دوران YubiKey سے رابطہ منقطع ہو گیا۔ اسے iPhone کے اوپری حصے پر سیدھا رکھیں اور NFC ونڈو بند ہونے تک وہیں رکھیں، پھر دوبارہ کوشش کریں۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Amal o'rtasida YubiKey bilan aloqa uzildi. Uni iPhone ning yuqori qismiga tekis qo'ying va NFC oynasi yopilguncha shu holda ushlab turing, so'ng qayta urinib ko'ring."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mất kết nối với YubiKey giữa chừng. Hãy áp khóa phẳng vào phía trên của iPhone và giữ nguyên cho đến khi cửa sổ NFC đóng lại, rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "操作过程中与 YubiKey 失去连接。请将其平贴在 iPhone 顶部并保持不动，直到 NFC 窗口关闭，然后再试一次。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "操作過程中與 YubiKey 失去連線。請將其平貼在 iPhone 頂部並保持不動，直到 NFC 視窗關閉，然後再試一次。"
+          }
+        }
+      }
+    },
     "Mainnet": {
       "extractionState": "manual",
       "localizations": {
@@ -184709,6 +186048,197 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "這支手機無法使用 NFC 讀取。您仍可填寫詳細資料，但掃描步驟在這裡無法運作。"
+          }
+        }
+      }
+    },
+    "NFC scan cancelled.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC esker tanqaseh."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "የNFC ቅኝት ተሰርዟል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تم إلغاء مسح NFC."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC স্ক্যান বাতিল করা হয়েছে।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "سکانی NFC هەڵوەشێنرایەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC-Scan abgebrochen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escaneo NFC cancelado."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اسکن NFC لغو شد."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kanselado ang NFC scan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lecture NFC annulée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "סריקת NFC בוטלה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC स्कैन रद्द किया गया।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scansione NFC annullata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC スキャンをキャンセルしました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC 스캔이 취소되었습니다."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Şopandina NFC hate betalkirin."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC സ്കാൻ റദ്ദാക്കി."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC-scan geannuleerd."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Iskaaniin NFC haqameera."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Leitura NFC cancelada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сканирование NFC отменено."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Baaritaanka NFC waa la joojiyay."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Uchanganuzi wa NFC umeghairiwa."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC ஸ்கேன் ரத்து செய்யப்பட்டது."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ናይ NFC ስካን ተሰሪዙ።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC taraması iptal edildi."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC اسکین منسوخ کر دیا گیا۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC skaneri bekor qilindi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Đã hủy quét NFC."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已取消 NFC 扫描。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已取消 NFC 掃描。"
           }
         }
       }
@@ -241265,6 +242795,197 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "註冊時未設定 PIN"
+          }
+        }
+      }
+    },
+    "Registry": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sijil"
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "መዝገብ"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "السجل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "রেজিস্ট্রি"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تۆمارگە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Register"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Registro"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دفتر ثبت"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Registry"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Registre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "רישום"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "रजिस्ट्री"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Registro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "レジストリ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "레지스트리"
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Qeydgeh"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "രജിസ്ട്രി"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Register"
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Galmee"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Registo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Реестр"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diiwaan"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rejista"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "பதிவகம்"
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "መዝገብ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kayıt defteri"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رجسٹری"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reyestr"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sổ đăng ký"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "注册表"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "註冊表"
           }
         }
       }
@@ -310123,6 +311844,388 @@
         }
       }
     },
+    "The NFC reader is busy. Wait a moment and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC akriyti gexak yan. Dago qambaalitaay gexsiisa."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "የNFC አንባቢ ተይዟል። ጥቂት ቆይተው እንደገና ይሞክሩ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "قارئ NFC مشغول. انتظر لحظة ثم حاول مرة أخرى."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC রিডার ব্যস্ত। একটু অপেক্ষা করে আবার চেষ্টা করুন।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "خوێنەری NFC سەرقاڵە. کەمێک چاوەڕێ بکە و دووبارە هەوڵ بدەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der NFC-Leser ist belegt. Warte einen Moment und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El lector NFC está ocupado. Espera un momento e inténtalo de nuevo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "خواننده NFC مشغول است. کمی صبر کنید و دوباره تلاش کنید."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Abala ang NFC reader. Maghintay sandali at subukan ulit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le lecteur NFC est occupé. Patientez un instant, puis réessayez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "קורא NFC תפוס. המתן רגע ונסה שוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC रीडर व्यस्त है। थोड़ी देर रुककर फिर कोशिश करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il lettore NFC è occupato. Attendi un momento e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC リーダーが使用中です。しばらく待ってからもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC 리더가 사용 중입니다. 잠시 후 다시 시도하세요."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Xwînerê NFC mijûl e. Kêliyekê bisekine û dîsa biceribîne."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC റീഡർ തിരക്കിലാണ്. അൽപ്പം കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De NFC-lezer is bezig. Wacht even en probeer het opnieuw."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dubbistuun NFC hojii irra jira. Xiqqoo eegii irra deebi'ii yaali."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O leitor NFC está ocupado. Aguarde um momento e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Считыватель NFC занят. Подождите немного и повторите попытку."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Akhristaha NFC wuu mashquulsan yahay. Wax yar sug ka dibna isku day mar kale."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kisomaji cha NFC kina shughuli. Subiri kidogo kisha ujaribu tena."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC ரீடர் பணியில் உள்ளது. சிறிது நேரம் காத்திருந்து மீண்டும் முயற்சிக்கவும்."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ናይ NFC ኣንባቢ ተታሒዙ ኣሎ። ቅሩብ ጸኒሕካ እንደገና ፈትን።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC okuyucu meşgul. Biraz bekleyip tekrar deneyin."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC ریڈر مصروف ہے۔ تھوڑی دیر انتظار کریں اور دوبارہ کوشش کریں۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC o'quvchisi band. Biroz kuting va qayta urinib ko'ring."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Đầu đọc NFC đang bận. Hãy đợi một lát rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC 读取器正忙。请稍候再试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC 讀取器忙碌中。請稍候再試。"
+          }
+        }
+      }
+    },
+    "The NFC session timed out before the YubiKey answered. Try again and hold the key steady.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey gacsa duddul NFC saaku tamurruqeh. Gexsiisaay furtó magexsin."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey ከመመለሱ በፊት የNFC ክፍለ ጊዜ አልቋል። እንደገና ይሞክሩ፣ ቁልፉንም ሳያንቀሳቅሱ ይያዙ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "انتهت مهلة جلسة NFC قبل أن يستجيب YubiKey. حاول مرة أخرى مع تثبيت المفتاح."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey উত্তর দেওয়ার আগেই NFC সেশনের সময় শেষ হয়ে গেছে। আবার চেষ্টা করুন এবং কী স্থির রাখুন।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دانیشتنی NFC پێش وەڵامدانەوەی YubiKey کاتی تەواو بوو. دووبارە هەوڵ بدەوە و کلیلەکە بێجوڵە بگرە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die NFC-Sitzung ist abgelaufen, bevor der YubiKey geantwortet hat. Versuche es erneut und halte den Schlüssel ruhig."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La sesión NFC caducó antes de que la YubiKey respondiera. Inténtalo de nuevo y mantén la llave quieta."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "نشست NFC پیش از پاسخ YubiKey به پایان رسید. دوباره تلاش کنید و کلید را بی‌حرکت نگه دارید."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nag-time out ang NFC session bago sumagot ang YubiKey. Subukan ulit at huwag igalaw ang key."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La session NFC a expiré avant que la YubiKey ne réponde. Réessayez en maintenant la clé immobile."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הפעלת NFC פגה לפני ש-YubiKey השיב. נסה שוב והחזק את המפתח ללא תזוזה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey के जवाब देने से पहले NFC सत्र का समय समाप्त हो गया। फिर कोशिश करें और कुंजी को स्थिर रखें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La sessione NFC è scaduta prima che la YubiKey rispondesse. Riprova tenendo la chiave ferma."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey が応答する前に NFC セッションがタイムアウトしました。キーを動かさずにもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey가 응답하기 전에 NFC 세션이 시간 초과되었습니다. 키를 움직이지 말고 다시 시도하세요."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Danişîna NFC beriya ku YubiKey bersiv bide qediya. Dîsa biceribîne û mifteyê bêliv bigire."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey പ്രതികരിക്കുന്നതിന് മുമ്പ് NFC സെഷൻ കാലഹരണപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക, കീ ഇളകാതെ പിടിക്കുക."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De NFC-sessie is verlopen voordat de YubiKey antwoordde. Probeer het opnieuw en houd de sleutel stil."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey deebii kennuu dura marsaan NFC yeroon isaa dhumeera. Irra deebi'ii yaali, furtuus utuu hin sochoosin qabi."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A sessão NFC expirou antes de a YubiKey responder. Tente novamente e mantenha a chave parada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Сеанс NFC завершился по тайм-ауту до ответа YubiKey. Повторите попытку и держите ключ неподвижно."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fadhiga NFC wuxuu dhammaaday ka hor inta YubiKey uusan jawaabin. Isku day mar kale, furahana si adag u hay."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kipindi cha NFC kiliisha muda kabla YubiKey haijajibu. Jaribu tena na ushikilie ufunguo bila kuutikisa."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey பதிலளிப்பதற்கு முன்பே NFC அமர்வு காலாவதியானது. மீண்டும் முயற்சிக்கவும், சாவியை அசையாமல் பிடிக்கவும்."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey ቅድሚ ምምላሱ ናይ NFC ክፍለ-ግዜ ኣኺሉ። እንደገና ፈትን፣ መፍትሕ ከኣ ከይተንቀሳቐሰ ሓዞ።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey yanıt vermeden NFC oturumu zaman aşımına uğradı. Anahtarı sabit tutarak tekrar deneyin."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey کے جواب دینے سے پہلے NFC سیشن کا وقت ختم ہو گیا۔ دوبارہ کوشش کریں اور کلید کو ساکت رکھیں۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey javob berishidan oldin NFC seansi muddati tugadi. Qayta urinib ko'ring va kalitni qimirlatmay ushlab turing."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Phiên NFC đã hết thời gian chờ trước khi YubiKey phản hồi. Hãy thử lại và giữ yên khóa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC 会话在 YubiKey 响应前超时。请再试一次，并握稳安全密钥。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC 工作階段在 YubiKey 回應前逾時。請再試一次，並握穩安全金鑰。"
+          }
+        }
+      }
+    },
     "The Presentation is signed and ready. You decide where it goes; Elabify never mediates the verifier relationship.": {
       "extractionState": "manual",
       "localizations": {
@@ -310310,6 +312413,197 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "出示資料已簽署並準備就緒。由您決定它送到哪裡；Elabify 絕不介入您與驗證方的關係。"
+          }
+        }
+      }
+    },
+    "The YubiKey NFC scan failed (code %@). Hold the key against the top of the iPhone and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey NFC esker matekkeh (koodi %@). Furtó iPhone amol haytaay gexsiisa."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "የYubiKey NFC ቅኝት አልተሳካም (ኮድ %@)። ቁልፉን በiPhone የላይኛው ክፍል ላይ አድርገው እንደገና ይሞክሩ።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فشل مسح NFC لمفتاح YubiKey (رمز %@). ضع المفتاح على أعلى iPhone وحاول مرة أخرى."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey-এর NFC স্ক্যান ব্যর্থ হয়েছে (কোড %@)। কী-টি iPhone-এর উপরের অংশে ধরুন এবং আবার চেষ্টা করুন।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "سکانی NFC ی YubiKey سەرکەوتوو نەبوو (کۆدی %@). کلیلەکە بخە سەر سەرەوەی iPhone و دووبارە هەوڵ بدەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der NFC-Scan des YubiKey ist fehlgeschlagen (Code %@). Halte den Schlüssel an die Oberseite des iPhone und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Falló el escaneo NFC de la YubiKey (código %@). Apoya la llave en la parte superior del iPhone e inténtalo de nuevo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اسکن NFC مربوط به YubiKey ناموفق بود (کد %@). کلید را روی بالای iPhone بگذارید و دوباره تلاش کنید."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nabigo ang NFC scan ng YubiKey (code %@). Idikit ang key sa itaas ng iPhone at subukan ulit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Échec de la lecture NFC de la YubiKey (code %@). Posez la clé sur le haut de l'iPhone, puis réessayez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "סריקת NFC של YubiKey נכשלה (קוד %@). הצמד את המפתח לחלק העליון של iPhone ונסה שוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey का NFC स्कैन विफल रहा (कोड %@)। कुंजी को iPhone के ऊपरी हिस्से पर रखें और फिर कोशिश करें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scansione NFC della YubiKey non riuscita (codice %@). Appoggia la chiave sulla parte superiore dell'iPhone e riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey の NFC スキャンに失敗しました（コード %@）。キーを iPhone の上部に当てて、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey NFC 스캔에 실패했습니다(코드 %@). 키를 iPhone 상단에 대고 다시 시도하세요."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Şopandina NFC ya YubiKey biserneket (koda %@). Mifteyê li serê iPhone bigire û dîsa biceribîne."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey-യുടെ NFC സ്കാൻ പരാജയപ്പെട്ടു (കോഡ് %@). കീ iPhone-ന്റെ മുകൾഭാഗത്ത് ചേർത്തുപിടിച്ച് വീണ്ടും ശ്രമിക്കുക."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NFC-scan van de YubiKey mislukt (code %@). Houd de sleutel tegen de bovenkant van de iPhone en probeer het opnieuw."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Iskaaniin NFC YubiKey hin milkoofne (koodii %@). Furtuu gubbaa iPhone irra kaa'ii irra deebi'ii yaali."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A leitura NFC da YubiKey falhou (código %@). Encoste a chave na parte superior do iPhone e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Не удалось выполнить NFC-сканирование YubiKey (код %@). Приложите ключ к верхней части iPhone и повторите попытку."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Baaritaanka NFC ee YubiKey wuu fashilmay (koodhka %@). Furaha ku dhig xagga sare ee iPhone kadibna isku day mar kale."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Uchanganuzi wa NFC wa YubiKey umeshindikana (msimbo %@). Weka ufunguo juu ya iPhone kisha ujaribu tena."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey இன் NFC ஸ்கேன் தோல்வியடைந்தது (குறியீடு %@). சாவியை iPhone இன் மேற்பகுதியில் வைத்து மீண்டும் முயற்சிக்கவும்."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ናይ YubiKey NFC ስካን ኣይሰለጠን (ኮድ %@)። መፍትሕ ኣብ ላዕለዋይ ክፋል iPhone ኣቐምጦ እሞ እንደገና ፈትን።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey NFC taraması başarısız oldu (kod %@). Anahtarı iPhone'un üst kısmına dayayıp tekrar deneyin."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey کا NFC اسکین ناکام ہو گیا (کوڈ %@)۔ کلید کو iPhone کے اوپری حصے پر رکھیں اور دوبارہ کوشش کریں۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey NFC skaneri bajarilmadi (kod %@). Kalitni iPhone ning yuqori qismiga qo'ying va qayta urinib ko'ring."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quét NFC của YubiKey không thành công (mã %@). Hãy áp khóa vào phía trên của iPhone rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey NFC 扫描失败（代码 %@）。请将密钥贴在 iPhone 顶部后再试一次。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "YubiKey NFC 掃描失敗（代碼 %@）。請將金鑰貼在 iPhone 頂部後再試一次。"
           }
         }
       }
@@ -314897,6 +317191,770 @@
         }
       }
     },
+    "The issuer never received this submission. Send it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Yaceeh num tah rubtem mageyinna. Nagay rub."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "አውጪው ይህን ማስረከቢያ አልደረሰውም። እንደገና ይላኩት።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم تستلم جهة الإصدار هذا الطلب. أرسله مرة أخرى."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ইস্যুকারী এই জমাটি কখনও পায়নি। আবার পাঠান।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دەرکەر هەرگیز ئەم ناردنەی وەرنەگرت. دووبارە بینێرە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Aussteller hat diese Einreichung nie erhalten. Sende sie erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El emisor nunca recibió este envío. Vuelve a enviarlo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صادرکننده هرگز این درخواست را دریافت نکرد. دوباره ارسال کنید."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hindi natanggap ng issuer ang pagsusumite na ito. Ipadala ulit."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'émetteur n'a jamais reçu cet envoi. Renvoyez-le."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "המנפיק מעולם לא קיבל את ההגשה הזו. שלח אותה שוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जारीकर्ता को यह सबमिशन कभी नहीं मिला। इसे दोबारा भेजें।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'emittente non ha mai ricevuto questo invio. Invialo di nuovo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "発行者はこの申請を受け取っていません。もう一度送信してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "발급자가 이 제출을 받지 못했습니다. 다시 보내세요."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Belavker ev şandin qet wernegirt. Wê dîsa bişîne."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഇഷ്യൂവർക്ക് ഈ സമർപ്പണം ലഭിച്ചിട്ടില്ല. വീണ്ടും അയയ്ക്കുക."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De uitgever heeft deze inzending nooit ontvangen. Stuur hem opnieuw."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kennaan galchiinsa kana hin arganne. Irra deebi'ii ergi."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O emissor nunca recebeu este envio. Envie-o novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эмитент не получил эту заявку. Отправьте её ещё раз."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bixiyuhu weligiis ma helin gudbintan. Mar kale dir."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mtoaji hakupokea wasilisho hili. Litume tena."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "வழங்குநருக்கு இந்தச் சமர்ப்பிப்பு கிடைக்கவில்லை. மீண்டும் அனுப்பவும்."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ኣውጻኢ ነዚ ምቕራብ ኣይበጽሖን። እንደገና ስደዶ።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Veren kuruluş bu gönderimi hiç almadı. Tekrar gönderin."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جاری کنندہ کو یہ درخواست موصول نہیں ہوئی۔ اسے دوبارہ بھیجیں۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chiqaruvchi bu yuborishni umuman olmadi. Uni qayta yuboring."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bên phát hành chưa từng nhận được lần gửi này. Hãy gửi lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "签发方从未收到此次提交。请重新发送。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "簽發方從未收到這次提交。請重新傳送。"
+          }
+        }
+      }
+    },
+    "The issuer rejected this submission.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Yaceeh num tah rubtem cineh."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "አውጪው ይህን ማስረከቢያ ውድቅ አድርጎታል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رفضت جهة الإصدار هذا الطلب."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ইস্যুকারী এই জমাটি প্রত্যাখ্যান করেছে।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دەرکەر ئەم ناردنەی ڕەت کردەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Aussteller hat diese Einreichung abgelehnt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El emisor rechazó este envío."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صادرکننده این درخواست را رد کرد."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tinanggihan ng issuer ang pagsusumite na ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'émetteur a refusé cet envoi."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "המנפיק דחה את ההגשה הזו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जारीकर्ता ने इस सबमिशन को अस्वीकार कर दिया।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'emittente ha rifiutato questo invio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "発行者がこの申請を却下しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "발급자가 이 제출을 거부했습니다."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Belavker ev şandin red kir."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഇഷ്യൂവർ ഈ സമർപ്പണം നിരസിച്ചു."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De uitgever heeft deze inzending afgewezen."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kennaan galchiinsa kana kuffiseera."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O emissor rejeitou este envio."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эмитент отклонил эту заявку."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bixiyuhu wuu diiday gudbintan."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mtoaji amekataa wasilisho hili."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "வழங்குநர் இந்தச் சமர்ப்பிப்பை நிராகரித்தார்."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ኣውጻኢ ነዚ ምቕራብ ነጺግዎ።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Veren kuruluş bu gönderimi reddetti."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جاری کنندہ نے یہ درخواست مسترد کر دی۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chiqaruvchi bu yuborishni rad etdi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bên phát hành đã từ chối lần gửi này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "签发方拒绝了此次提交。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "簽發方拒絕了這次提交。"
+          }
+        }
+      }
+    },
+    "The issuer rejected this submission: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Yaceeh num tah rubtem cineh: %@"
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "አውጪው ይህን ማስረከቢያ ውድቅ አድርጎታል፦ %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رفضت جهة الإصدار هذا الطلب: %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ইস্যুকারী এই জমাটি প্রত্যাখ্যান করেছে: %@"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دەرکەر ئەم ناردنەی ڕەت کردەوە: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Aussteller hat diese Einreichung abgelehnt: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El emisor rechazó este envío: %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صادرکننده این درخواست را رد کرد: %@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tinanggihan ng issuer ang pagsusumite na ito: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'émetteur a refusé cet envoi : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "המנפיק דחה את ההגשה הזו: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जारीकर्ता ने इस सबमिशन को अस्वीकार कर दिया: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'emittente ha rifiutato questo invio: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "発行者がこの申請を却下しました: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "발급자가 이 제출을 거부했습니다: %@"
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Belavker ev şandin red kir: %@"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഇഷ്യൂവർ ഈ സമർപ്പണം നിരസിച്ചു: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De uitgever heeft deze inzending afgewezen: %@"
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kennaan galchiinsa kana kuffiseera: %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O emissor rejeitou este envio: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эмитент отклонил эту заявку: %@"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bixiyuhu wuu diiday gudbintan: %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mtoaji amekataa wasilisho hili: %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "வழங்குநர் இந்தச் சமர்ப்பிப்பை நிராகரித்தார்: %@"
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ኣውጻኢ ነዚ ምቕራብ ነጺግዎ፦ %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Veren kuruluş bu gönderimi reddetti: %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جاری کنندہ نے یہ درخواست مسترد کر دی: %@"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chiqaruvchi bu yuborishni rad etdi: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bên phát hành đã từ chối lần gửi này: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "签发方拒绝了此次提交：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "簽發方拒絕了這次提交：%@"
+          }
+        }
+      }
+    },
+    "The issuer writes a batch root to each network. Opening a transaction shows that write on the network's own explorer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Yaceeh num kulli netwerkil batchi xidiga yaktube. Gexsim fakkaanam, woo kitaabah netwerki isi gurraysiyyal tambulle."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "አውጪው በእያንዳንዱ ኔትወርክ ላይ የቡድን ሥር ይጽፋል። ግብይቱን ሲከፍቱ ያንን ጽሑፍ በኔትወርኩ ራሱ አሳሽ ላይ ያዩታል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تكتب جهة الإصدار جذر دفعة على كل شبكة. وفتح المعاملة يعرض عملية الكتابة هذه على مستكشف الشبكة نفسها."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ইস্যুকারী প্রতিটি নেটওয়ার্কে একটি ব্যাচ রুট লেখে। লেনদেনটি খুললে সেই লেখাটি নেটওয়ার্কের নিজস্ব এক্সপ্লোরারে দেখা যায়।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دەرکەر ڕەگێکی کۆمەڵە لە هەر تۆڕێکدا دەنووسێت. بە کردنەوەی مامەڵەکە ئەو نووسینە لە گەڕۆکی خودی تۆڕەکەدا دەبینیت."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Aussteller schreibt eine Batch-Wurzel in jedes Netzwerk. Wenn du die Transaktion öffnest, siehst du diesen Schreibvorgang im Explorer des Netzwerks selbst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El emisor escribe una raíz de lote en cada red. Al abrir la transacción verás esa escritura en el explorador de la propia red."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "صادرکننده یک ریشهٔ دسته‌ای را روی هر شبکه می‌نویسد. با باز کردن تراکنش، این نوشتن را در کاوشگر خود آن شبکه می‌بینید."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nagsusulat ang issuer ng batch root sa bawat network. Kapag binuksan mo ang transaksyon, makikita mo ang pagsusulat na iyon sa sariling explorer ng network."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'émetteur inscrit une racine de lot sur chaque réseau. Ouvrir la transaction montre cette inscription sur l'explorateur du réseau lui-même."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "המנפיק כותב שורש אצווה בכל רשת. פתיחת העסקה מציגה את הכתיבה הזו בסייר של הרשת עצמה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जारीकर्ता हर नेटवर्क पर एक बैच रूट लिखता है। ट्रांज़ैक्शन खोलने पर वह लेखन उसी नेटवर्क के अपने एक्सप्लोरर पर दिखता है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'emittente scrive una radice di lotto su ogni rete. Aprendo la transazione vedi quella scrittura sull'explorer della rete stessa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "発行者は各ネットワークにバッチルートを書き込みます。トランザクションを開くと、その書き込みをネットワーク自身のエクスプローラーで確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "발급자는 각 네트워크에 배치 루트를 기록합니다. 트랜잭션을 열면 해당 네트워크의 자체 탐색기에서 그 기록을 확인할 수 있습니다."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Belavker li her torê rehekê komê dinivîse. Gava ku tu danûstandinê vekî, ew nivîsandin li gerokê tora bi xwe tê dîtin."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഓരോ നെറ്റ്‌വർക്കിലും ഇഷ്യൂവർ ഒരു ബാച്ച് റൂട്ട് എഴുതുന്നു. ഇടപാട് തുറന്നാൽ ആ എഴുത്ത് നെറ്റ്‌വർക്കിന്റെ സ്വന്തം എക്സ്പ്ലോററിൽ കാണാം."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De uitgever schrijft een batchwortel naar elk netwerk. Als je de transactie opent, zie je die schrijfactie in de explorer van het netwerk zelf."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kennaan toora hundumaa irratti hundee tuuta barreessa. Gurgurtaa yoo bante, barreeffamni sun sakatta'aa toorichaa irratti mul'ata."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O emissor escreve uma raiz de lote em cada rede. Ao abrir a transação, vê essa escrita no explorador da própria rede."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Эмитент записывает корень пакета в каждую сеть. Открыв транзакцию, вы увидите эту запись в обозревателе самой сети."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bixiyuhu wuxuu xidid guruub ku qoraa shabakad kasta. Marka aad furto macaamilka, waxaad ku arki doontaa qoraalkaas baadhaha shabakadda lafteeda."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mtoaji huandika mzizi wa kundi kwenye kila mtandao. Ukifungua muamala, utaona uandishi huo kwenye kivinjari cha mtandao wenyewe."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ஒவ்வொரு நெட்வொர்க்கிலும் வழங்குநர் ஒரு தொகுப்பு மூலத்தை எழுதுகிறார். பரிவர்த்தனையைத் திறந்தால், அந்த எழுத்தை நெட்வொர்க்கின் சொந்த எக்ஸ்ப்ளோரரில் காணலாம்."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ኣውጻኢ ኣብ ነፍሲ ወከፍ መርበብ ሱር ጥርናፈ ይጽሕፍ። ነቲ ልውውጥ ምስ ትኸፍቶ፣ እቲ ጽሑፍ ኣብ ናይቲ መርበብ ባዕሉ መድህብ ይረአ።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Veren kuruluş her ağa bir toplu kök yazar. İşlemi açtığınızda bu yazma işlemini ağın kendi gezgininde görürsünüz."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جاری کنندہ ہر نیٹ ورک پر ایک بیچ روٹ لکھتا ہے۔ ٹرانزیکشن کھولنے پر وہ تحریر اسی نیٹ ورک کے اپنے ایکسپلورر پر نظر آتی ہے۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chiqaruvchi har bir tarmoqqa to'plam ildizini yozadi. Tranzaksiyani ochsangiz, bu yozuvni tarmoqning o'z brauzerida ko'rasiz."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bên phát hành ghi một gốc lô vào mỗi mạng. Mở giao dịch để xem lần ghi đó trên trình khám phá của chính mạng đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "签发方会向每个网络写入一个批次根。打开交易即可在该网络自己的浏览器上查看这次写入。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "簽發方會向每個網路寫入一個批次根。開啟交易即可在該網路自己的瀏覽器上查看這次寫入。"
+          }
+        }
+      }
+    },
     "The merchant request signature is invalid or expired.": {
       "extractionState": "manual",
       "localizations": {
@@ -318150,6 +321208,582 @@
         }
       }
     },
+    "The verifier accepts no network this credential is anchored on.": {
+      "comment": "Why no network could be chosen: the verifier's allowed list and the credential's anchors do not overlap.",
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cakkumsayta a sumaq edde sabbitime netwerk inki ma oggola."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ይህ ክሬደንሻል መልሕቅ የተደረገበትን ማንኛውንም ኔትወርክ አረጋጋጩ አይቀበልም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا تقبل جهة التحقق أي شبكة مثبَّتة عليها بيانات الاعتماد هذه."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এই ক্রেডেনশিয়াল যেসব নেটওয়ার্কে অ্যাঙ্কর করা আছে, যাচাইকারী তার কোনোটিই গ্রহণ করে না।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "پشتڕاستکەرەکە هیچ تۆڕێک قبووڵ ناکات کە ئەم بڕوانامەیەی لەسەر لەنگەر دراوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Prüfer akzeptiert kein Netzwerk, in dem dieser Nachweis verankert ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El verificador no acepta ninguna red en la que esté anclada esta credencial."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "راستی‌آزما هیچ‌یک از شبکه‌هایی را که این گواهی روی آن لنگر شده نمی‌پذیرد."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Walang tinatanggap na network ang verifier kung saan naka-anchor ang kredensyal na ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le vérificateur n'accepte aucun réseau sur lequel cette attestation est ancrée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "המאמת אינו מקבל אף רשת שבה התעודה הזו מעוגנת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जिन नेटवर्क पर यह क्रेडेंशियल एंकर्ड है, उनमें से कोई भी सत्यापनकर्ता स्वीकार नहीं करता।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il verificatore non accetta nessuna rete su cui questa credenziale sia ancorata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このクレデンシャルがアンカーされているネットワークを検証者は受け付けません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "검증자는 이 자격증명이 앵커링된 네트워크를 하나도 허용하지 않습니다."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Piştrastker tu tora ku ev bawername lê hatiye lengerkirin qebûl nake."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഈ ക്രെഡൻഷ്യൽ ആങ്കർ ചെയ്ത ഒരു നെറ്റ്വർക്കും വെരിഫയർ സ്വീകരിക്കുന്നില്ല."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De verificateur accepteert geen enkel netwerk waarin dit bewijs verankerd is."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mirkaneessaan toora waabiin kun irratti hidhame tokkollee hin fudhatu."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O verificador não aceita nenhuma rede onde esta credencial esteja ancorada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Верификатор не принимает ни одну сеть, к которой привязано это удостоверение."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Xaqiijiyuhu ma aqbalo shabakad kasta oo shahaadadan lagu duubay."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mhakiki hakubali mtandao wowote ambao hati hii imewekwa nanga juu yake."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "இந்த அத்தாட்சி நங்கூரமிடப்பட்டுள்ள எந்த நெட்வொர்க்கையும் சரிபார்ப்பாளர் ஏற்கவில்லை."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "እቲ ኣረጋጋጺ እዚ ክረደንሻል ዝተመልህቐሉ ዝኾነ መርበብ ኣይቕበልን።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Doğrulayıcı, bu kimlik bilgisinin sabitlendiği hiçbir ağı kabul etmiyor."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جن نیٹ ورکس پر یہ سند اینکرڈ ہے، تصدیق کنندہ ان میں سے کوئی قبول نہیں کرتا۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tekshiruvchi bu guvohnoma mahkamlangan hech bir tarmoqni qabul qilmaydi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bên xác minh không chấp nhận mạng nào mà chứng chỉ này được neo trên đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "验证方不接受此凭证已锚定的任何网络。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "驗證方不接受此憑證已錨定的任何網路。"
+          }
+        }
+      }
+    },
+    "The verifier asked for a network constraint this app does not understand.": {
+      "comment": "Why no network could be chosen: the request used a filter mode this build does not implement, so it fails closed.",
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cakkumsayta netwerk caddo esserite, a App kaa ma taaxige."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "አረጋጋጩ ይህ መተግበሪያ የማይረዳውን የኔትወርክ ገደብ ጠይቋል።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "طلبت جهة التحقق قيدًا على الشبكة لا يفهمه هذا التطبيق."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "যাচাইকারী এমন একটি নেটওয়ার্ক শর্ত চেয়েছে যা এই অ্যাপ বোঝে না।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "پشتڕاستکەرەکە سنوورێکی تۆڕی داواکرد کە ئەم ئەپە لێی تێناگات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Prüfer verlangt eine Netzwerkvorgabe, die diese App nicht versteht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El verificador pidió una restricción de red que esta app no entiende."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "راستی‌آزما محدودیتی برای شبکه خواسته است که این برنامه آن را نمی‌شناسد."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Humiling ang verifier ng paghihigpit sa network na hindi naiintindihan ng app na ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le vérificateur a demandé une contrainte de réseau que cette app ne comprend pas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "המאמת ביקש הגבלת רשת שהאפליקציה הזו לא מבינה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "सत्यापनकर्ता ने ऐसी नेटवर्क शर्त माँगी है जिसे यह ऐप नहीं समझता।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il verificatore ha chiesto un vincolo di rete che questa app non comprende."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "検証者が指定したネットワーク条件をこのアプリは解釈できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "검증자가 요청한 네트워크 조건을 이 앱이 이해하지 못합니다."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Piştrastker sînorek torê xwest ku ev sepan jê fêm nake."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഈ ആപ്പിന് മനസ്സിലാകാത്ത ഒരു നെറ്റ്വർക്ക് നിബന്ധന വെരിഫയർ ആവശ്യപ്പെട്ടു."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De verificateur vroeg om een netwerkbeperking die deze app niet begrijpt."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mirkaneessaan daangaa toora Aappiin kun hin hubanne gaafateera."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O verificador pediu uma restrição de rede que esta app não compreende."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Верификатор запросил ограничение по сети, которое приложение не понимает."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Xaqiijiyuhu wuxuu codsaday xayiraad shabakadeed oo App-kani uusan fahmin."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mhakiki ameomba kizuizi cha mtandao ambacho programu hii haikielewi."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "இந்த செயலி புரிந்துகொள்ளாத நெட்வொர்க் கட்டுப்பாட்டை சரிபார்ப்பாளர் கேட்டுள்ளார்."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "እቲ ኣረጋጋጺ እዚ ኣፕ ዘይርድኦ ናይ መርበብ ገደብ ሓቲቱ።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Doğrulayıcı, bu uygulamanın anlamadığı bir ağ kısıtlaması istedi."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تصدیق کنندہ نے ایسی نیٹ ورک شرط مانگی ہے جو یہ ایپ نہیں سمجھتی۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tekshiruvchi bu ilova tushunmaydigan tarmoq cheklovini soʻradi."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bên xác minh yêu cầu một ràng buộc về mạng mà ứng dụng này không hiểu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "验证方要求的网络限制本应用无法识别。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "驗證方要求的網路限制本應用程式無法識別。"
+          }
+        }
+      }
+    },
+    "The verifier only accepts %@, and this credential is not anchored there.": {
+      "comment": "Placeholder is a comma-separated list of network names. Why no network could be chosen.",
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cakkumsayta %@ dumma oggola, a sumaqak toh bagul masabbitimin."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "አረጋጋጩ %@ ብቻ ነው የሚቀበለው፣ ይህ ክሬደንሻል ደግሞ እዚያ መልሕቅ አልተደረገም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا تقبل جهة التحقق سوى %@، وبيانات الاعتماد هذه غير مثبَّتة هناك."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "যাচাইকারী কেবল %@ গ্রহণ করে, আর এই ক্রেডেনশিয়াল সেখানে অ্যাঙ্কর করা নেই।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "پشتڕاستکەرەکە تەنها %@ قبووڵ دەکات، و ئەم بڕوانامەیە لەوێ لەنگەر نەدراوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Prüfer akzeptiert nur %@, und dieser Nachweis ist dort nicht verankert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El verificador solo acepta %@, y esta credencial no está anclada ahí."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "راستی‌آزما فقط %@ را می‌پذیرد و این گواهی روی آن لنگر نشده است."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ lang ang tinatanggap ng verifier, at hindi naka-anchor doon ang kredensyal na ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le vérificateur n'accepte que %@, et cette attestation n'y est pas ancrée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "המאמת מקבל רק את %@, והתעודה הזו אינה מעוגנת שם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "सत्यापनकर्ता केवल %@ स्वीकार करता है, और यह क्रेडेंशियल वहाँ एंकर्ड नहीं है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il verificatore accetta solo %@, e questa credenziale non è ancorata lì."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "検証者は %@ のみを受け付けますが、このクレデンシャルはそこにアンカーされていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "검증자는 %@만 허용하지만 이 자격증명은 거기에 앵커링되어 있지 않습니다."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Piştrastker tenê %@ qebûl dike, û ev bawername li wir nehatiye lengerkirin."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "വെരിഫയർ %@ മാത്രമേ സ്വീകരിക്കൂ, ഈ ക്രെഡൻഷ്യൽ അവിടെ ആങ്കർ ചെയ്തിട്ടില്ല."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De verificateur accepteert alleen %@, en dit bewijs is daar niet verankerd."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mirkaneessaan %@ qofa fudhata, waabiin kunis achirratti hin hidhamne."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O verificador só aceita %@, e esta credencial não está ancorada aí."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Верификатор принимает только %@, а это удостоверение там не привязано."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Xaqiijiyuhu wuxuu kaliya aqbalaa %@, shahaadadanna halkaas laguma duubin."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mhakiki anakubali %@ pekee, na hati hii haijawekwa nanga hapo."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "சரிபார்ப்பாளர் %@ ஐ மட்டுமே ஏற்கிறார், இந்த அத்தாட்சி அங்கு நங்கூரமிடப்படவில்லை."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "እቲ ኣረጋጋጺ %@ ጥራይ እዩ ዝቕበል፣ እዚ ክረደንሻል ከኣ ኣብኡ ኣይተመልህቐን።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Doğrulayıcı yalnızca %@ kabul ediyor ve bu kimlik bilgisi orada sabitlenmemiş."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تصدیق کنندہ صرف %@ قبول کرتا ہے، اور یہ سند وہاں اینکرڈ نہیں ہے۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tekshiruvchi faqat %@ ni qabul qiladi, bu guvohnoma esa u yerda mahkamlanmagan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bên xác minh chỉ chấp nhận %@, và chứng chỉ này không được neo ở đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "验证方仅接受 %@，而此凭证未锚定在该网络上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "驗證方僅接受 %@，而此憑證並未錨定於該網路。"
+          }
+        }
+      }
+    },
     "The verifier's required fields are pre-selected below. Toggle others if you want to share more.": {
       "extractionState": "manual",
       "localizations": {
@@ -321265,6 +324899,198 @@
         }
       }
     },
+    "This app has no network settings for the chains this credential is anchored on.": {
+      "comment": "Why no network could be chosen: the app has no RPC endpoint configured for any chain the credential is anchored on.",
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A App a sumaq edde sabbitime Chain netwerk missoysiyyi mali."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ይህ ክሬደንሻል መልሕቅ ለተደረገባቸው ቼይኖች በዚህ መተግበሪያ ውስጥ የኔትወርክ ቅንብሮች የሉም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا تتوفر في هذا التطبيق إعدادات شبكة للسلاسل المثبَّتة عليها بيانات الاعتماد هذه."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এই ক্রেডেনশিয়াল যেসব চেইনে অ্যাঙ্কর করা আছে, সেগুলির জন্য এই অ্যাপে কোনো নেটওয়ার্ক সেটিংস নেই।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ئەم ئەپە هیچ ڕێکخستنێکی تۆڕی نییە بۆ ئەو زنجیرانەی ئەم بڕوانامەیەی لەسەر لەنگەر دراوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese App hat keine Netzwerkeinstellungen für die Chains, in denen dieser Nachweis verankert ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta app no tiene ajustes de red para las cadenas en las que está anclada esta credencial."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "این برنامه برای زنجیره‌هایی که این گواهی روی آن‌ها لنگر شده، تنظیمات شبکه ندارد."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Walang network settings ang app na ito para sa mga chain kung saan naka-anchor ang kredensyal na ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette app n'a aucun réglage réseau pour les chaînes sur lesquelles cette attestation est ancrée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לאפליקציה הזו אין הגדרות רשת עבור השרשראות שבהן התעודה הזו מעוגנת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जिन चेन पर यह क्रेडेंशियल एंकर्ड है, उनके लिए इस ऐप में कोई नेटवर्क सेटिंग नहीं है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Questa app non ha impostazioni di rete per le Chain su cui questa credenziale è ancorata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このクレデンシャルがアンカーされているチェーンのネットワーク設定がこのアプリにありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 자격증명이 앵커링된 체인에 대한 네트워크 설정이 이 앱에 없습니다."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ji bo Chainên ku ev bawername li ser wan hatiye lengerkirin, mîhengên torê di vê sepanê de tune ne."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഈ ക്രെഡൻഷ്യൽ ആങ്കർ ചെയ്ത ചെയിനുകൾക്കുള്ള നെറ്റ്വർക്ക് ക്രമീകരണങ്ങൾ ഈ ആപ്പിൽ ഇല്ല."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deze app heeft geen netwerkinstellingen voor de Chains waarin dit bewijs verankerd is."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aappiin kun Chain waabiin kun irratti hidhameef qindaaʼina toora hin qabu."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta app não tem definições de rede para as cadeias onde esta credencial está ancorada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "В приложении нет настроек сети для блокчейнов, к которым привязано это удостоверение."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "App-kani ma laha goobaha shabakadda ee Silsiladaha shahaadadan lagu duubay."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Programu hii haina mipangilio ya mtandao kwa Chain ambazo hati hii imewekwa nanga juu yake."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "இந்த அத்தாட்சி நங்கூரமிடப்பட்டுள்ள செயின்களுக்கான நெட்வொர்க் அமைப்புகள் இந்த செயலியில் இல்லை."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "እዚ ክረደንሻል ኣብዝተመልህቐሎም ሰንሰለታት ናይ መርበብ ቅንብራት ኣብዚ ኣፕ የለን።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bu uygulamada, bu kimlik bilgisinin sabitlendiği zincirler için ağ ayarı yok."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جن چینز پر یہ سند اینکرڈ ہے، ان کے لیے اس ایپ میں نیٹ ورک کی ترتیبات نہیں ہیں۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bu guvohnoma mahkamlangan zanjirlar uchun bu ilovada tarmoq sozlamalari yoʻq."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ứng dụng này không có cài đặt mạng cho các chuỗi mà chứng chỉ này được neo trên đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "本应用没有此凭证所锚定的链的网络设置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "本應用程式沒有此憑證所錨定鏈的網路設定。"
+          }
+        }
+      }
+    },
     "This app has no valid bundle URL.": {
       "extractionState": "manual",
       "localizations": {
@@ -323943,6 +327769,198 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "此合約不在已驗證目錄中。請先向可信來源確認合約地址，再手動輸入中繼資料。小數位數特別容易看錯，一旦填錯，餘額和金額就會顯示不正確。"
+          }
+        }
+      }
+    },
+    "This credential is not anchored to any network yet.": {
+      "comment": "Why no network could be chosen: the credential has no on-chain anchors at all.",
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A sumaq kinnim netwerk numah masabbitimin."
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ይህ ክሬደንሻል እስካሁን በየትኛውም ኔትወርክ ላይ መልሕቅ አልተደረገም።"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لم تُثبَّت بيانات الاعتماد هذه على أي شبكة بعد."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এই ক্রেডেনশিয়াল এখনও কোনো নেটওয়ার্কে অ্যাঙ্কর করা হয়নি।"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ئەم بڕوانامەیە هێشتا لەسەر هیچ تۆڕێک لەنگەر نەدراوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Nachweis ist noch in keinem Netzwerk verankert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta credencial aún no está anclada en ninguna red."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "این گواهی هنوز روی هیچ شبکه‌ای لنگر نشده است."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hindi pa naka-anchor ang kredensyal na ito sa anumang network."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette attestation n'est encore ancrée sur aucun réseau."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "התעודה הזו עדיין לא מעוגנת באף רשת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "यह क्रेडेंशियल अभी किसी नेटवर्क पर एंकर्ड नहीं है।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Questa credenziale non è ancora ancorata ad alcuna rete."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このクレデンシャルはまだどのネットワークにもアンカーされていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 자격증명은 아직 어떤 네트워크에도 앵커링되지 않았습니다."
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ev bawername hîn li ser tu torê nehatiye lengerkirin."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഈ ക്രെഡൻഷ്യൽ ഇതുവരെ ഒരു നെറ്റ്വർക്കിലും ആങ്കർ ചെയ്തിട്ടില്ല."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dit bewijs is nog in geen enkel netwerk verankerd."
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Waabiin kun hanga ammaatti toora kamiyyuu irratti hin hidhamne."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta credencial ainda não está ancorada em nenhuma rede."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Это удостоверение ещё не привязано ни к одной сети."
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Shahaadadan weli laguma duubin shabakad kasta."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hati hii bado haijawekwa nanga kwenye mtandao wowote."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "இந்த அத்தாட்சி இன்னும் எந்த நெட்வொர்க்கிலும் நங்கூரமிடப்படவில்லை."
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "እዚ ክረደንሻል ክሳብ ሕጂ ኣብ ዝኾነ መርበብ ኣይተመልህቐን።"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bu kimlik bilgisi henüz hiçbir ağa sabitlenmedi."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "یہ سند ابھی کسی نیٹ ورک پر اینکرڈ نہیں ہے۔"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bu guvohnoma hali hech qaysi tarmoqqa mahkamlanmagan."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chứng chỉ này chưa được neo trên mạng nào."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此凭证尚未锚定到任何网络。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此憑證尚未錨定至任何網路。"
           }
         }
       }
@@ -364370,6 +368388,197 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "等待簽發方錨定此憑證中…"
+          }
+        }
+      }
+    },
+    "Waiting for the issuer to review…": {
+      "extractionState": "manual",
+      "localizations": {
+        "aa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Yaceeh num cubbussiisa qambaalak…"
+          }
+        },
+        "am": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "የአውጪውን ግምገማ በመጠበቅ ላይ…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "في انتظار مراجعة جهة الإصدار…"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ইস্যুকারীর পর্যালোচনার অপেক্ষায়…"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "چاوەڕوانی پێداچوونەوەی دەرکەر…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Warten auf die Prüfung durch den Aussteller…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esperando la revisión del emisor…"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "در انتظار بررسی صادرکننده…"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Naghihintay ng pagsusuri ng issuer…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En attente de l'examen par l'émetteur…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ממתין לבדיקת המנפיק…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "जारीकर्ता की समीक्षा की प्रतीक्षा…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "In attesa della revisione dell'emittente…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "発行者の審査を待っています…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "발급자의 검토를 기다리는 중…"
+          }
+        },
+        "ku": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Li benda nirxandina belavker…"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ഇഷ്യൂവറുടെ പരിശോധനയ്ക്കായി കാത്തിരിക്കുന്നു…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wachten op beoordeling door de uitgever…"
+          }
+        },
+        "om": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gamaaggama kennaa eegaa jira…"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A aguardar a revisão do emissor…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ожидание проверки эмитентом…"
+          }
+        },
+        "so": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sugaya dib-u-eegista bixiyaha…"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inasubiri ukaguzi wa mtoaji…"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "வழங்குநரின் மதிப்பாய்வுக்குக் காத்திருக்கிறது…"
+          }
+        },
+        "ti": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ናይ ኣውጻኢ ገምጋም ይጽበ ኣሎ…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Veren kuruluşun incelemesi bekleniyor…"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "جاری کنندہ کے جائزے کا انتظار…"
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chiqaruvchining ko'rib chiqishi kutilmoqda…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Đang chờ bên phát hành xem xét…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "等待签发方审核…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "等待簽發方審核…"
           }
         }
       }

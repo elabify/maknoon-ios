@@ -198,7 +198,8 @@ enum IDDocumentIssuanceClient {
         document: IDDocument,
         store: HolderStore,
         issuerBaseURL: String? = nil,
-        issuerDid: String? = nil
+        issuerDid: String? = nil,
+        onPacketId: ((String) -> Void)? = nil
     ) async throws -> AttestationSubmitAck {
 
         // 1. Sanity: SOD is the minimum chip material the issuer needs.
@@ -236,6 +237,12 @@ enum IDDocumentIssuanceClient {
         }
         let packetIdBytes = Data(packetIdRandom)
         let packetId = "0x" + packetIdBytes.map { String(format: "%02x", $0) }.joined()
+        // Hand the packetId to the caller BEFORE anything leaves the device,
+        // so a durable record of this submission exists even if the POST or
+        // its reply is lost. The issuer can be asked about a packetId later
+        // (GET /v1/passport-attestation/by-packet/:packetId); it cannot be
+        // asked about a submission whose id we never wrote down.
+        onPacketId?(packetId)
 
         // 4. Holder ML-DSA-65 signature over the packetId bytes.
         // Issuance is a deliberate, high-trust operation so we sign
