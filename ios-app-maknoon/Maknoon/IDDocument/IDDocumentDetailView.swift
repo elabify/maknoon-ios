@@ -77,6 +77,51 @@ struct IDDocumentDetailView: View {
         }
     }
 
+/// Which credential this passport card is actually showing. Without it the
+    /// cid only appeared transiently, right after issuing one, so a holder
+    /// could not tell which of several credentials for the same passport the
+    /// card was drawing from, nor which one an anchor question was about.
+    @ViewBuilder
+    private func credentialIdContent(_ doc: IDDocument) -> some View {
+        let matched = PassportPairing.matchedCredential(
+            for: doc, in: store.credentials, holderDID: store.sandwich?.holderDID
+        )
+        if let matched {
+            VStack(alignment: .leading, spacing: 6) {
+                Divider()
+                CopyableIDRow(title: Loc.t("Credential ID"), value: matched.header.cid)
+                VStack(alignment: .leading, spacing: 4) {
+                    let chains = matched.anchor?.anchors.count ?? 0
+                    Text(String(format: Loc.t("Anchored on %@ networks"), String(chains)))
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                // The signed header fixes which networks this credential may
+                // ever use, so it is the answer to "why will it not anchor
+                // there?". A credential cannot gain a network; only a
+                // replacement can carry a wider set.
+                if let allowed = matched.header.allowedNetworks, !allowed.isEmpty {
+                    DisclosureGroup(Loc.t("Networks it may use")) {
+                        ForEach(allowed, id: \.self) { c in
+                            HStack {
+                                Text(ChainMark.forCAIP2(c).name).font(.caption)
+                                Spacer()
+                                Text(c).font(.caption2.monospaced()).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .font(.caption)
+                }
+            }
+        } else {
+            Divider()
+            Text(Loc.t("No verified credential for this document yet."))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder
     private func photoSection(_ doc: IDDocument) -> some View {
         Section {
             HStack(spacing: 16) {
@@ -114,6 +159,9 @@ struct IDDocumentDetailView: View {
                 Spacer()
             }
             .padding(.vertical, 4)
+            // The credential and the document it was minted from are one
+            // subject, so they read as one box rather than two.
+            credentialIdContent(doc)
         }
     }
 
@@ -146,7 +194,7 @@ struct IDDocumentDetailView: View {
             case .submitting:
                 HStack {
                     ProgressView().controlSize(.small)
-                    Text("Submitting to \(IssuerSelection.displayName(forHost: submittingHost))…")
+                    Text("Submitting to \(IssuerSelection.displayName(forHost: submittingHost, labels: IssuerLabelStore.shared))…")
                         .font(.callout)
                 }
             case .pendingReview(let pendingId, let preVerified, let reason):

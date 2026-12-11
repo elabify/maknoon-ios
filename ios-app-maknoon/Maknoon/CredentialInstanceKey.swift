@@ -34,6 +34,14 @@ enum CredentialInstanceKey {
         // Someone can be an officer of more than one corporation.
         case "elabify://schema/global/corporateOfficer/v1":
             return ["corporationDid"]
+        // A wallet holds more than one passport: your own, a child's, a
+        // renewed one alongside the expired original. All of them match on
+        // issuer, subject and schema, so without this a credential for one
+        // passport silently destroyed the credential for another. The tuple is
+        // the same one PassportPairing uses to pair a credential with the
+        // scanned document.
+        case passportSchemaURI:
+            return ["passportNumber", "dateOfBirth", "expiryDate"]
         default:
             return []
         }

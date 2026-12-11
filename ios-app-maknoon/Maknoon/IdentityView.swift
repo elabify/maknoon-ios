@@ -16,6 +16,7 @@ import SwiftUI
 
 struct IdentityView: View {
     @Environment(HolderStore.self) private var store
+    @State private var showWalletIDQR = false
     @State private var showSettings = false
     @State private var showReceive = false
     @State private var showVerify = false
@@ -55,6 +56,29 @@ struct IdentityView: View {
                     lockedBanner
                 }
 
+                // The wallet id is what an issuer must issue TO, so it belongs
+                // on the surface the holder is already looking at, not three
+                // levels down in Settings.
+                if let did = store.sandwich?.holderDID {
+                    HStack(spacing: 8) {
+                        CopyableIDRow(title: Loc.t("Wallet ID"), value: did, display: truncatedDID(did))
+                        // Showing the code is a separate, deliberate act: the
+                        // wallet id is a stable correlatable handle, so it is
+                        // never on an always-on surface at full size.
+                        Button { showWalletIDQR = true } label: {
+                            Image(systemName: "qrcode")
+                                .font(.callout.weight(.semibold))
+                                .frame(width: 28, height: 28)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Loc.t("Show wallet ID code"))
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 10)
+                    .background(Color(.secondarySystemBackground),
+                                in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+
                 // The encrypted backup is mandatory at onboarding and is
                 // the primary recovery path, so we no longer nag the user
                 // to back up / verify the 24-word seed phrase here. Seed
@@ -91,6 +115,9 @@ struct IdentityView: View {
             .padding(.horizontal, 16)
             .padding(.top, 12)
             .padding(.bottom, 32)
+        }
+        .sheet(isPresented: $showWalletIDQR) {
+            if let did = store.sandwich?.holderDID { WalletIDQRSheet(did: did) }
         }
         .navigationTitle("Identity")
         // Re-poll issuers for later-landing network anchors (ADR-0030) so each
@@ -493,7 +520,7 @@ struct IdentityView: View {
                 // also drop a self-signed passport VC even without a scan match.
                 if cred.header.schema == passportSchemaURI {
                     if let k = PassportPairing.key(for: cred), scannedKeys.contains(k) { return false }
-                    if cred.header.iss == holderDID { return false }
+                    if HolderDID.same(cred.header.iss, holderDID) { return false }
                 }
                 return true
             }

@@ -19,13 +19,20 @@ enum IssuerSelection {
     /// or explain what leaves the device.
     static let privacyPolicyURL = URL(string: "https://elabify.com/support/compliance/privacy-policy/")!
 
-    /// Friendly, human name for an issuer/verifier host. The default Elabify
-    /// issuer and verifier both surface as "Musnad by Elabify" instead of a
-    /// bare hostname; anything else (a custom or LAN issuer) shows its host so
-    /// the user still sees exactly where their data is going.
-    static func displayName(forHost host: String) -> String {
-        let h = host.lowercased()
-        if h.contains("musnad"), h.hasSuffix("elabify.com") { return "Musnad by Elabify" }
+    /// Friendly, human name for an issuer host.
+    ///
+    /// This used to map every *musnad*.elabify.com host to the one literal
+    /// "Musnad by Elabify", which made the registrar, the demo bank and the
+    /// demo corporation indistinguishable at the moment the holder picks where
+    /// to send a passport. Each issuer publishes its own `humanLabel`, so the
+    /// label is read from the host (see `IssuerLabelStore`) and this is only
+    /// the fallback until that arrives.
+    ///
+    /// A label never stands alone in the UI: it is served by the host it names,
+    /// so the host is shown with it and stays the thing the holder checks.
+    @MainActor
+    static func displayName(forHost host: String, labels: IssuerLabelStore? = nil) -> String {
+        if let label = labels?.label(forEntry: host), !label.isEmpty { return label }
         return host
     }
 
@@ -85,6 +92,7 @@ struct IssuerPickerField: View {
     let knownIssuers: KnownIssuersStore
     @Binding var selectedEntry: String
     @Binding var customURL: String
+    @State private var labels = IssuerLabelStore.shared
 
     var body: some View {
         let entries = knownIssuers.hosts
@@ -97,15 +105,18 @@ struct IssuerPickerField: View {
                 Text("Custom URL").tag(IssuerSelection.customSentinel)
             } else {
                 ForEach(entries, id: \.self) { entry in
-                    // Show the friendly name (e.g. "Musnad by Elabify"); the
-                    // tag stays the raw host so resolution is unchanged.
-                    Text(IssuerSelection.displayName(forHost: entry)).tag(entry)
+                    // Name AND host. The name is served by the host it names,
+                    // so it is a convenience, not proof; the host is what the
+                    // holder can actually check before sending a passport.
+                    let label = labels.label(forEntry: entry)
+                    Text(label.map { "\($0) (\(entry))" } ?? entry).tag(entry)
                 }
                 Text("Custom URL…").tag(IssuerSelection.customSentinel)
             }
         }
         .pickerStyle(.menu)
         .onAppear {
+            labels.refresh(entries: entries, knownIssuers: knownIssuers)
             // Seed the selection the first time this renders. Prefer a
             // previously-picked entry; otherwise the first known issuer;
             // otherwise drop to Custom.

@@ -291,7 +291,7 @@ enum CredentialCanonical {
     static func holderDID(fromMasterPublicKey pk: Data) -> String {
         let tagged = ElabifyCore.rpo256Tagged(0x03, pk)
         let hexId = tagged.prefix(20).map { String(format: "%02x", $0) }.joined()
-        return "did:elabify:sepolia:holder:0x" + hexId
+        return HolderDID.prefix + hexId
     }
 
     /// The bytes an App Attest assertion signs over, binding the attestation

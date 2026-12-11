@@ -60,14 +60,23 @@ jobs:
     # on every branch push and PR for that reason, while the 45-minute app build
     # is the one that has to be rationed.
     if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v5
 
-      - name: Select newest available Xcode
+      - name: Select Xcode 27 (iOS 27 SDK)
+        # Pinned to the MAJOR version, not latest-stable, and paired with the
+        # xcode-27 runner label. macos-latest still points at macOS 26, whose
+        # newest stable Xcode is 26.6 / iOS 26.5 SDK, so latest-stable quietly
+        # kept building against the old SDK. Apple rejects iOS 26 SDK builds
+        # from April 2027 (altool warning 90725).
+        #
+        # Pinning the major means a missing Xcode 27 FAILS the job instead of
+        # silently falling back, which is how the old SDK shipped unnoticed.
+        # The minor floats, so patch releases are picked up.
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest-stable
+          xcode-version: '27'
 
       - name: Build and test the package
         working-directory: ios-sdk-musnad
@@ -102,16 +111,25 @@ jobs:
     # test target links WalletCore + the five Rust cores, so the xcframeworks are
     # built first (ADR-0070/0071).
     if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
 
-      - name: Select newest available Xcode
+      - name: Select Xcode 27 (iOS 27 SDK)
+        # Pinned to the MAJOR version, not latest-stable, and paired with the
+        # xcode-27 runner label. macos-latest still points at macOS 26, whose
+        # newest stable Xcode is 26.6 / iOS 26.5 SDK, so latest-stable quietly
+        # kept building against the old SDK. Apple rejects iOS 26 SDK builds
+        # from April 2027 (altool warning 90725).
+        #
+        # Pinning the major means a missing Xcode 27 FAILS the job instead of
+        # silently falling back, which is how the old SDK shipped unnoticed.
+        # The minor floats, so patch releases are picked up.
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest-stable
+          xcode-version: '27'
 
       - name: Install Rust toolchain + iOS targets
         uses: dtolnay/rust-toolchain@stable
@@ -171,7 +189,7 @@ jobs:
   release:
     name: release to TestFlight
     if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: macos-latest
+    runs-on: xcode-27
     # Required-reviewer gate: the upload pauses until you approve the
     # `testflight` Environment in the run's UI.
     environment: testflight
@@ -185,10 +203,19 @@ jobs:
       - name: Leak scan (gate the release)
         run: bash .github/leak-scan.sh
 
-      - name: Select newest available Xcode
+      - name: Select Xcode 27 (iOS 27 SDK)
+        # Pinned to the MAJOR version, not latest-stable, and paired with the
+        # xcode-27 runner label. macos-latest still points at macOS 26, whose
+        # newest stable Xcode is 26.6 / iOS 26.5 SDK, so latest-stable quietly
+        # kept building against the old SDK. Apple rejects iOS 26 SDK builds
+        # from April 2027 (altool warning 90725).
+        #
+        # Pinning the major means a missing Xcode 27 FAILS the job instead of
+        # silently falling back, which is how the old SDK shipped unnoticed.
+        # The minor floats, so patch releases are picked up.
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest-stable
+          xcode-version: '27'
 
       - name: Install Rust toolchain + iOS targets
         uses: dtolnay/rust-toolchain@stable
@@ -326,10 +353,18 @@ jobs:
           # altool exits 0 even when App Store Connect REJECTS the upload (e.g. a
           # duplicate build number, -19232), which would green-wash a failed delivery.
           # Capture its output and require the success marker, else fail the step.
+          #
+          # Match UPLOAD SUCCEEDED or a warning-tolerant "No errors ... uploading".
+          # The literal "No errors uploading" is only printed when there are ZERO
+          # warnings; with any warning altool writes "No errors, 1 warnings,
+          # uploading archive at ...". That broke 0.7.3: the delivery succeeded
+          # (41 MB transferred, delivery UUID issued) and the step still called it
+          # a rejection, purely because Apple added advisory 90725 about the iOS 27
+          # SDK deadline. A warning is not a rejection.
           xcrun altool --upload-app -t ios \
             -f "$RUNNER_TEMP/export/Maknoon.ipa" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP/altool.log"
-          if ! grep -qi "No errors uploading" "$RUNNER_TEMP/altool.log"; then
+          if ! grep -qiE "UPLOAD SUCCEEDED|No errors.*uploading" "$RUNNER_TEMP/altool.log"; then
             echo "::error::TestFlight upload was rejected (see altool output above)"
             exit 1
           fi

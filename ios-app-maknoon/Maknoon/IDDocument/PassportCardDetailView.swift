@@ -100,7 +100,12 @@ struct PassportCardDetailView: View {
                     ActivityView(items: [wrap.image] + (wrap.link.map { [$0 as Any] } ?? []))
                 }
                 .sheet(isPresented: $showAllAnchors) {
-                    AnchorListSheet(anchors: shownAnchors)
+                    // The testnet toggle applies here too, but the sheet is
+                    // told how many it removed: a credential anchored only on
+                    // test networks must not read as anchored on nothing.
+                    AnchorListSheet(anchors: shownAnchors,
+                                    hiddenCount: anchors.count - shownAnchors.count,
+                                    credentialId: matchedCredential?.header.cid)
                 }
                 // Resolve the chip-authenticity badge on first appear (a safety
                 // net in case the post-import run hasn't finished or the app was
@@ -242,7 +247,11 @@ struct PassportCardDetailView: View {
             // a shareable ID card) and uses a cleaner rectangular shape.
             // Shown when there is an anchor to display: production always, plus
             // testnets when the holder opted in (ADR-0040 / ADR-0043).
-            if !forSharing && !shownAnchors.isEmpty {
+            // Rendered even with nothing to show. A credential with no
+            // visible anchor is the one that most needs the networks sheet,
+            // and gating the strip on a non-empty list made that case the
+            // only one with no way in.
+            if !forSharing {
                 pinnedStrip(fg: fg)
                     .padding(.top, 9)
             }
@@ -310,6 +319,7 @@ struct PassportCardDetailView: View {
         // in (Settings, Identity, Advanced, "Show testnet anchors").
         let shown = shownAnchors
         let primary = shown.first
+        VStack(alignment: .leading, spacing: 8) {
         HStack(spacing: 10) {
             if let primary, let url = ChainMark.explorerAddressURL(chain: primary.chain, address: primary.registry) {
                 // Visibly a hyperlink (accent colour + underline) so it reads as
@@ -332,12 +342,17 @@ struct PassportCardDetailView: View {
             // just as reasonable when all of them happen to fit.
             Button { showAllAnchors = true } label: {
                 HStack(spacing: 6) {
-                    ForEach(Array(shown.prefix(3).enumerated()), id: \.offset) { idx, a in
-                        ChainMarkChip(mark: ChainMark.forCAIP2(a.chain), pinned: idx == 0, size: 22)
-                    }
-                    if shown.count > 3 {
-                        Text("+\(shown.count - 3)").font(.caption2.weight(.bold)).foregroundStyle(fg)
-                            .frame(width: 22, height: 22).background(fg.opacity(0.14), in: Circle())
+                    if shown.isEmpty {
+                        Text(Loc.t("Networks")).font(.caption.weight(.semibold)).foregroundStyle(fg)
+                        Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold)).foregroundStyle(fg.opacity(0.6))
+                    } else {
+                        ForEach(Array(shown.prefix(3).enumerated()), id: \.offset) { idx, a in
+                            ChainMarkChip(mark: ChainMark.forCAIP2(a.chain), pinned: idx == 0, size: 22)
+                        }
+                        if shown.count > 3 {
+                            Text("+\(shown.count - 3)").font(.caption2.weight(.bold)).foregroundStyle(fg)
+                                .frame(width: 22, height: 22).background(fg.opacity(0.14), in: Circle())
+                        }
                     }
                 }
             }
@@ -348,6 +363,13 @@ struct PassportCardDetailView: View {
                     String(shown.count)
                 )
             )
+        }
+        // The credential id sits with the registry link because they answer one
+        // question together: which record on that registry is this card?
+        if let cid = matchedCredential?.header.cid {
+            Rectangle().fill(fg.opacity(0.14)).frame(height: 1)
+            CopyableIDRow(title: Loc.t("Credential ID"), value: cid, tint: fg)
+        }
         }
         .padding(.horizontal, 11).padding(.vertical, 9)
         .background(fg.opacity(0.07), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -782,18 +804,47 @@ private struct ActivityView: UIViewControllerRepresentable {
 /// Android's AnchorListSheet mirrors this.
 struct AnchorListSheet: View {
     let anchors: [AnchorEntry]
+    /// Anchors the testnet toggle removed from `anchors`. Shown as a count so
+    /// a filtered list never reads as "anchored on nothing".
+    var hiddenCount: Int = 0
+    /// The credential these anchors belong to. The new-networks action is
+    /// scoped to it: acting across every credential the holder owns would
+    /// re-mint, and pay gas for, cards the holder never asked about.
+    var credentialId: String?
+    @Environment(HolderStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+
+    @State private var busy = false
+    @State private var result: String?
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    ForEach(Array(anchors.enumerated()), id: \.offset) { _, a in
-                        AnchorRow(anchor: a)
+                    if anchors.isEmpty && hiddenCount == 0 {
+                        // An empty list is still worth showing. A credential
+                        // with no anchor the holder can see is exactly the one
+                        // that needs this screen most, and hiding the list hid
+                        // the only way to reach the action.
+                        Text(Loc.t("Not anchored on any network you can see yet."))
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(Array(anchors.enumerated()), id: \.offset) { _, a in
+                            AnchorRow(anchor: a)
+                        }
                     }
                 } footer: {
-                    Text(Loc.t("The issuer writes a batch root to each network. Opening a transaction shows that write on the network's own explorer."))
+                    if hiddenCount > 0 {
+                        Text(String(
+                            format: Loc.t("%@ anchored on test networks, hidden by your settings."),
+                            String(hiddenCount)
+                        ))
+                        .font(.caption)
+                    }
                 }
+                if let credentialId { newNetworksSection(credentialId: credentialId) }
+
             }
             .navigationTitle(Loc.t("Anchored networks"))
             .navigationBarTitleDisplayMode(.inline)
@@ -801,6 +852,78 @@ struct AnchorListSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(Loc.t("Done")) { dismiss() }
                 }
+            }
+        }
+    }
+
+    /// Both the collect and the reissue paths hand back a credential with a
+    /// NEW cid, which supersedes the one this sheet was opened for. Nothing
+    /// told the sheet that: it kept showing the anchors it captured on open,
+    /// so a successful collect looked identical to a hang. Wait for the old
+    /// credential to disappear from the wallet, then close so the card behind
+    /// redraws from the replacement.
+    private func waitForReplacement(of credentialId: String) async {
+        // The pickup poller runs on a 10-second cadence; give it a few turns
+        // before giving up and leaving the message on screen.
+        for _ in 0..<12 {
+            try? await Task.sleep(for: .seconds(5))
+            if !store.credentials.contains(where: { $0.header.cid == credentialId }) {
+                dismiss()
+                return
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func newNetworksSection(credentialId: String) -> some View {
+        Section {
+            Button {
+                Task {
+                    busy = true
+                    result = nil
+                    let outcome = await store.upgradeCredentialToNewLedgers(credentialId: credentialId)
+                    busy = false
+                    switch outcome {
+                    case .upgraded(let networks):
+                        result = String(
+                            format: Loc.t("Reissuing onto %@. The updated credential arrives shortly."),
+                            networks.map { ChainMark.forCAIP2($0).name }.joined(separator: ", ")
+                        )
+                        await waitForReplacement(of: credentialId)
+                    case .collect:
+                        // The case that made this look broken: the wallet held
+                        // an older card while the issuer already had a newer
+                        // one, so "nothing to do" was true of the issuer's
+                        // latest and false of what the holder could see.
+                        result = Loc.t("A newer version of this credential is ready. Collecting it now.")
+                        await waitForReplacement(of: credentialId)
+                    case .anchoring(let chains):
+                        // No new credential: the card keeps its identity and
+                        // simply gains anchors, so nothing to wait for here.
+                        result = String(
+                            format: Loc.t("Anchoring on %@. This can take a few minutes."),
+                            chains.map { ChainMark.forCAIP2($0).name }.joined(separator: ", ")
+                        )
+                    case .declined(let why):
+                        result = why
+                    case .alreadyCurrent:
+                        result = Loc.t("Already on every available network.")
+                    case .failed(let why):
+                        // Never silently report "nothing to do" for a failure:
+                        // they are different answers and only one is worth
+                        // retrying.
+                        result = String(format: Loc.t("Could not reach the issuer: %@"), why)
+                    }
+                }
+            } label: {
+                HStack {
+                    Text(Loc.t("Add to new networks"))
+                    if busy { Spacer(); ProgressView() }
+                }
+            }
+            .disabled(busy)
+            if let result {
+                Text(result).font(.caption).foregroundStyle(.secondary)
             }
         }
     }

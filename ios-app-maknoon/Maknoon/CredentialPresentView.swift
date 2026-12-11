@@ -61,6 +61,8 @@ struct CredentialPresentView: View {
     @State private var renameOpen = false
     @State private var nicknameDraft = ""
     @State private var activeShare: ShareItem?
+    @State private var showNetworks = false
+    @AppStorage("maknoon.showTestnetAnchors") private var showTestnetAnchors = false
 
     init(
         credential: Credential,
@@ -107,14 +109,20 @@ struct CredentialPresentView: View {
             }
 
             if !passportMode {
+                // Every credential can be anchored, not just passports. The
+                // action lived only on the passport card, so a membership or
+                // wallet attestation had no way to reach networks added after
+                // it was issued.
+                networksSection
+
+                folderSection
+
                 Section {
-                    DisclosureGroup("Technical details") {
+                    DisclosureGroup("Advanced") {
                         TechnicalDetails(credential: credential)
                     }
                     .font(.callout)
                 }
-
-                folderSection
             }
 
             if !passportMode {
@@ -182,6 +190,40 @@ struct CredentialPresentView: View {
     }
 
     // MARK: -- nickname header
+
+    /// Every credential can be anchored, not only passports, so the
+    /// networks list and the new-networks action live here rather than
+    /// on the passport card alone.
+    @ViewBuilder
+    private var networksSection: some View {
+        // The testnet toggle applies here as it does on the card. The hidden
+        // count travels with the list so a credential anchored only on test
+        // networks never reads as anchored on nothing.
+        let all = ChainMark.sortedForDisplay(credential.anchor?.anchors ?? [])
+        let anchors = all.filter { ChainMark.isProduction($0.chain) || showTestnetAnchors }
+        Section {
+            Button {
+                showNetworks = true
+            } label: {
+                HStack {
+                    Label(Loc.t("Anchored networks"), systemImage: "point.3.connected.trianglepath.dotted")
+                    Spacer()
+                    Text(String(anchors.count))
+                        .foregroundStyle(.secondary)
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .tint(.primary)
+        }
+        .sheet(isPresented: $showNetworks) {
+            AnchorListSheet(anchors: anchors,
+                            hiddenCount: all.count - anchors.count,
+                            credentialId: credential.header.cid)
+                .environment(store)
+        }
+    }
 
     /// Menu picker for moving the credential into a user-created
     /// folder (or back to the "All credentials" root). Writes through
@@ -273,10 +315,6 @@ private struct BadgeMode: View {
     var body: some View {
         let payload = BadgeQR.payload(for: credential)
         let qr = BadgeQR.image(for: credential)
-        // All anchors (ADR-0030 multi-network); fall back to the legacy single
-        // `anchor` field for back-compat.
-        let anchors: [BadgeAnchor] = payload.anchors ?? payload.anchor.map { [$0] } ?? []
-
         Section {
             if let qr {
                 Image(uiImage: qr)
@@ -305,10 +343,10 @@ private struct BadgeMode: View {
             if let exp = payload.exp {
                 kv("Expires", formatDate(exp))
             }
-            // One row per chain the batch root is anchored on (multi-network).
-            ForEach(Array(anchors.enumerated()), id: \.offset) { _, a in
-                kv("Anchor · \(caip2Label(a.chain))", short(a.batchTxHash))
-            }
+            // Anchors are NOT listed here. They have their own screen, with
+            // the chain marks, the explorer links and the add-to-new-networks
+            // action; repeating them as flat rows meant two places to keep in
+            // step and two answers to the same question.
         }
         .task(id: credential.id) {
             let bases = store.knownIssuers.hosts.compactMap {
@@ -321,14 +359,6 @@ private struct BadgeMode: View {
             }
         }
 
-        Section {
-            Label("PII stays on this phone", systemImage: "lock.shield")
-                .font(.callout.weight(.medium))
-                .foregroundStyle(.green)
-            Text("None of the personal information on this credential, such as your name or date of birth, is encoded in the QR. To share specific attributes with a verifier, switch to \"Share attributes\".")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
     }
 
     private func kv(_ key: String, _ value: String) -> some View {

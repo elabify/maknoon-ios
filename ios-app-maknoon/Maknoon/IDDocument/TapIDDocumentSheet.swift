@@ -471,7 +471,7 @@ struct TapIDDocumentSheet: View {
             Section {
                 HStack {
                     ProgressView().controlSize(.small)
-                    Text("Submitting to \(IssuerSelection.displayName(forHost: submittingHost))…").font(.callout)
+                    Text("Submitting to \(IssuerSelection.displayName(forHost: submittingHost, labels: IssuerLabelStore.shared))…").font(.callout)
                 }
             }
         case .submittedForAnchor:

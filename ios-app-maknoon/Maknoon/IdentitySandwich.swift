@@ -129,7 +129,7 @@ final class IdentitySandwich {
         let user = ElabifyCore.rpo256Tagged(0x03, masterPublicKey)
         let prefix = user.prefix(20)
         let hex = prefix.map { String(format: "%02x", $0) }.joined()
-        return "did:elabify:sepolia:holder:0x" + hex
+        return HolderDID.prefix + hex
     }
 
     private init(

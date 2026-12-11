@@ -85,7 +85,7 @@ enum PresentationFactory {
         // Self-issuer App Attest binding for locally-minted credentials.
         let holderPkHex = "0x" + bytesToHex(holderPK)
         var selfAttestation: SelfIssuerAttestation? = nil
-        if credential.header.iss == store.sandwich?.holderDID,
+        if HolderDID.same(credential.header.iss, store.sandwich?.holderDID),
            let binding = CredentialCanonical.appAttestBindingBytes(
                cid: credential.header.cid, root: credential.header.root,
                holderPkHex: holderPkHex, schema: credential.header.schema) {

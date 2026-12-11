@@ -68,18 +68,44 @@ enum BadgeQR {
                 registry:    a.registry
             )
         }
-        return BadgePayload(
-            v:       "elabify-badge-1",
-            iss:     credential.header.iss,
-            sub:     credential.header.sub,
-            schema:  credential.header.schema,
-            cid:     credential.header.cid,
-            iat:     credential.header.iat,
-            exp:     credential.header.exp,
-            anchor:  all.first,
-            anchors: all.isEmpty ? nil : all
-        )
+        // A QR holds at most 2331 bytes at correction level M, and each anchor
+        // costs roughly 250. Past about eight anchors the payload no longer
+        // fits and `CIFilter.qrCodeGenerator` returns nil, which the UI could
+        // only report as "Could not render QR for this credential." Anchoring
+        // on more networks is exactly what this release encourages, so the
+        // badge has to survive it.
+        //
+        // A verifier only needs ONE anchor it can reach to confirm the batch
+        // root is on chain, so dropping the tail costs nothing: the full set
+        // stays in the credential itself and on the Anchored-networks screen.
+        // Production chains sort first, so the ones kept are the useful ones.
+        var kept = all
+        func payload(_ anchors: [BadgeAnchor]) -> BadgePayload {
+            BadgePayload(
+                v:       "elabify-badge-1",
+                iss:     credential.header.iss,
+                sub:     credential.header.sub,
+                schema:  credential.header.schema,
+                cid:     credential.header.cid,
+                iat:     credential.header.iat,
+                exp:     credential.header.exp,
+                anchor:  anchors.first,
+                anchors: anchors.isEmpty ? nil : anchors
+            )
+        }
+        let encoder = JSONEncoder()
+        while kept.count > 1,
+              let size = try? encoder.encode(payload(kept)).count,
+              size > qrByteBudget {
+            kept.removeLast()
+        }
+        return payload(kept)
     }
+
+    /// Byte-mode capacity of a version-40 QR at correction level M, which is
+    /// what `render` asks for. Staying under it is what keeps the generator
+    /// from returning nil.
+    static let qrByteBudget = 2331
 
     /// Build the QR image from a credential. Returns nil only on
     /// programmer error (CoreImage cannot find the filter, etc.).

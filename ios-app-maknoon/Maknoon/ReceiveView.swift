@@ -23,6 +23,8 @@ struct ReceiveSheet: View {
         case error(String)
     }
 
+    @State private var showWalletIDQR = false
+
     @State private var mode: Mode = .scan
     @State private var permission: CameraPermissionState = CameraPermission.current
     @State private var pickupURL: String = ""
@@ -34,6 +36,13 @@ struct ReceiveSheet: View {
     /// once (without persisting the issuer to the known list).
     @State private var pendingUntrustedURL: URL?
     @State private var showUntrustedPrompt: Bool = false
+    /// Host fetched under one-time trust, kept so a successful pickup can
+    /// offer to remember it. Cleared once offered.
+    @State private var oneTimeTrustHost: String?
+    @State private var showRememberIssuer: Bool = false
+    /// A fetched credential whose subject is NOT this wallet's holder DID.
+    /// Held back until the holder decides, rather than stored silently.
+    @State private var foreignSubjectCred: Credential?
 
     var body: some View {
         NavigationStack {
@@ -47,14 +56,42 @@ struct ReceiveSheet: View {
                             dismiss()
                         }
                     }
+                    // Issuance usually needs the holder's wallet id BEFORE a
+                    // pickup QR exists, and that exchange happens at the same
+                    // desk, so both directions live on one screen.
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button { showWalletIDQR = true } label: {
+                            Label(Loc.t("My wallet ID"), systemImage: "qrcode")
+                        }
+                    }
+                }
+                .sheet(isPresented: $showWalletIDQR) {
+                    if let did = store.sandwich?.holderDID { WalletIDQRSheet(did: did) }
                 }
                 .confirmationDialog(
                     untrustedPromptTitle,
                     isPresented: $showUntrustedPrompt,
                     titleVisibility: .visible
                 ) {
-                    Button("Trust once and fetch") {
+                    Button(Loc.t("Trust once and fetch")) {
                         if let url = pendingUntrustedURL {
+                            // Remembered so the follow-up offer can name the
+                            // host once the credential has actually landed.
+                            oneTimeTrustHost = url.host
+                            startFetch(url: url)
+                        }
+                        pendingUntrustedURL = nil
+                    }
+                    // Trusting once leaves the credential orphaned: every
+                    // later operation on it (renewal, collecting a newer
+                    // version, reaching a new network) asks the known issuers,
+                    // and this host is not among them, so the wallet answers
+                    // "no issuer recognises this credential". Deciding up
+                    // front avoids that; the follow-up below catches the case
+                    // where you did not.
+                    Button(Loc.t("Always trust this issuer")) {
+                        if let url = pendingUntrustedURL {
+                            store.knownIssuers.add(url.absoluteString)
                             startFetch(url: url)
                         }
                         pendingUntrustedURL = nil
@@ -64,6 +101,47 @@ struct ReceiveSheet: View {
                     }
                 } message: {
                     Text("Maknoon doesn't recognise \(pendingUntrustedURL?.host ?? "this host") as a trusted issuer. Anything served from this URL is delivered to your identity. Only continue if you initiated this issuance and trust the operator. To trust an issuer permanently, add it under Settings → Identity → Known issuers.")
+                }
+                .confirmationDialog(
+                    String(format: Loc.t("Remember %@?"), oneTimeTrustHost ?? Loc.t("this issuer")),
+                    isPresented: $showRememberIssuer,
+                    titleVisibility: .visible
+                ) {
+                    Button(Loc.t("Remember this issuer")) {
+                        if let host = oneTimeTrustHost { store.knownIssuers.add(host) }
+                        oneTimeTrustHost = nil
+                        dismiss()
+                    }
+                    Button(Loc.t("Not now"), role: .cancel) {
+                        oneTimeTrustHost = nil
+                        dismiss()
+                    }
+                } message: {
+                    Text(Loc.t("You trusted this issuer once, so this wallet will not be able to renew this credential, collect a newer version, or add it to more networks. Remembering the issuer also lets it deliver future credentials without asking again. You can remove it under Settings, Identity, Known issuers."))
+                }
+                .confirmationDialog(
+                    Loc.t("This credential is not for this wallet"),
+                    isPresented: .init(
+                        get: { foreignSubjectCred != nil },
+                        set: { if !$0 { foreignSubjectCred = nil } }
+                    ),
+                    titleVisibility: .visible
+                ) {
+                    Button(Loc.t("Keep it anyway")) {
+                        if let c = foreignSubjectCred { store.addCredential(c) }
+                        foreignSubjectCred = nil
+                        dismiss()
+                    }
+                    Button(Loc.t("Discard"), role: .destructive) {
+                        foreignSubjectCred = nil
+                        dismiss()
+                    }
+                } message: {
+                    Text(String(
+                        format: Loc.t("It was issued to %1$@, but this wallet is %2$@. You can keep it, but it cannot be renewed, added to more networks, or presented as yours."),
+                        foreignSubjectCred?.header.sub ?? "",
+                        store.sandwich?.holderDID ?? ""
+                    ))
                 }
         }
         .task {
@@ -388,9 +466,28 @@ struct ReceiveSheet: View {
 
     @MainActor
     private func onReady(_ cred: Credential) async {
+        // A credential issued to someone else is not an error, but storing it
+        // silently is: it cannot be renewed, re-anchored, or presented as
+        // yours, and the wallet previously gave no hint of that until an
+        // unrelated action failed much later with a misleading message.
+        if let mine = store.sandwich?.holderDID, !HolderDID.same(cred.header.sub, mine) {
+            foreignSubjectCred = cred
+            pickupURL = ""
+            phase = .idle
+            return
+        }
         store.addCredential(cred)
         pickupURL = ""
         phase = .idle
+        // Offer AFTER the pickup succeeded, not before: a host that has served
+        // a valid credential has shown more than one that merely claims it
+        // will. Nothing to ask if it is already known.
+        if let host = oneTimeTrustHost, !store.knownIssuers.isTrusted(
+            URL(string: "https://\(host)") ?? URL(string: "https://invalid.invalid")!
+        ) {
+            showRememberIssuer = true
+            return
+        }
         try? await Task.sleep(nanoseconds: 250_000_000)
         dismiss()
     }

@@ -545,7 +545,7 @@ final class HolderStore {
         // CredentialInstanceKey says which claims identify the instance.
         let superseded = credentials.filter {
             $0.header.iss == cred.header.iss
-            && $0.header.sub == cred.header.sub
+            && HolderDID.same($0.header.sub, cred.header.sub)
             && $0.header.schema == cred.header.schema
             && $0.id != cred.id
             && $0.header.iat <= cred.header.iat
@@ -631,6 +631,195 @@ final class HolderStore {
         }
     }
 
+    /// What asking the issuer for new networks actually produced.
+    ///
+    /// Four cases, not two. A failure reported as "nothing to do" is the bug
+    /// this enum exists to prevent: they are different answers and only one is
+    /// worth retrying.
+    enum LedgerUpgradeOutcome {
+        /// Queued to anchor on these chains, with no new credential involved.
+        case anchoring([String])
+        /// The issuer declined, with its reason. NOT the same as "nothing to
+        /// do": a wallet attestation needing re-attestation is actionable, and
+        /// reporting it as "already on every network" hid that.
+        case declined(String)
+        /// Re-minted; the listed ledgers are newly declared.
+        case upgraded([String])
+        /// The issuer already holds a NEWER credential for this schema; it is
+        /// being collected rather than a third one minted.
+        case collect
+        /// This credential already declares every available network.
+        case alreadyCurrent
+        /// Could not reach the issuer, or it refused.
+        case failed(String)
+    }
+
+    /// Re-mint ONE credential onto ledgers it cannot currently reach.
+    ///
+    /// Scoped to a single credential on purpose: a holder acting on one card
+    /// must not re-mint every other credential they own, each of which costs
+    /// gas on every chain it anchors to.
+    ///
+    /// Why a re-mint and not just another anchor: an anchor row is additive
+    /// and not bound by allowedNetworks, so /reanchor can already put an
+    /// existing credential on a new chain. What it cannot do is make the
+    /// credential DECLARE that chain, because allowedNetworks sits inside the
+    /// ML-DSA-signed header. Only a fresh credential can.
+    @MainActor
+    func upgradeCredentialToNewLedgers(credentialId: String) async -> LedgerUpgradeOutcome {
+        guard let sandwich = self.sandwich else { return .failed(Loc.t("No identity")) }
+        let holderDID = sandwich.holderDID
+        let pubHex = "0x" + sandwich.masterPublicKey.map { String(format: "%02x", $0) }.joined()
+        var lastError: String?
+
+        // Settle ownership OFFLINE, before any network call. A credential
+        // whose subject is not this wallet's holder DID can never be reissued
+        // here: every issuer scopes its lookup by (subject_did, credential_id)
+        // so that one holder cannot re-mint another's credential, and each one
+        // correctly answers not_found. Asking anyway produced "no issuer
+        // recognises this credential", which blamed the issuer list for a fact
+        // sitting in the credential's own signed header. It also told every
+        // known issuer a credential id that was none of their business.
+        if let cred = credentials.first(where: { $0.header.cid == credentialId }),
+           !HolderDID.same(cred.header.sub, holderDID) {
+            LogStore.shared.info("reissue.start", "subject mismatch, not asking any issuer")
+            return .declined(String(
+                format: Loc.t("This credential was issued to %1$@, not to this wallet (%2$@). Only the identity it was issued to can renew it or add it to more networks."),
+                cred.header.sub, holderDID
+            ))
+        }
+
+        LogStore.shared.info(
+            "reissue.start",
+            "cid=\(credentialId) holder=\(holderDID) hosts=\(knownIssuers.hosts.joined(separator: ","))"
+        )
+
+        for host in knownIssuers.hosts {
+            guard let base = knownIssuers.outboundBaseURL(forEntry: host) else { continue }
+            do {
+                let nonce = try await IssuerClient.reissueChallenge(host: base, holderDID: holderDID)
+                guard let message = "elabify-reissue:v1:\(holderDID):\(nonce)".data(using: .utf8) else { continue }
+                let sig = try sandwich.signWithMaster(
+                    message,
+                    localizedReason: Loc.t("Add your credentials to new networks")
+                )
+                let sigHex = "0x" + sig.map { String(format: "%02x", $0) }.joined()
+                let result = try await IssuerClient.reissue(
+                    host: base,
+                    holderDID: holderDID,
+                    masterPublicKeyHex: pubHex,
+                    nonce: nonce,
+                    signatureHex: sigHex,
+                    onlyIfNewLedger: true,
+                    revokeSuperseded: true,
+                    credentialIds: [credentialId]
+                )
+
+                LogStore.shared.info(
+                    "reissue.ask",
+                    "\(host): reissued=\(result.reissued.count) collect=\(result.collect?.count ?? 0) " +
+                    "reanchored=\(result.reanchored?.count ?? 0) skipped=\(result.skipped?.first?.reason ?? "none")"
+                )
+
+                // The issuer holds a newer copy: collect it instead of minting
+                // a third credential.
+                if let c = result.collect?.first {
+                    pendingPickups.add(PendingPickup(
+                        id: c.credentialId,
+                        credentialId: c.credentialId,
+                        pickupURL: c.pickupUrl,
+                        schemaURI: c.schema,
+                        humanLabel: Loc.t("Verified credential"),
+                        startedAt: Date()
+                    ))
+                    LogStore.shared.info("reissue.ledgers", "collect \(c.credentialId.prefix(10))")
+                    return .collect
+                }
+
+                // Anchoring onto a chain the credential already declares
+                // needs no new credential at all, so it is its own outcome
+                // rather than a reissue.
+                if let a = result.reanchored?.first, !a.chains.isEmpty {
+                    LogStore.shared.info("reissue.ledgers", "anchoring \(a.chains.joined(separator: ","))")
+                    return .anchoring(a.chains)
+                }
+
+                if let r = result.reissued.first {
+                    pendingPickups.add(PendingPickup(
+                        id: r.credentialId,
+                        credentialId: r.credentialId,
+                        pickupURL: r.pickupUrl,
+                        schemaURI: r.schema,
+                        humanLabel: Loc.t("Verified credential"),
+                        startedAt: Date()
+                    ))
+                    // Drop the superseded card only once the issuer confirms
+                    // it revoked it. If the revoke failed the old credential
+                    // is still valid, and removing it here would strand the
+                    // holder with nothing until the new pickup lands.
+                    if r.supersededRevoked == true, let old = r.supersededCredentialId,
+                       let idx = credentials.firstIndex(where: { $0.header.cid == old }) {
+                        credentials.remove(at: idx)
+                        persistCredentials()
+                    }
+                    LogStore.shared.info("reissue.ledgers", "+\(r.newLedgers?.joined(separator: ",") ?? "?")")
+                    return .upgraded(r.newLedgers ?? [])
+                }
+
+                // This host answered about this credential and had nothing to
+                // add, so it is the issuer and the answer is authoritative.
+                // Only ONE skip reason means "nothing to do". The rest are
+                // things the holder can act on, and flattening them all into
+                // "already on every available network" hid a wallet that
+                // needed re-attesting and a schema the issuer had dropped.
+                if let skip = result.skipped?.first, skip.reason != "not_found" {
+                    return skip.reason == "no_new_ledger"
+                        ? .alreadyCurrent
+                        : .declined(Self.explain(skip.reason))
+                }
+                // not_found here means this host does not hold the credential;
+                // keep asking the others.
+            } catch {
+                // A host that THREW was never really asked. Logging it
+                // separately is the difference between "the bank said no" and
+                // "we never got an answer out of the bank".
+                LogStore.shared.info("reissue.ask", "\(host): threw \(error.localizedDescription)")
+                lastError = error.localizedDescription
+                LogStore.shared.error("reissue.ledgers", "\(host): \(error.localizedDescription)")
+                continue
+            }
+        }
+        // No host claimed the credential. If something threw along the way,
+        // say so rather than claiming there was nothing to do.
+        if let lastError { return .failed(lastError) }
+        // Every known issuer said not_found. Name the issuer the credential
+        // itself claims: that is an offline fact we already hold, and it turns
+        // a dead end into the one instruction that fixes it. Saying only
+        // "no issuer recognises this" left no way to tell a missing host from
+        // a credential this wallet's identity does not own.
+        let issuerDid = credentials.first { $0.header.cid == credentialId }?.header.iss
+        return .declined(String(
+            format: Loc.t("None of your known issuers answer for this credential. It names %@. Add that issuer under Settings, Identity, Known issuers."),
+            issuerDid ?? Loc.t("an issuer this wallet cannot identify")
+        ))
+    }
+
+    /// Turn an issuer skip reason into something the holder can act on.
+    private static func explain(_ reason: String) -> String {
+        switch reason {
+        case "wallet_attestation_reattest_required":
+            return Loc.t("This credential proves control of a wallet, so it cannot be reissued. Re-attest the wallet to reach new networks.")
+        case "schema_not_registered":
+            return Loc.t("The issuer no longer offers this credential type.")
+        case "allowed_networks_unreadable":
+            return Loc.t("The issuer could not read which networks this credential allows.")
+        case "newer_credential_uncollectable":
+            return Loc.t("A newer version exists but could not be collected. Try again later.")
+        default:
+            return String(format: Loc.t("The issuer declined: %@"), reason)
+        }
+    }
+
     private func persistCredentials() {
         if let data = try? JSONEncoder().encode(credentials) {
             UserDefaults.standard.set(data, forKey: Self.credentialsKey)
@@ -672,16 +861,33 @@ final class HolderStore {
         guard !hosts.isEmpty, !credentials.isEmpty else { return }
         for cred in credentials {
             let cid = cred.header.cid
-            let have = cred.anchor?.anchors.count ?? 0
+            // The SET of chains we hold, not the count. A count comparison
+            // cannot tell "same five" from "five different ones", and it
+            // cannot recover a card that is showing none while the issuer
+            // holds a full set.
+            let have = Set((cred.anchor?.anchors ?? []).map(\.chain))
             for host in hosts {
-                guard let fetched = await IssuerClient.fetchAnchors(cid: cid, host: host) else {
-                    continue // wrong host / 404 — try the next known issuer
+                // Scheme per host, as KnownIssuersStore decides it. This used
+                // to hardcode https, so a local or LAN issuer could never be
+                // reached and the card silently kept its stale anchor block.
+                guard let base = knownIssuers.outboundBaseURL(forEntry: host) else { continue }
+                guard let fetched = await IssuerClient.fetchAnchors(cid: cid, base: base) else {
+                    continue // wrong host / 404 / offline — try the next known issuer
                 }
-                // This host issued the cid. Merge if it now has more networks.
-                if fetched.anchors.count > have,
+                let got = Set(fetched.anchors.map(\.chain))
+                // Replace whenever the issuer's set differs from ours and is
+                // not a regression. Anchors are additive on the issuer side,
+                // so `got` superset-of `have` is the normal growth case; the
+                // `have.isEmpty` arm is what repairs a card that lost its
+                // block entirely.
+                if got != have, got.isSuperset(of: have) || have.isEmpty, !got.isEmpty,
                    let idx = credentials.firstIndex(where: { $0.header.cid == cid }) {
                     credentials[idx].anchor = fetched
                     persistCredentials()
+                    LogStore.shared.info(
+                        "anchors",
+                        "\(cid): \(have.count) -> \(got.count) anchors from \(base.host ?? "?")"
+                    )
                 }
                 break
             }

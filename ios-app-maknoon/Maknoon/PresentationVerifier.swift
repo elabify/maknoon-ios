@@ -80,7 +80,7 @@ enum PresentationVerifier {
         let holderPk = hexFrom0x(p.holderLongTermPk)
         let selfIssued: Bool = {
             guard let pk = holderPk else { return false }
-            return p.header.iss == CredentialCanonical.holderDID(fromMasterPublicKey: pk)
+            return HolderDID.same(p.header.iss, CredentialCanonical.holderDID(fromMasterPublicKey: pk))
         }()
 
         // 1. Header signature.

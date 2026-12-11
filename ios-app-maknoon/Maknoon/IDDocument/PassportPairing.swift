@@ -59,8 +59,8 @@ enum PassportPairing {
                 let la = (lhs.anchor?.anchors.isEmpty == false)
                 let ra = (rhs.anchor?.anchors.isEmpty == false)
                 if la != ra { return la }
-                let li = (lhs.header.iss != holderDID)
-                let ri = (rhs.header.iss != holderDID)
+                let li = !HolderDID.same(lhs.header.iss, holderDID)
+                let ri = !HolderDID.same(rhs.header.iss, holderDID)
                 if li != ri { return li }
                 return lhs.header.iat > rhs.header.iat
             }

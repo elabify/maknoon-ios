@@ -58,8 +58,12 @@ enum IssuerClient {
     /// holder re-polls this so the card lights up each network as it anchors.
     /// Public + cid-keyed (not the one-time pickup token). Best-effort: returns
     /// nil on any error (wrong host / not found / offline).
-    static func fetchAnchors(cid: String, host: String) async -> AnchorDescriptor? {
-        guard let url = URL(string: "https://\(host)/v1/credentials/\(cid)/anchors") else { return nil }
+    static func fetchAnchors(cid: String, base: URL) async -> AnchorDescriptor? {
+        // Take the caller's base URL rather than forcing https. The cid is
+        // sent exactly as the header carries it, 0x prefix included: the
+        // issuer looks the credential up by exact id and answers 404 for a
+        // stripped one.
+        guard let url = URL(string: "\(base.absoluteString)/v1/credentials/\(cid)/anchors") else { return nil }
         var req = URLRequest(url: url)
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         guard let (data, response) = try? await URLSession.shared.data(for: req),
@@ -77,12 +81,37 @@ enum IssuerClient {
         let credentialId: String
         let pickupUrl: String
         let estimatedAnchorAt: Int64?
+        /// The credential this one replaces, so the wallet can drop the old
+        /// card rather than show two of the same thing.
+        let supersededCredentialId: String?
+        /// Whether the issuer actually revoked that superseded credential.
+        let supersededRevoked: Bool?
+        /// Ledgers the replacement declares that the old one did not. Present
+        /// only on an onlyIfNewLedger re-mint.
+        let newLedgers: [String]?
     }
 
     struct ReissueResult: Decodable, Sendable {
         struct Skip: Decodable, Sendable { let schema: String; let reason: String }
+        /// The issuer already holds a NEWER credential for this schema: collect
+        /// it rather than mint a third.
+        struct Collect: Decodable, Sendable {
+            let schema: String
+            let credentialId: String
+            let replaces: String
+            let pickupUrl: String
+            let declaredNetworks: [String]?
+        }
         let reissued: [ReissuePickup]
         let skipped: [Skip]?
+        let collect: [Collect]?
+        let reanchored: [Reanchored]?
+
+        struct Reanchored: Decodable, Sendable {
+            let schema: String
+            let credentialId: String
+            let chains: [String]
+        }
     }
 
     private struct ChallengeResult: Decodable { let nonce: String; let expiresAt: Int64 }
@@ -100,12 +129,28 @@ enum IssuerClient {
     /// POST /v1/issuance/reissue: prove control of the holder DID with the
     /// signed nonce; the issuer re-mints the latest credential per schema it
     /// holds for this DID and returns their pickup URLs.
+    ///
+    /// `onlyIfNewLedger` re-mints ONLY when doing so reaches a ledger the
+    /// credential cannot otherwise reach. allowedNetworks is frozen in the
+    /// ML-DSA-signed header, so a credential issued when only testnets existed
+    /// can never declare a mainnet that came later; a fresh one can. With no
+    /// new ledger the issuer skips with `no_new_ledger` and the wallet keeps
+    /// what it has.
+    ///
+    /// `revokeSuperseded` revokes each replaced credential, but only AFTER its
+    /// replacement exists.
+    ///
+    /// Both default to false so the restore path, which is why this endpoint
+    /// exists, is unchanged.
     static func reissue(
         host issuerBase: URL,
         holderDID: String,
         masterPublicKeyHex: String,
         nonce: String,
-        signatureHex: String
+        signatureHex: String,
+        onlyIfNewLedger: Bool = false,
+        revokeSuperseded: Bool = false,
+        credentialIds: [String]? = nil
     ) async throws -> ReissueResult {
         struct Body: Encodable {
             let v = 1
@@ -113,6 +158,11 @@ enum IssuerClient {
             let masterPublicKey: String
             let nonce: String
             let signature: String
+            let onlyIfNewLedger: Bool
+            let revokeSuperseded: Bool
+            /// Omitted entirely when nil, so the restore flow keeps posting
+            /// exactly the body it posted before.
+            let credentialIds: [String]?
         }
         return try await post(
             url: issuerBase.appendingPathComponent("/v1/issuance/reissue"),
@@ -120,7 +170,10 @@ enum IssuerClient {
                 holderDid: holderDID,
                 masterPublicKey: masterPublicKeyHex,
                 nonce: nonce,
-                signature: signatureHex
+                signature: signatureHex,
+                onlyIfNewLedger: onlyIfNewLedger,
+                revokeSuperseded: revokeSuperseded,
+                credentialIds: credentialIds
             )
         )
     }
